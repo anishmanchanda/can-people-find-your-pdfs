@@ -22,11 +22,11 @@ _MAP.update({
     'f': 'ि', 'Z': 'Z', '+': '़', 'ha': 'ीं', 'Ç': 'िं', 'É': 'र्\ue000ं', 'Æ': 'र्\ue000', '±': 'Zं', 'Ê': 'ीZ',
     'Fk': 'थ', 'Hk': 'भ', '[k': 'ख', '?k': 'घ',
     '.k': 'ण', '/k': 'ध',
-    "'k": 'श', '"k': 'ष', 'Lk': 'स', 'Œ': '॰', 'ñ': '॰', 'å': '0',
+    "'k": 'श', '"k': 'ष', 'Lk': 'स', 'Œ': '॰', 'ñ': '॰', 'å': '॰',
      '॥': '॥', 'AA': '॥', 'sas': 'ें', 'aa': 'ं', 'ZZ': 'Z',
-    'K': 'ज्ञ', 'J': 'श्र', '=': 'त्र', '«': 'त्र्', 'èk': 'ध',
+    'K': 'ज्ञ', 'J': 'श्र', '=': 'त्र', '«': 'त्र्', '«k': 'त्र', 'èk': 'ध',
     '{k': 'क्ष', '{': 'क्ष्', 'Ùk': 'त्त', 'U;k': 'न्या', 'Ù': 'त्त्', 'Ÿk': 'त्त',
-    'ä': 'क्त', '–': 'दृ', '—': 'कृ', 'é': 'न्न', '™': 'न्न्',
+    'ä': 'क्त', '–': 'दृ', '—': 'कृ', 'é': 'न्न', '™': 'न्न्', '™k': 'न्न',
     '|': 'द्य', ')': 'द्ध', 'ê': 'ट्ट', 'ì': 'ड्ड', '}': 'द्व', 'à': 'ह्न',
     'ã': 'ह्म', 'á': 'ह्य', 'â': 'हृ', 'º': 'ह्', 'ºz': 'ह्र',
     '#': 'रु', ':': 'रू', 'ç': 'प्र', 'Ø': 'क्र', 'Ý': 'फ्र',
@@ -37,10 +37,9 @@ _MAP.update({
     '[+k': 'ख़', '[+': 'ख़्', 'x+': 'ग़', 'X+': 'ग़्', 'T+': 'ज़्',
     't+': 'ज़', 'M+': 'ड़', '<+': 'ढ़', 'j+': 'ऱ', 'u+': 'ऩ',
     'Ä': 'घ', 'Ë': 'ध्', 'Ó': 'श्', 'Ò': 'भ्', 'Ük': 'श्र', 'Ü': 'श्र्',
-    'ƒ': '1', '„': '2', '…': '3', '†': '4', '‡': '5',
-    'ˆ': '6', '‰': '7', 'Š': '8', '‹': '9',
+    '„': 'दृ',
     '°': '°', 'µ': '–', '¿': 'ऽ', '¥': 'ञ',
-    '¦': '।', '•': 'ऽ', '©': '©', '®': '®',
+    '¦': '।', '•': 'ऽ', '©': 'ौ', 'v©': 'औ', '®': '®',
     '-': '.', '&': '-', '@': '/', '$': '+', '*': '’', '^': '‘',
     '\\': '?', '~': '्', '(': ';', '!': '!',
     '¨': 'ो', '¢': 'े', 'è': 'ध्', 'Ã': 'ई', 'í': 'द्द',
@@ -49,6 +48,8 @@ _MAP.update({
     'Ÿ': 'त्त्', 'Uk': 'न', 'Yk': 'ल', 'Pk': 'च', 'Tk': 'ज', 'Dk': 'क',
     'Xk': 'ग', 'Ik': 'प', 'Ck': 'ब', 'Ek': 'म', 'Ok': 'व', 'Rk': 'त', '¤': 'ऽ', 'Û': '्',
 })
+VERIFIED_DEL = '\ue10d'
+_MAP[VERIFIED_DEL] = VERIFIED_DEL
 _MAP.update((c, c) for c in '0123456789 \t\r\n\u00a0')
 _CP1252 = {}
 for code in range(128, 160):
@@ -57,11 +58,37 @@ for code in range(128, 160):
     except UnicodeDecodeError:
         pass
 
+# Some half glyphs take a trailing k to finish the consonant. The
+# nasal or breath mark can be stored before that finishing stroke.
+_HALF_FORMS = ''.join(
+    key for key, value in _MAP.items()
+    if len(key) == 1 and value.endswith('्') and key + 'k' in _MAP
+)
+_SPLIT_HALF_FORM = re.compile(rf'([{re.escape(_HALF_FORMS)}])([a¡%]+)k')
+
 _KEYS = re.compile('|'.join(re.escape(key) for key in sorted(_MAP, key=len, reverse=True)) + r'|[\s\S]')
 _CONSONANT = r'[क-ह]़?'
 _CLUSTER = rf'(?:{_CONSONANT}्)*{_CONSONANT}(?:्)?'
 _SIGNS = 'ािीुूृॄॅॆेैॉॊोौॢॣ'
-_SYLLABLE = rf'{_CLUSTER}[{_SIGNS}ंँः]*'
+_FINAL_MARKS = 'ंँः'
+_MARKS = _SIGNS + _FINAL_MARKS + '़'
+_SYLLABLE = rf'{_CLUSTER}[{_SIGNS}{_FINAL_MARKS}]*'
+_MARK_SEQUENCE = re.compile(rf'([अ-औक-ह])([{_MARKS}]+)')
+_COMBINED_VOWELS = {
+    'ाे': 'ो', 'ाै': 'ौ', 'ाॅ': 'ॉ',
+    'अाे': 'ओ', 'अाै': 'औ', 'अो': 'ओ', 'अौ': 'औ',
+    'अा': 'आ', 'आे': 'ओ', 'आै': 'औ', 'एे': 'ऐ',
+}
+_VOWEL_PAIRS = re.compile('|'.join(_COMBINED_VOWELS))
+
+
+def _order_marks(match):
+    base, marks = match.groups()
+    nukta = ''.join(mark for mark in marks if mark == '़')
+    vowels = ''.join(mark for mark in marks if mark in _SIGNS)
+    finals = ''.join(mark for mark in marks if mark in _FINAL_MARKS)
+    return _VOWEL_PAIRS.sub(lambda pair: _COMBINED_VOWELS[pair[0]],
+                            base + nukta + vowels) + finals
 
 
 CURLY_QUOTES = '‘’“”'
@@ -95,15 +122,25 @@ def decode_legacy(text, font='', quotes=None):
                 doubtful |= char not in quotes
                 char = replacement
         normalized.append(char)
-    tokens = _KEYS.findall(''.join(normalized))
+    # A mark interrupting a half form can also be drawn over the preceding
+    # syllable. Flag the result when there is a preceding glyph to review.
+    normalized = ''.join(normalized)
+    doubtful |= any(match.start() and normalized[match.start() - 1] in _MAP
+                    for match in _SPLIT_HALF_FORM.finditer(normalized))
+    tokens = _KEYS.findall(_SPLIT_HALF_FORM.sub(r'\g<1>k\g<2>', normalized))
     unknown = sorted({token for token in tokens if token not in _MAP})
     result = ''.join(
         '\ue000' if token == 'f' else _MAP.get(token, token)
         for token in tokens
     )
-    result = re.sub(rf'\ue000(ं?)({_CLUSTER})', r'\2ि\1', result)
-    result = re.sub(rf'([{_SIGNS}ंँ]+)((?:्{_CONSONANT})+)', r'\2\1', result)
-    result = re.sub(rf'([ंँ]+)([{_SIGNS}]+)', r'\2\1', result)
+    result = re.sub(rf'({_CONSONANT}){VERIFIED_DEL}', r'\g<1>ॉ', result)
+    if VERIFIED_DEL in result:
+        unknown = sorted({*unknown, '\x7f'})
+        result = result.replace(VERIFIED_DEL, '\x7f')
+    result = re.sub(rf'\ue000([{_FINAL_MARKS}]*)({_CLUSTER})', r'\2ि\1', result)
+    result = re.sub(rf'([{_SIGNS}{_FINAL_MARKS}]+)(़)', r'\2\1', result)
+    result = re.sub(rf'([{_SIGNS}{_FINAL_MARKS}]+)((?:्{_CONSONANT})+)', r'\2\1', result)
+    result = _MARK_SEQUENCE.sub(_order_marks, result)
     result = re.sub(rf'({_SYLLABLE})Z', r'र्\1', result)
     result = unicodedata.normalize('NFC', result)
     doubtful |= '\ue000' in result or 'Z' in result

@@ -20,7 +20,8 @@ import pikepdf as pdf
 import pypdfium2 as pdfium
 from pypdfium2 import raw
 
-from .legacy import CURLY_QUOTES, decode_legacy, is_legacy_font, legacy_family, quote_defaults
+from .legacy import (CURLY_QUOTES, VERIFIED_DEL, decode_legacy, is_legacy_font,
+                     legacy_family, quote_defaults)
 
 
 @dataclass
@@ -51,9 +52,6 @@ def _read_page(page, aliases):
             if raw.FPDFText_IsGenerated(tp, i):
                 continue
             code = raw.FPDFText_GetUnicode(tp, i)
-            if not 0 < code <= 0x10ffff:
-                continue
-            char = chr(code)
             length = raw.FPDFText_GetFontInfo(tp, i, None, 0, None)
             if not length:
                 continue
@@ -61,6 +59,12 @@ def _read_page(page, aliases):
             raw.FPDFText_GetFontInfo(tp, i, name, length, None)
             font = name.value.decode('utf-8', 'replace')
             font = aliases.get(font, font)
+            if 0 < code <= 0x10ffff:
+                char = chr(code)
+            elif is_legacy_font(font):
+                char = _UNKNOWN_GLYPH
+            else:
+                continue
             size = abs(raw.FPDFText_GetFontSize(tp, i)) or 1
             x, y = c_double(), c_double()
             if not raw.FPDFText_GetCharOrigin(tp, i, byref(x), byref(y)):
@@ -495,6 +499,33 @@ def _recover_codes(font, outlines, peers, decisions):
     return recovered
 
 
+def _verified_del(font, cid, outlines, peers):
+    if font.Subtype == pdf.Name.Type0:
+        stream = _descendant(font).get('/CIDToGIDMap')
+        mapping = stream.read_bytes() if isinstance(stream, pdf.Stream) else None
+        gids = [_glyph_id(int.from_bytes(cid), mapping)]
+    else:
+        if font.get('/Encoding') == pdf.Name.WinAnsiEncoding and cid == b'\x7f':
+            # WinAnsi assigns this byte to the bullet glyph.
+            char = '•'
+        else:
+            char = '\x7f'
+        gids = [gid for gid, chars in outlines.codes.items() if char in chars]
+        if len(gids) != 1:
+            return False
+    references = [
+        peer.glyphs[gid]
+        for peer in peers
+        for gid, chars in peer.codes.items()
+        if gid in peer.glyphs and chars.intersection('‚W')
+    ]
+    return any(
+        _outline_error(outlines.glyphs[gid], shape) <= _OUTLINE_TOLERANCE
+        for gid in gids if gid in outlines.glyphs
+        for shape in references
+    )
+
+
 def _extraction_pdf(doc, fonts, aliases, evidence):
     """Give PDFium recoverable codes without changing the source or output fonts."""
     records = []
@@ -538,14 +569,17 @@ def _extraction_pdf(doc, fonts, aliases, evidence):
         elif stream is None and width == 1 and font.get('/Encoding') == pdf.Name.WinAnsiEncoding:
             entries = {
                 bytes([code]): char.encode('utf-16-be') for code in range(256)
-                if (char := _legacy_char(code)) is not None and char in decisions
+                if (char := _legacy_char(code)) is not None and (char in decisions or char == '\x7f')
             }
         else:
             entries = dict(entries)
         changed = recover or (stream is None and bool(entries))
         for cid, value in entries.items():
             char = _legacy_char(int.from_bytes(value)) if len(value) == 2 else None
-            if char in decisions:
+            if char == '\x7f' and _verified_del(font, cid, outlines, peers):
+                entries[cid] = VERIFIED_DEL.encode('utf-16-be')
+                changed = True
+            elif char in decisions:
                 entries[cid] = _QUOTE_MARKERS[char, decisions[char][0]].encode('utf-16-be')
                 changed = True
         if changed:
@@ -570,7 +604,7 @@ def _decode_word(word):
     normalized = []
     for char in word.text:
         original, straight = _MARKER_QUOTES.get(char, (char, char))
-        stored.append(original)
+        stored.append('\x7f' if original == VERIFIED_DEL else original)
         normalized.append(straight if straight is not None else _UNMATCHED_QUOTE)
     result, doubtful, unknown = decode_legacy(''.join(normalized), word.font)
     reasons = []

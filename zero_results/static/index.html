@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Zero Results</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300685c'/%3E%3Ctext x='16' y='24' font-size='22' font-weight='700' text-anchor='middle' fill='white' font-family='sans-serif'%3E0%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="/static/style.css">
   <script src="/static/app.js" defer></script>
 </head>
@@ -11,16 +12,22 @@
 <main>
   <header>
     <h1>Zero Results</h1>
-    <p>Make old Hindi PDFs searchable while keeping the pages as they look.</p>
+    <p>You can see the word on the page. Search says it isn’t there.</p>
   </header>
+
+  <section id="why" class="pair" aria-label="The problem">
+    <div><p>The page shows</p><strong lang="hi">भारत</strong></div>
+    <div><p>The file stores</p><strong class="code">Hkkjr</strong></div>
+    <p class="wide">Many Hindi PDFs were typed in old fonts that draw Hindi shapes over English letters. Search, copy and screen readers get the English letters. This tool repairs the text inside the file and leaves the page looking exactly the same.</p>
+  </section>
 
   <section id="drop" aria-labelledby="drop-title">
     <h2 id="drop-title">Drop a Hindi PDF</h2>
-    <p>Up to 40 MB and 400 pages</p>
+    <p id="limits">Your file stays on this computer.</p>
     <div class="actions">
       <button class="primary" id="browse" type="button">Choose a PDF</button>
       <input id="file" type="file" accept=".pdf,application/pdf" hidden>
-      <button id="sample" type="button" disabled>Try the sample</button>
+      <button id="sample" type="button" disabled>Try a real Gazette page</button>
     </div>
     <p id="sample-note" hidden>The sample is unavailable on this installation.</p>
   </section>

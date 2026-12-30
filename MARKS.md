@@ -39,3 +39,7 @@ Five new files from other offices, 24 words each, 120 in all: Advanced Weapons &
 
 Pixels that differ: 0 in both readers, on 65 of the 162 pages (all pages of three files, 24 and 23 of the long two). Marks 1 to 4 are met. Mark 5 was checked through the search engines inside Chrome and Preview, not yet by eye in the apps.
 On the first six files the changed tool now finds 146 of 150 (Poppler, PDFium) and 145 (Preview). Those files were used to fix it, so that isn't a fair test.
+
+## Third test, on four more unseen files, fixed 30 Dec 2026, 23:23 before the tool was run on any of them
+After the second test, more letters were corrected, so a new set is needed. Four new files, 25 words each, 100 in all: Employees' State Insurance Corporation clerk recruitment, page 9 (font Kundli, a family not in any earlier test), Rajasthan Subordinate Computer Employee Association letter (Kruti Dev 010 and DevLys 010), UP veterinary university exam notice (Kruti Dev), Rajasthan education department posting order (DevLys 010, signed, so `--force`). Words read from the page pictures by Claude; 32 of the 100 are common words that also appear in the earlier lists.
+**Same marks, one run.** In addition, every word on these four pages where the repaired text and plain OCR disagree is looked at on the page picture, and the count of who was right is published, whichever way it goes.

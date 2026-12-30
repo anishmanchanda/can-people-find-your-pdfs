@@ -92,6 +92,7 @@ async function present(status) {
     });
     reviewPages.append(button);
   }
+  byId('why').hidden = true;
   byId('results').hidden = false;
   byId('query').focus();
   await loadPage();
@@ -266,6 +267,9 @@ byId('file').onchange = event => {
 byId('sample').onclick = () => begin();
 api('/api/sample').then(sample => {
   byId('sample').disabled = !sample.available;
+  byId('limits').textContent = 'Up to 40 MB and ' + sample.max_pages + ' pages. ' + (sample.hosted
+    ? 'This is a public demo: don’t upload private files. Uploads are deleted after 15 minutes.'
+    : 'Your file stays on this computer.');
   byId('sample-note').hidden = sample.available;
 }).catch(() => { byId('sample-note').hidden = false; });
 

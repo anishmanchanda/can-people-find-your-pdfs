@@ -12,10 +12,11 @@ from zero_results import pdf as engine
 
 
 def make_pdf(path, *, composite=False, rotation=0, signed=False, legacy=True, form=False,
-             custom_word=None, missing_map=False, symbol=False, unmapped='', quote_shape=None):
+             custom_word=None, missing_map=False, symbol=False, unmapped='', quote_shape=None, del_matches=False):
     with pdf.new() as doc:
         builder = FontBuilder(1000, isTTF=True)
-        chars = dict.fromkeys('Hkajr' + (custom_word or '') + ("'\"" if quote_shape else ''))
+        chars = dict.fromkeys('Hkajr' + (custom_word or '') + ("'\"" if quote_shape else '')
+                             + ('‚' if del_matches else ''))
         glyphs = ['.notdef', *chars]
         builder.setupGlyphOrder(glyphs)
         builder.setupCharacterMap({ord(c) + (0xf000 if symbol else 0): c
@@ -31,6 +32,8 @@ def make_pdf(path, *, composite=False, rotation=0, signed=False, legacy=True, fo
                 pen.moveTo((70, 0))
                 pen.lineTo((450, 0))
                 shape = quote_shape if glyph == '’' else glyph
+                if del_matches and glyph == '\x7f':
+                    shape = '‚'
                 top_corner = 400 + 10 * glyphs.index(shape)
                 pen.lineTo((top_corner, 550))
                 pen.lineTo((90, 640))
@@ -262,3 +265,34 @@ def test_curly_matches_straight_outline_from_peer_subset(tmp_path):
     assert report['doubtful_words'] == []
     assert report['quote_evidence'][0]['straight'] == '"'
     assert engine.find(dst, 'ष्यक') == 1
+
+
+@pytest.mark.parametrize(('stored', 'outline_matches', 'expected'), [
+    ('y\x7f', True, 'लॉ'),
+    ('y\x7f', False, None),
+    ('v\x7f', True, None),
+])
+def test_del_requires_matching_outline_and_preceding_consonant(
+    tmp_path, stored, outline_matches, expected,
+):
+    src, dst = tmp_path / 'source.pdf', tmp_path / 'repaired.pdf'
+    make_pdf(src, composite=True, custom_word=stored, del_matches=outline_matches)
+    report = engine.repair(src, dst)
+    assert report['status'] == 'Repaired'
+    assert not any(report['pixels_differing'])
+    if expected:
+        assert report['words_unrepaired'] == 0
+        assert engine.find(dst, expected) == 1
+    else:
+        assert report['words_repaired'] == 0
+        assert report['unrepaired_words'][0]['stored_text'] == stored
+        assert report['unrepaired_words'][0]['unknown_characters'] == ['\x7f']
+
+
+def test_null_unicode_from_pdfium_leaves_word_unrepaired(tmp_path):
+    src, dst = tmp_path / 'source.pdf', tmp_path / 'repaired.pdf'
+    make_pdf(src, composite=True, custom_word='y\0')
+    report = engine.repair(src, dst)
+    assert report['words_repaired'] == 0
+    assert report['unrepaired_words'][0]['stored_text'] == 'y�'
+    assert report['unrepaired_words'][0]['unknown_characters'] == ['�']

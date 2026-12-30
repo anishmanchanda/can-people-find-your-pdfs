@@ -2,7 +2,7 @@ import unicodedata
 
 import pytest
 
-from zero_results.legacy import is_legacy_font, to_unicode
+from zero_results.legacy import decode_legacy, is_legacy_font, to_unicode
 
 
 @pytest.mark.parametrize(('stored', 'expected'), [
@@ -32,7 +32,10 @@ from zero_results.legacy import is_legacy_font, to_unicode
     ('dq', 'कु'), ('dw', 'कू'), ('d`', 'कृ'), ('eas', 'में'),
     ('xksfoUn', 'गोविन्द'), ('iz/kkukpk;Z', 'प्रधानाचार्य'),
     ('vH;kl', 'अभ्यास'), ('fo|ky;', 'विद्यालय'), ('foKku', 'विज्ञान'),
-    ('L=k', 'स्त्रा'), ('ƒ„…†‡ˆ‰Š‹', '123456789'), ('ñ', '॰'),
+    ('L=k', 'स्त्रा'), ('ñ', '॰'),
+    ('„f"V', 'दृष्टि'), ('\x84f"V', 'दृष्टि'),
+    ('ea«kky;', 'मंत्रालय'), ('«d', 'त्र्क'), ('v©j', 'और'),
+    ('M‚å', 'डॉ॰'), ('lf™kfgr', 'सन्निहित'),
 ])
 def test_conversion(stored, expected):
     assert to_unicode(stored) == (unicodedata.normalize('NFC', expected), False)
@@ -55,6 +58,11 @@ def test_ordinary_font():
 @pytest.mark.parametrize(('stored', 'expected'), [
     ('xqzi', 'ग्रुप'), ('xzqi', 'ग्रुप'), ('dah', 'कीं'),
     ('xaqzi', 'ग्रुंप'), ('xq~j~;i', 'ग्र्युप'),
+    ('ea¢', 'में'), ('e¡s', 'मेँ'), ('e%s', 'मेः'), ('dafMdkvkas', 'कंडिकाओं'),
+    ('bdkb;k¡', 'इकाइयाँ'), ('bdkb;kWa', 'इकाइयॉं'), ('bdkb;kaW', 'इकाइयॉं'),
+    ('dka¢', 'कों'), ('dkaS', 'कौं'), ('vak', 'आं'), ('vaks', 'ओं'),
+    ('vakS', 'औं'), (',as', 'ऐं'), ('dk+a', 'क़ां'),
+    ('dkaz', 'क्रां'), ('dka+z', 'क़्रां'), ('Lak;kstd', 'संयोजक'),
 ])
 def test_misplaced_signs(stored, expected):
     assert to_unicode(stored) == (expected, False)
@@ -75,3 +83,12 @@ def test_doubtful_family_defaults(font, stored, expected):
 @pytest.mark.parametrize('quote', '‘’“”')
 def test_outline_choice_overrides_default(quote):
     assert to_unicode(quote + ';d', 'DevLys010', {quote: '"'}) == ('ष्यक', False)
+
+
+@pytest.mark.parametrize('char', ['\x7f', '☃', 'ƒ', '…', '†', '‡', 'ˆ', '‰', 'Š', '‹'])
+def test_unverified_code_is_preserved_and_reported(char):
+    assert decode_legacy('y' + char) == ('ल' + char, True, [char])
+
+
+def test_nasal_between_half_glyph_and_finishing_stroke_is_doubtful_midword():
+    assert to_unicode('çkjHak') == ('प्रारभं', True)

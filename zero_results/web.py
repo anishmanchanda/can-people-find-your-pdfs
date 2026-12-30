@@ -7,6 +7,7 @@ from ctypes import byref, c_int
 from dataclasses import dataclass
 from io import BytesIO
 import json
+import os
 from math import ceil
 from pathlib import Path
 import re
@@ -30,8 +31,10 @@ from .pdf import SignedPDFError, _read_page, _union, repair
 
 STATIC = Path(__file__).with_name('static')
 MAX_BYTES = 40_000_000
-MAX_PAGES = 400
-LIFETIME = 3600
+HOSTED = os.environ.get('RENDER_EXTERNAL_HOSTNAME')  # set by the free host of the public demo
+MAX_PAGES = 40 if HOSTED else 400  # the free host has little memory
+MAX_JOBS = 20
+LIFETIME = 900 if HOSTED else 3600
 NO_LEGACY = "This file's text is already fine, or it's a scan. Nothing was changed."
 
 
@@ -60,7 +63,7 @@ def repair_job(job, force):
         if not pages:
             return 'error', 'This PDF has no pages.', None
         if pages > MAX_PAGES:
-            return 'error', 'Choose a PDF with 400 pages or fewer.', None
+            return 'error', f'Choose a PDF with {MAX_PAGES} pages or fewer.', None
         report = repair(job.original, job.repaired, force=force)
     except SignedPDFError:
         return 'signed', 'Repairing this PDF invalidates its digital signature.', None
@@ -124,7 +127,7 @@ async def run_pdf(app, function, *args):
 
 
 app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
-app.add_middleware(TrustedHostMiddleware, allowed_hosts=['127.0.0.1', 'localhost'])
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=['127.0.0.1', 'localhost'] + [HOSTED] * bool(HOSTED))
 app.mount('/static', StaticFiles(directory=STATIC), name='static')
 
 
@@ -148,7 +151,7 @@ def index():
 
 @app.get('/api/sample')
 def sample_available():
-    return {'available': (STATIC / 'sample.pdf').is_file()}
+    return {'available': (STATIC / 'sample.pdf').is_file(), 'hosted': bool(HOSTED), 'max_pages': MAX_PAGES}
 
 
 def new_job(app):
@@ -182,6 +185,8 @@ async def upload(request: Request):
     if declared and declared.isdecimal() and int(declared) > MAX_BYTES:
         raise HTTPException(413, 'Choose a PDF no larger than 40 MB.')
 
+    if len(request.app.state.jobs) >= MAX_JOBS:
+        raise HTTPException(503, 'Too many files are open right now. Try again in a few minutes.')
     key, job = new_job(request.app)
     try:
         size = 0
@@ -290,8 +295,9 @@ def line_data(job, number):
                 'original': before.get_text_bounded(*bounds).strip(),
                 'repaired': after.get_text_bounded(*bounds).strip(),
             })
-        words = re.findall(r'[\u0900-\u0963\u0972-\u097f]{2,}', after.get_text_bounded())
-        suggestions = list(dict.fromkeys(words))[:5]
+        words = re.findall(r'[\u0900-\u0963\u0972-\u097f]{4,}', after.get_text_bounded())
+        stored = before.get_text_bounded()
+        suggestions = [word for word in dict.fromkeys(words) if word not in stored][:5]
         review = []
         for field in ('doubtful_words', 'unrepaired_words'):
             for entry in job.report[field]:
@@ -355,4 +361,4 @@ async def download(request: Request, key: str, kind: str):
 
 def serve(port):
     import uvicorn
-    uvicorn.run(app, host='127.0.0.1', port=port, http='h11', loop='asyncio', ws='none')
+    uvicorn.run(app, host='0.0.0.0' if HOSTED else '127.0.0.1', port=port, http='h11', loop='asyncio', ws='none')
