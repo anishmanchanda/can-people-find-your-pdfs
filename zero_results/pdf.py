@@ -1,3 +1,4 @@
+from collections import Counter, defaultdict
 from contextlib import closing
 from ctypes import byref, c_double, create_string_buffer
 from dataclasses import dataclass
@@ -10,6 +11,7 @@ import os
 import re
 import unicodedata
 
+from fontTools import agl
 from fontTools.cffLib import CFFFontSet
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.recordingPen import RecordingPen
@@ -22,6 +24,7 @@ from pypdfium2 import raw
 
 from .legacy import (CURLY_QUOTES, VERIFIED_DEL, decode_legacy, is_legacy_font,
                      legacy_family, quote_defaults)
+from .shapes import quote_shape
 
 
 @dataclass
@@ -45,7 +48,7 @@ def _project(box, c, s):
     return min(u), min(v), max(u), max(v)
 
 
-def _read_page(page, aliases):
+def _read_page(page, aliases, legacy_names=()):
     lines = {}
     with closing(page.get_textpage()) as tp:
         for i in range(raw.FPDFText_CountChars(tp)):
@@ -59,9 +62,10 @@ def _read_page(page, aliases):
             raw.FPDFText_GetFontInfo(tp, i, name, length, None)
             font = name.value.decode('utf-8', 'replace')
             font = aliases.get(font, font)
+            legacy = is_legacy_font(font) or font in legacy_names
             if 0 < code <= 0x10ffff:
                 char = chr(code)
-            elif is_legacy_font(font):
+            elif legacy:
                 char = _UNKNOWN_GLYPH
             else:
                 continue
@@ -110,9 +114,9 @@ def _read_page(page, aliases):
             if char.isspace():
                 current = None
                 continue
-            legacy = is_legacy_font(font)
+            legacy = is_legacy_font(font) or font in legacy_names
             gap = span[0] - current.span[2] if current else 0
-            if current is None or legacy != current.legacy or gap > size * .25:
+            if current is None or font != current.font or gap > size * .25:
                 current = Word(char, font, legacy, box, line_no, angle, span)
                 words.append(current)
             else:
@@ -123,15 +127,19 @@ def _read_page(page, aliases):
 
 
 def read_words(path):
-    with pdf.open(path) as structure:
+    with pdf.open(path) as structure, closing(pdfium.PdfDocument(path)) as doc:
         aliases = _font_aliases(structure)
-    with closing(pdfium.PdfDocument(path)) as doc:
-        return [_page_words(doc, i, aliases) for i in range(len(doc))]
+        pages = [_page_words(doc, i, aliases) for i in range(len(doc))]
+        _, names, _ = _classify_fonts(structure, aliases, pages)
+        for words in pages:
+            for word in words:
+                word.legacy = word.font in names or word.legacy
+        return pages
 
 
-def _page_words(doc, i, aliases):
+def _page_words(doc, i, aliases, legacy_names=()):
     with closing(doc[i]) as page:
-        return _read_page(page, aliases)
+        return _read_page(page, aliases, legacy_names)
 
 
 def _cmap(width, operators):
@@ -242,10 +250,11 @@ def _font_aliases(doc):
             for name in names:
                 if name:
                     aliases[name] = alias
+                    aliases[_without_subset(name)] = alias
     return aliases
 
 
-def _used_fonts(container, resources, aliases, ancestors=()):
+def _used_fonts(container, resources, ancestors=()):
     fonts = resources.get('/Font', {})
     objects = resources.get('/XObject', {})
     seen = set()
@@ -258,12 +267,12 @@ def _used_fonts(container, resources, aliases, ancestors=()):
                 continue
             seen.add(name)
             font = fonts.get(name)
-            if font is not None and any(is_legacy_font(aliases.get(n, n)) for n in _font_names(font)):
+            if font is not None:
                 yield font
         else:
             form = objects.get(name)
             if form is not None and form.get('/Subtype') == pdf.Name.Form and form.objgen not in ancestors:
-                yield from _used_fonts(form, form.get('/Resources', resources), aliases, (*ancestors, form.objgen))
+                yield from _used_fonts(form, form.get('/Resources', resources), (*ancestors, form.objgen))
 
 
 def _descendant(font):
@@ -336,7 +345,7 @@ class _FontOutlines:
     glyphs: dict
 
 
-def _cid_cff_outlines(program, family, entries):
+def _cff_outlines(program, family, entries, cid_keyed):
     embedded = CFFFontSet()
     embedded.decompile(BytesIO(program.read_bytes()), None)
     top = embedded[embedded.fontNames[0]]
@@ -345,10 +354,10 @@ def _cid_cff_outlines(program, family, entries):
     offset = np.array([dx, dy]) * 1000
     codes = {}
     glyphs = {}
-    for name in top.charset:
-        if not name.startswith('cid'):
+    for gid, name in enumerate(top.charset):
+        if name == '.notdef':
             continue
-        cid = int(name[3:])
+        cid = int(name[3:]) if cid_keyed else gid
         pen = RecordingPen()
         top.CharStrings[name].draw(pen)
         points = [point for _, operands in pen.value for point in operands]
@@ -356,8 +365,8 @@ def _cid_cff_outlines(program, family, entries):
             signature = tuple((operator, len(operands)) for operator, operands in pen.value)
             glyphs[cid] = (signature, np.array(points) @ matrix + offset)
         value = entries.get(cid.to_bytes(2), b'')
-        char = _legacy_char(int.from_bytes(value)) if len(value) == 2 else None
-        if char is not None:
+        char = (_legacy_char(int.from_bytes(value)) if len(value) == 2 else None) if cid_keyed else agl.toUnicode(name)
+        if char:
             codes[cid] = {char}
     return _FontOutlines(family, codes, glyphs)
 
@@ -369,8 +378,8 @@ def _embedded_outlines(font, family, entries):
     try:
         if program is None:
             cff = descriptor.get('/FontFile3')
-            if cff is not None and cff.get('/Subtype') == pdf.Name('/CIDFontType0C'):
-                return _cid_cff_outlines(cff, family, entries)
+            if cff is not None and cff.get('/Subtype') in (pdf.Name('/CIDFontType0C'), pdf.Name('/Type1C')):
+                return _cff_outlines(cff, family, entries, cff.Subtype == pdf.Name('/CIDFontType0C'))
             return _FontOutlines(family, {}, {})
         with TTFont(BytesIO(program.read_bytes())) as embedded:
             glyphs = {}
@@ -455,8 +464,6 @@ def _quote_map(outlines, peers):
                                             for shape in references(peer, char)]
         for char in "'\""
     }
-    if not any(straight.values()):
-        return {}  # The decoder may use a marked family default.
     decisions = {}
     for char in CURLY_QUOTES:
         shapes = references(outlines, char)
@@ -466,7 +473,13 @@ def _quote_map(outlines, peers):
                         default=float('inf'))
             if error <= _OUTLINE_TOLERANCE:
                 matches[candidate] = error
-        decisions[char] = next(iter(matches.items())) if len(matches) == 1 else (None, None)
+        if len(matches) == 1:
+            decisions[char] = next(iter(matches.items()))
+        elif not matches and not all(straight.values()):
+            candidate, error = quote_shape(shapes)
+            decisions[char] = (candidate, error) if not straight.get(candidate) else (None, None)
+        elif shapes or any(straight.values()):
+            decisions[char] = (None, None)
     return decisions
 
 
@@ -526,7 +539,99 @@ def _verified_del(font, cid, outlines, peers):
     )
 
 
-def _extraction_pdf(doc, fonts, aliases, evidence):
+_SHORT_EVIDENCE = set('ds dk ij ls dh'.split())
+_WORD_EVIDENCE = set('esa gS dks vkSj ugha fd;k fy, rFkk }kjk Hkh ,oa pkfg, djus gSa Fkk fd bl'.split())
+_ENGLISH = set(('a an and are as at be been by can for from had has have he in is it its may '
+                'of on or shall should that the their them these they this to was were will with '
+                'you your not which who all any also but if into no such than then there upon').split())
+
+
+def _without_subset(name):
+    return re.sub(r'^[A-Z]{6}\+', '', name)
+
+
+def _devanagari(text):
+    return any('\u0900' <= char <= '\u097f' and char.isalpha() for char in text)
+
+
+def _clean_finding(pages):
+    words = [word.text for page in pages for word in page]
+    if not words:
+        return 'This looks like a scan. There is no stored text to repair.'
+    if any(map(_devanagari, words)):
+        return 'The Hindi in this file is already stored correctly. Nothing was changed.'
+    return ("No old Hindi font that this tool knows was found. Nothing was changed. "
+            "If the page shows Hindi, its font isn't supported yet.")
+
+
+def _word_evidence(words):
+    strong = words.keys() & _WORD_EVIDENCE
+    hits = strong | (words.keys() & _SHORT_EVIDENCE if len(strong) >= 2 else set())
+    letters = sum(n for word, n in words.items() if sum(map(str.isalpha, word)) >= 2)
+    share = sum(words[word] for word in hits) / max(letters, 1)
+    ordinary = sum(n for word, n in words.items() if _devanagari(word)
+                   or not any(map(str.isalpha, word))
+                   or word.strip('.,:;()').lower() in _ENGLISH)
+    return len(hits), len(strong), share, 2 * ordinary > words.total()
+
+
+def _shapes_for(outlines, char):
+    return [outlines.glyphs[gid] for gid, chars in outlines.codes.items()
+            if char in chars and gid in outlines.glyphs]
+
+
+def _has_legacy_k(outlines):
+    shapes = _shapes_for(outlines, 'k')
+    # The matra is narrower than it is tall, even with a short headline.
+    return None if not shapes else all(
+        width < height * .55 for width, height in (np.ptp(points, axis=0) for _, points in shapes)
+    )
+
+
+def _classify_fonts(doc, aliases, pages):
+    stored = defaultdict(Counter)
+    for page in pages:
+        for word in page:
+            stored[word.font][word.text] += 1
+    fonts = {}
+    for page in doc.pages:
+        for font in _used_fonts(page, page.obj.get('/Resources', {})):
+            fonts[font.objgen if font.is_indirect else id(font)] = font
+
+    selected, names, evidence, candidates, peers = {}, set(), [], [], []
+    for key, font in fonts.items():
+        base = next(filter(None, _font_names(font)), '')
+        lookup = {aliases.get(name, name) for original in _font_names(font)
+                  if original for name in (original, _without_subset(original))}
+        words = sum((stored[name] for name in lookup), Counter())
+        distinct, strong, share, ordinary = _word_evidence(words)
+        method = 'name' if any(map(is_legacy_font, lookup)) else None
+        stream = font.get('/ToUnicode')
+        outlines = _embedded_outlines(font, '', _unicode_entries(stream) if stream is not None else {})
+        bar = _has_legacy_k(outlines)
+        if not method and distinct >= 4 and share >= .05 and not ordinary and bar is not False:
+            method = 'words'
+        row = dict(font=base, words=words.total(), distinct=distinct, strong=strong,
+                   share=round(share, 4), ordinary_majority=ordinary, k_bar=bar, method=method)
+        evidence.append(row)
+        if method:
+            selected[key] = font
+            names.update(lookup)
+            peers.append(outlines)
+        elif words and not ordinary and bar is not False and words.total() <= 30:
+            candidates.append((key, lookup, row, outlines, set(''.join(words))))
+
+    for key, lookup, row, outlines, used in candidates:
+        if any(sum(any(_outline_error(a, b) <= _OUTLINE_TOLERANCE
+                       for a in _shapes_for(outlines, char) for b in _shapes_for(peer, char))
+                   for char in used if char.isascii() and char.isalpha()) >= 5 for peer in peers):
+            row['method'] = 'shapes'
+            selected[key] = fonts[key]
+            names.update(lookup)
+    return selected, names, evidence
+
+
+def _extraction_pdf(doc, fonts, aliases, legacy_names, evidence):
     """Give PDFium recoverable codes without changing the source or output fonts."""
     records = []
     by_family = {}
@@ -539,7 +644,7 @@ def _extraction_pdf(doc, fonts, aliases, evidence):
     )
     for font in (*fonts.values(), *other_fonts):
         names = [aliases.get(name, name) for name in _font_names(font)]
-        name = next((name for name in names if is_legacy_font(name)), '')
+        name = next((name for name in names if is_legacy_font(name) or name in legacy_names), '')
         if not name:
             continue
         width = 2 if font.Subtype == pdf.Name.Type0 else 1
@@ -697,29 +802,21 @@ def repair(src, dst, *, force=False):
                 report.update(seconds=perf_counter()-start, status='Signed PDF. No output written.')
                 raise SignedPDFError(report)
         aliases = _font_aliases(doc)
-        fonts = {}
-        page_fonts = []
-        for page in doc.pages:
-            found = list(_used_fonts(page, page.obj.get('/Resources', pdf.Dictionary()), aliases))
-            page_fonts.append(bool(found))
-            for font in found:
-                if font.is_indirect:
-                    fonts[font.objgen] = font
-                else:
-                    fonts[id(font)] = font
+        with closing(pdfium.PdfDocument(src)) as original:
+            pages = [_page_words(original, i, aliases) for i in range(len(original))]
+        fonts, legacy_names, report['font_evidence'] = _classify_fonts(doc, aliases, pages)
         if not fonts:
-            report.update(seconds=perf_counter()-start, status='No legacy fonts found. No output written.')
+            report.update(seconds=perf_counter()-start, status='No legacy fonts found. No output written.',
+                          finding=_clean_finding(pages))
             return report
 
         words = {}
         points = {32}
-        extraction = _extraction_pdf(doc, fonts, aliases, report['quote_evidence'])
+        extraction = _extraction_pdf(doc, fonts, aliases, legacy_names, report['quote_evidence'])
         with closing(pdfium.PdfDocument(extraction if extraction is not None else src)) as original:
-            for i, found in enumerate(page_fonts):
-                if not found:
-                    continue
+            for i in range(len(pages)):
                 words[i] = []
-                for word in _page_words(original, i, aliases):
+                for word in _page_words(original, i, aliases, legacy_names):
                     if word.legacy:
                         stored, result, doubtful, unknown, reason = _decode_word(word)
                         if unknown:

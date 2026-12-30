@@ -35,7 +35,6 @@ HOSTED = os.environ.get('RENDER_EXTERNAL_HOSTNAME')  # set by the free host of t
 MAX_PAGES = 40 if HOSTED else 400  # the free host has little memory
 MAX_JOBS = 20
 LIFETIME = 900 if HOSTED else 3600
-NO_LEGACY = "This file's text is already fine, or it's a scan. Nothing was changed."
 
 
 @dataclass
@@ -74,7 +73,7 @@ def repair_job(job, force):
     except (ValueError, OSError):
         return 'error', 'This PDF could not be repaired.', None
     if not report['fonts_repaired']:
-        return 'clean', NO_LEGACY, None
+        return 'clean', report['finding'], report
     if not job.repaired.exists():
         return 'error', 'The page pictures differed. Nothing was changed.', report
     return 'ready', 'Repair complete.', report
