@@ -29,3 +29,13 @@ The tool is being changed after seeing these, so later scores on these files are
 
 ## Second test, on unseen files, fixed 30 Dec 2026, 18:19 before the tool was run on any of them
 Five new files from other offices, 24 words each, 120 in all: Advanced Weapons & Equipment India (fonts Kruti Dev 016, 041 and 043), Rajasthan IT department order (DevLys 010 and 040), Rajasthan Gazette 21 Apr 2016, Uttarakhand Public Service Commission advertisement, Hanumangarh district education office order. Words read from the page pictures by Claude. **Same marks as above, and the tool is run on them once, as it stands when the fixes are done.** Two of them are signed and are repaired with `--force`.
+
+## Second test result, 30 Dec 2026, 18:27: one run on the unseen files, code at commit 0b04ca9
+| | Before | After | Plain OCR |
+|---|---|---|---|
+| Poppler | 0 of 120 | **119 of 120 (99.2%)** | 119 of 120 |
+| PDFium (Chrome) | 0 of 120 | **119 of 120** | |
+| PDFKit (Preview) | not measured | **119 of 120** | |
+
+Pixels that differ: 0 in both readers, on 65 of the 162 pages (all pages of three files, 24 and 23 of the long two). Marks 1 to 4 are met. Mark 5 was checked through the search engines inside Chrome and Preview, not yet by eye in the apps.
+On the first six files the changed tool now finds 146 of 150 (Poppler, PDFium) and 145 (Preview). Those files were used to fix it, so that isn't a fair test.
