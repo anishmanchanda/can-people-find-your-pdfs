@@ -61,3 +61,16 @@ The third test failed because old fonts were recognised by name only. The tool i
 - Two web searches for common old-font words; from the results, in order, the first PDF of each publisher, 16 in all. One didn't download. In two (CWC and ESIC headquarters) no page had at least 8 common old-font words. In two (Nalanda education office and UP Niyukti) the old font isn't in the file, so the page itself shows Latin letters and there is nothing to read.
 - That leaves **11 files, 10 words each, 110 words**, from the first page of each with at least 8 common old-font words: Chhattisgarh Gazette of 20 Mar 2026, Department of Consumer Affairs, Contra Costa county court (California), Central Reserve Police Force magazine, CSJM University Kanpur, Gazette of India of 30 Nov 2026, Karauli college, Bihar teacher training book, BRCM school, Lalsot agriculture college, Faridabad municipal corporation. Four of them have fonts with no real name ("CIDFont+F1").
 **Same marks, one run.** The word-by-word comparison with plain OCR announced for the third test is done on this set.
+
+## Fourth test result, 30 Dec 2026, 23:38: one run, code at commit 0415360. All marks met.
+| | Before | After | Plain OCR |
+|---|---|---|---|
+| Poppler | 0 of 110 | **108 of 110 (98.2%)** | 109 of 110 |
+| PDFium (Chrome) | 0 of 110 | **108 of 110** | |
+
+- **Page unchanged:** 0 pixels differ in both readers on the 119 pages compared (all pages of 7 files, 22 to 24 pages each of the 4 long ones).
+- **Size and speed:** 311 pages, 82,610 words repaired, 74 left alone and listed, 252 marked doubtful, 35 seconds in all on an M-series MacBook with 8 GB.
+- **The two misses:** कार्यों came out with its marks in the wrong order (our fault). The other word is typed with a different letter on the page (सम्बन्घित, a slip in the document) and our list had the usual spelling.
+
+**Word by word against OCR (Tesseract, Hindi and English together, 300 dpi), on the same 11 pages:** both give the same Hindi word 1,893 times. They differ on 37 words that could be lined up. Each printed word was looked at with the two readings unlabelled: **the repaired text was right in 22, OCR in 13, both in 1, neither in 1.** Judged by Claude from the pictures, not by a Hindi speaker. Another 360 words couldn't be lined up, mostly English or picture text that only OCR reads, and 93 on the school notice, where OCR read 83 Hindi words against our 171 because the notice is printed on coloured bands.
+The 13 include real faults of ours, mainly in small print of the Consumer Affairs file and headings of the 2026 Gazette. They are being fixed, so later scores on these files are not a fair test.
