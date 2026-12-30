@@ -43,3 +43,14 @@ On the first six files the changed tool now finds 146 of 150 (Poppler, PDFium) a
 ## Third test, on four more unseen files, fixed 30 Dec 2026, 23:23 before the tool was run on any of them
 After the second test, more letters were corrected, so a new set is needed. Four new files, 25 words each, 100 in all: Employees' State Insurance Corporation clerk recruitment, page 9 (font Kundli, a family not in any earlier test), Rajasthan Subordinate Computer Employee Association letter (Kruti Dev 010 and DevLys 010), UP veterinary university exam notice (Kruti Dev), Rajasthan education department posting order (DevLys 010, signed, so `--force`). Words read from the page pictures by Claude; 32 of the 100 are common words that also appear in the earlier lists.
 **Same marks, one run.** In addition, every word on these four pages where the repaired text and plain OCR disagree is looked at on the page picture, and the count of who was right is published, whichever way it goes.
+
+## Third test result, 30 Dec 2026, 23:27: one run, code at commit 72df863. **Mark 2 failed.**
+| File | Before | After (Poppler and PDFium) | Plain OCR |
+|---|---|---|---|
+| ESIC, font Kundli | 0 of 25 | **0 of 25** | 25 |
+| Rajasthan employee association | 0 of 25 | 25 of 25 | 25 |
+| UP veterinary university | 0 of 25 | 22 of 25 | 24 |
+| Rajasthan education order | 0 of 25 | 25 of 25 | 25 |
+| **All** | **0 of 100** | **72 of 100, below the 90% mark** | **99 of 100** |
+
+Why: the tool recognised old fonts by their names, and Kundli wasn't on its list. It left that file alone and wrongly called its text fine. Pixels that differ: 0 on the three files it repaired (17 pages).
