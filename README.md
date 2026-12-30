@@ -1,6 +1,6 @@
 # Zero Results
 
-We picked 110 Hindi words that anyone can see on the pages of 11 public PDFs, then searched the files for them. Search found none.
+We picked 110 Hindi words that anyone can see on the pages of 11 public PDFs typed in old fonts, then searched the files for them. Search found none.
 
 One example: on 21 September 2022 the Delhi Gazette announced a new police station for Kartavya Path. Open that Gazette and search it for पुलिस (police). You get zero results, with the word in front of you on the page.
 
