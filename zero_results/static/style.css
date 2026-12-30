@@ -1,0 +1,83 @@
+:root {
+  color-scheme: light;
+  --ink: #172926;
+  --muted: #405753;
+  --accent: #00685c;
+  --line: #c5d7d3;
+  --soft: #eef7f4;
+  --paper: #fff;
+  font-family: system-ui, sans-serif;
+  font-size: 17px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: #f7faf9; color: var(--ink); line-height: 1.5; }
+main { width: min(1220px, 100% - 32px); margin: clamp(24px, 5vw, 68px) auto; }
+header { margin-bottom: 24px; }
+h1, h2, h3, p, dl { margin: 0; }
+h1 { font-size: clamp(2.65rem, 7vw, 4.75rem); line-height: 1.04; letter-spacing: -.06em; }
+h2 { font-size: 1.35rem; line-height: 1.2; }
+h3 { font-size: 1rem; }
+header p { color: var(--muted); margin-top: 12px; }
+#drop {
+  text-align: center;
+  padding: clamp(22px, 5vw, 52px) 14px;
+  background: var(--soft);
+  border: 2px dashed #789e95;
+  border-radius: 18px;
+}
+#drop.dragging { background: #d6eee7; border-color: var(--accent); }
+#drop h2 { font-size: clamp(1.55rem, 4vw, 2.35rem); }
+#drop p, .card > p { color: var(--muted); margin-block: 8px 12px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+#drop .actions, .search .actions { justify-content: center; }
+button, .button, select, input[type="search"] {
+  font: inherit;
+  color: var(--ink);
+  border: 1px solid #789e95;
+  border-radius: 8px;
+  background: var(--paper);
+  padding: 8px 13px;
+  min-height: 44px;
+}
+button, .button, select { cursor: pointer; }
+.button { display: inline-flex; align-items: center; text-decoration: none; }
+.primary { background: var(--accent); color: white; border-color: var(--accent); }
+button:disabled { opacity: .6; cursor: default; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.status { margin: 14px 0; }
+.status progress { display: block; width: min(360px, 100%); accent-color: var(--accent); }
+.status button { margin-top: 8px; }
+.search { text-align: center; margin: 22px auto; }
+.search label { font-weight: 700; }
+#query { display: block; width: min(410px, 100%); margin: 8px auto 12px; }
+.page-control { margin-top: 12px; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.pane, .card { border: 1px solid var(--line); border-radius: 14px; background: var(--paper); padding: 16px; }
+.pane h2, .pane .match { text-align: center; }
+.match { color: var(--muted); margin: 4px 0 10px; }
+.match strong { display: block; color: #18643f; font-size: 3.3rem; line-height: 1.05; }
+.match strong.zero { color: #ac292d; }
+.picture { position: relative; border: 1px solid var(--line); }
+.picture img, #difference-image { display: block; width: 100%; height: auto; }
+.lines, .highlights { position: absolute; inset: 0; overflow: hidden; }
+.highlights { pointer-events: none; }
+.hit, .line-target { position: absolute; }
+.hit { border: 1px solid #00685c; background: #7dddc284; }
+.line-target { appearance: none; border: 1px solid transparent; border-radius: 2px; background: transparent; padding: 0; min-height: 0; }
+.line-target:hover, .line-target[aria-pressed="true"] { border-color: var(--accent); background: #00685c18; }
+.card { margin-top: 16px; }
+.card .pair { margin-top: 10px; }
+.copy { white-space: pre-wrap; overflow-wrap: anywhere; padding: 10px; background: var(--soft); border-radius: 8px; min-height: 46px; }
+.metrics { display: flex; flex-wrap: wrap; gap: 12px 32px; margin: 12px 0; }
+.metrics dd { margin: 0; font-size: 1.85rem; font-weight: 700; }
+#difference-image { margin-top: 12px; max-width: 720px; }
+#review, #review-pages:not(:empty) { margin-top: 10px; }
+#review-pages button[aria-pressed="true"] { background: var(--soft); border-color: var(--accent); }
+.review-list { padding: 0; margin: 0; list-style: none; }
+.review-list li { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.crop { width: 130px; height: 45px; object-fit: contain; border: 1px solid var(--line); flex-shrink: 0; }
+.downloads { margin-top: 16px; }
+@media (max-width: 640px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+}

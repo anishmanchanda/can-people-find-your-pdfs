@@ -21,8 +21,21 @@ def main():
     search = commands.add_parser('find')
     search.add_argument('file', type=Path)
     search.add_argument('word')
+    server = commands.add_parser('serve')
+    server.add_argument('--port', type=int, default=8000)
+    watcher = commands.add_parser('watch')
+    watcher.add_argument('folder', type=Path)
+    watcher.add_argument('--out', type=Path)
     args = parser.parse_args()
     try:
+        if args.command == 'serve':
+            from .web import serve
+            serve(args.port)
+            return 0
+        if args.command == 'watch':
+            from .watch import watch
+            watch(args.folder, args.out)
+            return 0
         if args.command == 'fix':
             output = args.o or args.file.with_suffix('.searchable.pdf')
             report = repair(args.file, output, force=args.force)

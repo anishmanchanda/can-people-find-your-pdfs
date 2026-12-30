@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zero Results</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Zero Results</h1>
+    <p>Make old Hindi PDFs searchable while keeping the pages as they look.</p>
+  </header>
+
+  <section id="drop" aria-labelledby="drop-title">
+    <h2 id="drop-title">Drop a Hindi PDF</h2>
+    <p>Up to 40 MB and 400 pages</p>
+    <div class="actions">
+      <button class="primary" id="browse" type="button">Choose a PDF</button>
+      <input id="file" type="file" accept=".pdf,application/pdf" hidden>
+      <button id="sample" type="button" disabled>Try the sample</button>
+    </div>
+    <p id="sample-note" hidden>The sample is unavailable on this installation.</p>
+  </section>
+  <div class="status">
+    <p id="status" role="status"></p>
+    <progress id="progress" aria-label="Repair in progress" hidden></progress>
+    <button type="button" id="force" hidden>Repair anyway</button>
+  </div>
+
+  <div id="results" hidden>
+    <section class="search" aria-labelledby="search-label">
+      <label id="search-label" for="query">Search a word you can see</label>
+      <input id="query" type="search" maxlength="120" autocomplete="off">
+      <div id="suggestions" class="actions" aria-label="Suggested words"></div>
+      <div class="page-control" id="page-control" hidden>
+        <label for="page">Page</label>
+        <select id="page"></select>
+      </div>
+    </section>
+    <div class="pair">
+      <section class="pane" aria-labelledby="original-title">
+        <h2 id="original-title">Your file</h2>
+        <p class="match" id="original-count" aria-live="polite">Enter a word</p>
+        <div class="picture">
+          <img id="original-image" alt="Original PDF page">
+          <div class="lines" id="original-lines"></div>
+          <div class="highlights" id="original-boxes" aria-hidden="true"></div>
+        </div>
+      </section>
+      <section class="pane" aria-labelledby="repaired-title">
+        <h2 id="repaired-title">Repaired file</h2>
+        <p class="match" id="repaired-count" aria-live="polite">Enter a word</p>
+        <div class="picture">
+          <img id="repaired-image" alt="Repaired PDF page">
+          <div class="lines" id="repaired-lines"></div>
+          <div class="highlights" id="repaired-boxes" aria-hidden="true"></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="card" aria-labelledby="copy-title">
+      <h2 id="copy-title">Copy the same line</h2>
+      <p>Choose a line on either page picture or use the line menu.</p>
+      <label for="line">Line</label>
+      <select id="line"></select>
+      <div class="pair">
+        <div><h3>Your file</h3><p id="copy-original" class="copy"></p></div>
+        <div><h3>Repaired file</h3><p id="copy-repaired" class="copy" lang="hi"></p></div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="difference-title">
+      <h2 id="difference-title">Is the page unchanged?</h2>
+      <dl class="metrics">
+        <div><dt>Pages compared</dt><dd id="compared"></dd></div>
+        <div><dt>Pixels that differ</dt><dd id="pixels"></dd></div>
+      </dl>
+      <button id="difference" type="button" aria-expanded="false" aria-controls="difference-image">Show difference picture</button>
+      <img id="difference-image" alt="Difference between the two page pictures. Identical areas are black." hidden>
+    </section>
+
+    <section class="card" aria-labelledby="review-title">
+      <h2 id="review-title">Words to check</h2>
+      <div id="review-pages" class="actions"></div>
+      <div id="review"></div>
+    </section>
+    <div class="actions downloads">
+      <a id="download-pdf" class="button primary">Download repaired PDF</a>
+      <a id="download-report" class="button">Download report</a>
+    </div>
+  </div>
+</main>
+</body>
+</html>
