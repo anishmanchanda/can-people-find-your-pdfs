@@ -1,6 +1,8 @@
 # Zero Results
 
-On 21 September 2022 the Delhi Gazette announced a new police station for Kartavya Path. Open that Gazette and search it for पुलिस (police). You get zero results, with the word in front of you on the page.
+We picked 110 Hindi words that anyone can see on the pages of 11 public PDFs, then searched the files for them. Search found none.
+
+One example: on 21 September 2022 the Delhi Gazette announced a new police station for Kartavya Path. Open that Gazette and search it for पुलिस (police). You get zero results, with the word in front of you on the page.
 
 Many Hindi PDFs were typed in old fonts such as Kruti Dev. These fonts draw Hindi shapes over English letters, so the page shows **भारत** while the file stores `Hkkjr`. Search, copy and paste, and screen readers all get `Hkkjr`.
 
@@ -8,6 +10,16 @@ Zero Results repairs the text inside the PDF. The pages look exactly the same af
 
 - **Live demo:** https://zero-results.onrender.com (free hosting, so the first visit can take a minute; please don't upload private files there)
 - **Video:** https://youtu.be/438A0sIGar4
+
+## Try it in 60 seconds
+
+1. Open https://zero-results.onrender.com. If it has been asleep, it takes up to a minute to wake.
+2. Press **Try a real Gazette page**. It loads two pages of that Delhi Gazette.
+3. Type `पुलिस` in the search box. Your file: 0. The repaired file: 4.
+4. Change to page 2 and search `छोड़कर` ("excluding"). Your file: 0. The repaired file: 28.
+5. Press **Download repaired PDF**, open it in your own PDF reader, and search there.
+
+Or drop in an old Hindi PDF of your own. If the tool doesn't know its font, it says so.
 
 ## Who has this problem
 

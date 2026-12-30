@@ -6,7 +6,9 @@
 
 **The problem it solves**
 
-On 21 September 2022 the Delhi Gazette announced a new police station for Kartavya Path. Search that Gazette for पुलिस (police) and you get zero results, with the word in front of you on the page.
+We picked 110 Hindi words that anyone can see on the pages of 11 public PDFs, then searched the files for them. Search found none.
+
+One example: on 21 September 2022 the Delhi Gazette announced a new police station for Kartavya Path. Search that Gazette for पुलिस (police) and you get zero results, with the word in front of you on the page.
 
 Many Hindi PDFs were typed in old fonts such as Kruti Dev, which draw Hindi shapes over English letters. The page shows भारत, but the file stores "Hkkjr". Search, copy and screen readers all get the wrong text.
 
@@ -14,7 +16,15 @@ In June 2026 Dr. Nitin Kulkarni, Director of the ICFRE Rain Forest Research Inst
 
 Zero Results repairs the text inside the PDF and compares every page before saving, so the document looks exactly the same. On that Gazette page the same search now finds the word 4 times. Anyone who has to find, quote or read old Hindi circulars, gazettes and court papers can use it on one file or on a whole folder.
 
-On 11 new files from two web searches, search found 0 of 110 listed words before the repair and 108 after. No pixel changed on the 119 pages compared.
+After the repair, search found 108 of those 110 words. The files came from two web searches and the tool hadn't seen them before. No pixel changed on the 119 pages compared.
+
+**Try it in 60 seconds**
+
+1. Open https://zero-results.onrender.com (it can take a minute to wake).
+2. Press "Try a real Gazette page".
+3. Search पुलिस: 0 in your file, 4 in the repaired one.
+4. On page 2, search छोड़कर: 0 and 28.
+5. Download the repaired PDF and search it in your own reader. Or drop in an old Hindi PDF of your own.
 
 **Challenges we ran into**
 
