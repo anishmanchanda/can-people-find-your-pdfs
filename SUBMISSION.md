@@ -31,4 +31,4 @@ Claude and Codex wrote most of the code, tests and text under the entrant's dire
 
 **Technologies:** Python, FastAPI, pikepdf, PDFium, fontTools, NumPy, HTML, CSS, JavaScript, Docker
 
-**Links:** code [[REPO]] · live demo [[DEMO]] · video [[VIDEO]]
+**Links:** code https://github.com/anishmanchanda/hack-zero-results · live demo [[DEMO]] · video [[VIDEO]]
