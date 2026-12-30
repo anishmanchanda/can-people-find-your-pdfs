@@ -876,6 +876,7 @@ def repair(src, dst, *, force=False):
 
             words = {}
             points = {32}
+            kept_words = 0
             extraction = _extraction_pdf(doc, fonts, aliases, legacy_names, report['quote_evidence'])
             with closing(pdfium.PdfDocument(extraction if extraction is not None else source)) as original:
                 for i in range(len(pages)):
@@ -887,6 +888,12 @@ def repair(src, dst, *, force=False):
                                 report['unrepaired_words'].append(dict(
                                     page=i+1, stored_text=stored, reason=reason,
                                     unknown_characters=unknown, box=word.box))
+                                # Neutralising the font hides its old text, so write that text back.
+                                kept = ''.join(char for char in stored if char.isprintable() and char != _UNKNOWN_GLYPH)
+                                if kept.strip():
+                                    words[i].append((word, kept))
+                                    points.update(map(ord, kept))
+                                    kept_words += 1
                                 continue
                             words[i].append((word, result))
                             points.update(map(ord, result))
@@ -895,7 +902,7 @@ def repair(src, dst, *, force=False):
                                 report['doubtful_words'].append(dict(
                                     page=i+1, stored_text=stored, result=result, box=word.box,
                                     reason=reason))
-        report['words_repaired'] = sum(map(len, words.values()))
+        report['words_repaired'] = sum(map(len, words.values())) - kept_words
         report['words_unrepaired'] = len(report['unrepaired_words'])
         report['fonts_repaired'] = len(fonts)
         font, codes = _glyph_font(doc, points)

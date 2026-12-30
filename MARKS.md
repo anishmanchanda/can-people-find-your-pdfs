@@ -79,3 +79,10 @@ The 13 include real faults of ours, mainly in small print of the Consumer Affair
 After test 4 more faults were fixed: the order of marks, half letters, and reused font names that turned some English into Hindi. The final version finds 146 of 150, 120 of 120, 99 of 100 and 109 of 110, and no pixel differs. These files were used to find the faults, so the scores for unseen files are the ones above: 119 of 120, 72 of 100 and 108 of 110.
 Some of the words OCR won in test 4 were already wrong in the original, in modern fonts that this tool doesn't touch (for example प्रकाजित for प्रकाशित in the 2026 Gazette).
 Across 38 PDFs, words whose marks can't occur in Hindi fell from 1,762 to 213. All 213 are listed for the user to check.
+
+## Corrections, 31 Dec 2026, 00:21, after an independent review
+- **How test 4's files were chosen.** The text above says the files were taken "in order, the first PDF of each publisher" and "by a rule, not by hand". That is wrong. The 16 files were picked by hand from the results of two web searches, and several publishers that ranked higher were passed over. What is true: they were picked, and the words fixed, before the tool was run on any of them, and the page in each file was chosen by a rule. The score stands.
+- **The school notice.** The text above says OCR read 83 Hindi words against our 171 "because the notice is printed on coloured bands". Our 171 included English wrongly turned into Hindi, a fault fixed later (the final version gives 153), and the cause was never tested. That comparison is withdrawn.
+- **The word check was not fully blind.** Two of the 37 words (सम्बन्घित and कार्यों) had been seen in the tool's output before, and one of them was settled by its stored characters because both readings look the same.
+- **Unread words.** The tool said that words it couldn't read were left as they were. In fact their old text was removed along with the font's. Now it is written back, and a test checks this.
+- **Pixel check.** The tool itself compares pages with PDFium only. The benchmark compares with PDFium and Poppler.

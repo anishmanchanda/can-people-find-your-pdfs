@@ -256,6 +256,7 @@ def test_unmatched_curly_does_not_use_default_when_straight_glyphs_exist(tmp_pat
     assert report['words_unrepaired'] == 1
     assert report['unrepaired_words'][0]['unknown_characters'] == ['’']
     assert 'no unique straight-outline match' in report['unrepaired_words'][0]['reason']
+    assert engine.find(src, '’;d') == engine.find(dst, '’;d') == 1  # an unread word keeps its old text
 
 
 def test_curly_matches_straight_outline_from_peer_subset(tmp_path):

@@ -24,17 +24,17 @@ The pass marks were written before each test, and every result is in [MARKS.md](
 | 1, used to build the tool | 6 | 1 of 150 | 143 of 150 | 147 of 150 |
 | 2, unseen files | 5 | 0 of 120 | 119 of 120 | 119 of 120 |
 | 3, unseen files | 4 | 0 of 100 | **72 of 100, failed** | 99 of 100 |
-| 4, unseen files picked by a rule | 11 | 0 of 110 | 108 of 110 | 109 of 110 |
+| 4, unseen files from two web searches | 11 | 0 of 110 | 108 of 110 | 109 of 110 |
 
 **Why test 3 failed.** The tool knew old fonts by name, and one file used a font called Kundli. It now looks at the words and letter shapes instead. In test 4, four files had fonts with no real name at all.
 
-**The page doesn't change.** In test 4, no pixel differed on the 119 pages compared, in two PDF readers. The tool makes the same check on every page before it saves a file, and refuses to save if one pixel is different.
+**The page doesn't change.** In test 4, no pixel differed on the 119 pages compared, in two PDF readers. Before it saves a file, the tool compares every page itself with one of those readers (PDFium, the one inside Chrome), and refuses to save if a pixel is different.
 
 **Speed.** Test 4 was 311 pages and 82,610 words. It took 35 seconds on a MacBook Air (M2, 8 GB).
 
 ### Why not OCR?
 
-OCR reads the page as a picture, and it is good. On the word lists it did slightly better than this tool. The difference shows on whole pages. On the 11 pages of test 4, the two agreed on 1,893 Hindi words and differed on 37 that could be lined up. Each of the 37 was judged from the picture, without knowing which reading was whose:
+OCR reads the page as a picture, and it is good. On the word lists it did slightly better than this tool. The difference shows on whole pages. On the 11 pages of test 4, the two agreed on 1,893 Hindi words and differed on 37 that could be lined up. Each of the 37 was judged from the picture with the two readings unlabelled:
 
 | Right | Words |
 |---|---|
@@ -43,7 +43,7 @@ OCR reads the page as a picture, and it is good. On the word lists it did slight
 | Both | 1 |
 | Neither | 1 |
 
-OCR also skipped about half the Hindi on a school notice printed on coloured bands. It is still the only choice for scans, which this tool can't repair.
+OCR is still the only choice for scans, which this tool can't repair.
 
 ## Try it
 
@@ -73,7 +73,7 @@ Without the page:
 4. **Write the text back.** The old text stops being readable by search, and the correct word goes on top as invisible text.
 5. **Compare every page** before saving.
 
-Words it isn't sure about are listed for you to check. Words it can't read are left as they were, and listed too.
+Words it isn't sure about are listed for you to check. Words it can't read keep their old text, and are listed too.
 
 ## Limits
 

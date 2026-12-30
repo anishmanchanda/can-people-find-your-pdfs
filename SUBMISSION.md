@@ -12,7 +12,7 @@ In June 2026 Dr. Nitin Kulkarni, Director of the ICFRE Rain Forest Research Inst
 
 Zero Results repairs the text inside the PDF and compares every page before saving, so the document looks exactly the same. Anyone who has to find, quote or read old Hindi circulars, gazettes and court papers can use it on one file or on a whole folder.
 
-On 11 new files picked by a rule, search found 0 of 110 listed words before the repair and 108 after. No pixel changed on the 119 pages compared.
+On 11 new files from two web searches, search found 0 of 110 listed words before the repair and 108 after. No pixel changed on the 119 pages compared.
 
 **Challenges we ran into**
 
