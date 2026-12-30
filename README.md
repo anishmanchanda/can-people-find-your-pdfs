@@ -6,8 +6,8 @@ Many Hindi PDFs were typed in old fonts such as Kruti Dev. These fonts draw Hind
 
 Zero Results repairs the text inside the PDF. The pages look exactly the same afterwards.
 
-- **Live demo:** [[DEMO]] (free hosting, so the first visit can take a minute; please don't upload private files there)
-- **Video:** [[VIDEO]]
+- **Live demo:** https://zero-results.onrender.com (free hosting, so the first visit can take a minute; please don't upload private files there)
+- **Video:** https://youtu.be/438A0sIGar4
 
 ## Who has this problem
 

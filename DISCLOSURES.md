@@ -1,6 +1,6 @@
 # Disclosures
 
-**When.** All project code was written between 30 December 2026, 18:04 IST and the submission. The history of this repository shows the order. No code from earlier projects was used.
+**When.** All project code was written after the official start (30 December 2026, 18:00 IST). The first file is from 18:04, and the history of this repository shows the order. No code from earlier projects was used.
 
 **AI use.** Claude (Anthropic) chose the approach, set the pass marks, read the test words from the page pictures, wrote the scoring scripts, tested the tool and wrote the text. Codex (OpenAI) wrote most of the code in this repository from Claude's written briefs. Anish Manchanda entered the project, directed the work and is responsible for it. The voice in the video is synthetic (Kokoro).
 
