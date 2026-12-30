@@ -1,0 +1,331 @@
+{
+ "stats": {
+  "cggad": {
+   "ours": 160,
+   "ocr": 326,
+   "same": 157,
+   "not_aligned": 170
+  },
+  "consumer": {
+   "ours": 203,
+   "ocr": 200,
+   "same": 174,
+   "not_aligned": 26
+  },
+  "contracosta": {
+   "ours": 71,
+   "ocr": 71,
+   "same": 68,
+   "not_aligned": 0
+  },
+  "crpf": {
+   "ours": 301,
+   "ocr": 303,
+   "same": 295,
+   "not_aligned": 10
+  },
+  "csjmu": {
+   "ours": 146,
+   "ocr": 148,
+   "same": 136,
+   "not_aligned": 12
+  },
+  "egaz26": {
+   "ours": 223,
+   "ocr": 219,
+   "same": 210,
+   "not_aligned": 11
+  },
+  "karauli": {
+   "ours": 79,
+   "ocr": 82,
+   "same": 75,
+   "not_aligned": 6
+  },
+  "scertbihar": {
+   "ours": 570,
+   "ocr": 554,
+   "same": 546,
+   "not_aligned": 16
+  },
+  "school": {
+   "ours": 171,
+   "ocr": 83,
+   "same": 80,
+   "not_aligned": 93
+  },
+  "sknau": {
+   "ours": 69,
+   "ocr": 70,
+   "same": 65,
+   "not_aligned": 8
+  },
+  "ulbhry": {
+   "ours": 92,
+   "ocr": 98,
+   "same": 87,
+   "not_aligned": 8
+  }
+ },
+ "key": [
+  {
+   "n": 1,
+   "file": "ulbhry",
+   "ours": "A",
+   "A": "क्रमांक",
+   "B": "कमांक"
+  },
+  {
+   "n": 2,
+   "file": "karauli",
+   "ours": "A",
+   "A": "सम्बन्घित",
+   "B": "सम्बन्धित"
+  },
+  {
+   "n": 3,
+   "file": "egaz26",
+   "ours": "B",
+   "A": "हितबद्ध",
+   "B": "हितबद्व"
+  },
+  {
+   "n": 4,
+   "file": "contracosta",
+   "ours": "B",
+   "A": "गेर",
+   "B": "गैर"
+  },
+  {
+   "n": 5,
+   "file": "ulbhry",
+   "ours": "B",
+   "A": "नएनि0एफ",
+   "B": "न0नि0फ"
+  },
+  {
+   "n": 6,
+   "file": "egaz26",
+   "ours": "A",
+   "A": "प्रकाजित",
+   "B": "प्रकाशित"
+  },
+  {
+   "n": 7,
+   "file": "ulbhry",
+   "ours": "A",
+   "A": "ई0डबल्यू0एस",
+   "B": "ई0डबल्यूएएस"
+  },
+  {
+   "n": 8,
+   "file": "scertbihar",
+   "ours": "A",
+   "A": "ज़रूरत",
+   "B": "जरूरत"
+  },
+  {
+   "n": 9,
+   "file": "scertbihar",
+   "ours": "B",
+   "A": "लाजमी",
+   "B": "लाज़मी"
+  },
+  {
+   "n": 10,
+   "file": "crpf",
+   "ours": "A",
+   "A": "ज़्ाुल्फ़िकार",
+   "B": "जुल्फिकार"
+  },
+  {
+   "n": 11,
+   "file": "ulbhry",
+   "ours": "A",
+   "A": "ए0ई0ओ",
+   "B": "ए0ई0आओए"
+  },
+  {
+   "n": 12,
+   "file": "consumer",
+   "ours": "A",
+   "A": "ान",
+   "B": "में"
+  },
+  {
+   "n": 13,
+   "file": "consumer",
+   "ours": "A",
+   "A": "िदखाने",
+   "B": "दिखाने"
+  },
+  {
+   "n": 14,
+   "file": "scertbihar",
+   "ours": "A",
+   "A": "तेज़ी",
+   "B": "तेजी"
+  },
+  {
+   "n": 15,
+   "file": "egaz26",
+   "ours": "B",
+   "A": "रेल",
+   "B": "रे"
+  },
+  {
+   "n": 16,
+   "file": "csjmu",
+   "ours": "A",
+   "A": "प्रेषितः",
+   "B": "प्रेषित"
+  },
+  {
+   "n": 17,
+   "file": "consumer",
+   "ours": "B",
+   "A": "अनुमानों",
+   "B": "अनमु"
+  },
+  {
+   "n": 18,
+   "file": "consumer",
+   "ours": "B",
+   "A": "रूपए",
+   "B": "पए"
+  },
+  {
+   "n": 19,
+   "file": "consumer",
+   "ours": "B",
+   "A": "वर्ष",
+   "B": "वष"
+  },
+  {
+   "n": 20,
+   "file": "contracosta",
+   "ours": "A",
+   "A": "द्ध",
+   "B": "द्ध॒"
+  },
+  {
+   "n": 21,
+   "file": "scertbihar",
+   "ours": "B",
+   "A": "पादयचर्या",
+   "B": "पाठ्यचर्या"
+  },
+  {
+   "n": 22,
+   "file": "csjmu",
+   "ours": "B",
+   "A": "बी0एएससी",
+   "B": "बी0एससी"
+  },
+  {
+   "n": 23,
+   "file": "consumer",
+   "ours": "A",
+   "A": "दर्शाने",
+   "B": "दशनि"
+  },
+  {
+   "n": 24,
+   "file": "consumer",
+   "ours": "B",
+   "A": "मांग",
+   "B": "मागं"
+  },
+  {
+   "n": 25,
+   "file": "karauli",
+   "ours": "A",
+   "A": "कार्याें",
+   "B": "कार्यों"
+  },
+  {
+   "n": 26,
+   "file": "scertbihar",
+   "ours": "B",
+   "A": "मुकाबला",
+   "B": "मुक़ाबला"
+  },
+  {
+   "n": 27,
+   "file": "csjmu",
+   "ours": "B",
+   "A": "मूल्यांकन",
+   "B": "मल्ूयांकन"
+  },
+  {
+   "n": 28,
+   "file": "contracosta",
+   "ours": "A",
+   "A": "स्त्राी",
+   "B": "स्त्री"
+  },
+  {
+   "n": 29,
+   "file": "cggad",
+   "ours": "B",
+   "A": "एतदद्वारा",
+   "B": "एतद्द्वारा"
+  },
+  {
+   "n": 30,
+   "file": "scertbihar",
+   "ours": "B",
+   "A": "जरूरत",
+   "B": "ज़रूरत"
+  },
+  {
+   "n": 31,
+   "file": "consumer",
+   "ours": "B",
+   "A": "दशनि",
+   "B": "दर्शाने"
+  },
+  {
+   "n": 32,
+   "file": "consumer",
+   "ours": "A",
+   "A": "खच",
+   "B": "खर्च"
+  },
+  {
+   "n": 33,
+   "file": "scertbihar",
+   "ours": "B",
+   "A": "जरूरत",
+   "B": "ज़रूरत"
+  },
+  {
+   "n": 34,
+   "file": "scertbihar",
+   "ours": "B",
+   "A": "बहुपरिप्रेक्नीय",
+   "B": "बहुपरिप्रेक्षीय"
+  },
+  {
+   "n": 35,
+   "file": "consumer",
+   "ours": "A",
+   "A": "आवती",
+   "B": "आवर्ती"
+  },
+  {
+   "n": 36,
+   "file": "egaz26",
+   "ours": "B",
+   "A": "प्राधिकार",
+   "B": "प्राजधकार"
+  },
+  {
+   "n": 37,
+   "file": "csjmu",
+   "ours": "A",
+   "A": "एतद्द्वारा",
+   "B": "एतदद्वारा"
+  }
+ ]
+}

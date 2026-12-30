@@ -74,3 +74,8 @@ The third test failed because old fonts were recognised by name only. The tool i
 
 **Word by word against OCR (Tesseract, Hindi and English together, 300 dpi), on the same 11 pages:** both give the same Hindi word 1,893 times. They differ on 37 words that could be lined up. Each printed word was looked at with the two readings unlabelled: **the repaired text was right in 22, OCR in 13, both in 1, neither in 1.** Judged by Claude from the pictures, not by a Hindi speaker. Another 360 words couldn't be lined up, mostly English or picture text that only OCR reads, and 93 on the school notice, where OCR read 83 Hindi words against our 171 because the notice is printed on coloured bands.
 The 13 include real faults of ours, mainly in small print of the Consumer Affairs file and headings of the 2026 Gazette. They are being fixed, so later scores on these files are not a fair test.
+
+## The final code on all four sets, 30 Dec 2026, 23:55. Not a fair test
+After test 4 more faults were fixed: the order of marks, half letters, and reused font names that turned some English into Hindi. The final version finds 146 of 150, 120 of 120, 99 of 100 and 109 of 110, and no pixel differs. These files were used to find the faults, so the scores for unseen files are the ones above: 119 of 120, 72 of 100 and 108 of 110.
+Some of the words OCR won in test 4 were already wrong in the original, in modern fonts that this tool doesn't touch (for example प्रकाजित for प्रकाशित in the 2026 Gazette).
+Across 38 PDFs, words whose marks can't occur in Hindi fell from 1,762 to 213. All 213 are listed for the user to check.
