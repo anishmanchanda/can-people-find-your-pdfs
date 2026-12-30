@@ -55,3 +55,9 @@ After the second test, more letters were corrected, so a new set is needed. Four
 
 Why: the tool recognised old fonts by their names, and Kundli wasn't on its list. It left that file alone and wrongly called its text fine. Pixels that differ: 0 on the three files it repaired (17 pages).
 Checked afterwards: one of the three words missed in the veterinary notice was an error in our list. The page itself prints निधारित (a spelling mistake in the notice), and we had written निर्धारित. The score is left as it was. The other two hold श् drawn by a curly quote, which the tool couldn't identify, so it left those words alone and said so.
+
+## Fourth test, on new files, fixed 30 Dec 2026, 23:36 before the tool was run on any of them
+The third test failed because old fonts were recognised by name only. The tool is being changed to recognise them by what their text and shapes look like. This set checks that on files chosen by a rule, not by hand:
+- Two web searches for common old-font words; from the results, in order, the first PDF of each publisher, 16 in all. One didn't download. In two (CWC and ESIC headquarters) no page had at least 8 common old-font words. In two (Nalanda education office and UP Niyukti) the old font isn't in the file, so the page itself shows Latin letters and there is nothing to read.
+- That leaves **11 files, 10 words each, 110 words**, from the first page of each with at least 8 common old-font words: Chhattisgarh Gazette of 20 Mar 2026, Department of Consumer Affairs, Contra Costa county court (California), Central Reserve Police Force magazine, CSJM University Kanpur, Gazette of India of 30 Nov 2026, Karauli college, Bihar teacher training book, BRCM school, Lalsot agriculture college, Faridabad municipal corporation. Four of them have fonts with no real name ("CIDFont+F1").
+**Same marks, one run.** The word-by-word comparison with plain OCR announced for the third test is done on this set.
