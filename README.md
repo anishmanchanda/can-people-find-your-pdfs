@@ -1,0 +1,96 @@
+# Zero Results
+
+You can see the word on the page. Search says it isn't there.
+
+Many Hindi PDFs were typed in old fonts such as Kruti Dev. These fonts draw Hindi shapes over English letters, so the page shows **भारत** while the file stores `Hkkjr`. Search, copy and paste, and screen readers all get `Hkkjr`.
+
+Zero Results repairs the text inside the PDF. The pages look exactly the same afterwards.
+
+- **Live demo:** [[DEMO]] (free hosting, so the first visit can take a minute; please don't upload private files there)
+- **Video:** [[VIDEO]]
+
+## Who has this problem
+
+In June 2026 Dr. Nitin Kulkarni, Director of the ICFRE Rain Forest Research Institute in Jorhat, sent staff [a circular](https://rfri.icfre.gov.in/circular-files/circular38.pdf). It says fonts such as Kruti Dev cause "readability errors" and restrict access for visually impaired people who use screen readers. All official writing there must now be in Unicode, following a rule for central government offices.
+
+That helps new documents. The old PDFs stay broken, and new ones are still being made: one of our test files is the Gazette of India of 30 November 2026.
+
+## Results
+
+The pass marks were written before each test, and every result is in [MARKS.md](MARKS.md), including the one that failed. Words were read from the page pictures first. Then a separate script searched for them in the original and the repaired file.
+
+| Test | Files | Found before | Found after | Plain OCR |
+|---|---|---|---|---|
+| 1, used to build the tool | 6 | 1 of 150 | 143 of 150 | 147 of 150 |
+| 2, unseen files | 5 | 0 of 120 | 119 of 120 | 119 of 120 |
+| 3, unseen files | 4 | 0 of 100 | **72 of 100, failed** | 99 of 100 |
+| 4, unseen files picked by a rule | 11 | 0 of 110 | 108 of 110 | 109 of 110 |
+
+**Why test 3 failed.** The tool knew old fonts by name, and one file used a font called Kundli. It now looks at the words and letter shapes instead. In test 4, four files had fonts with no real name at all.
+
+**The page doesn't change.** In test 4, no pixel differed on the 119 pages compared, in two PDF readers. The tool makes the same check on every page before it saves a file, and refuses to save if one pixel is different.
+
+**Speed.** Test 4 was 311 pages and 82,610 words. It took 35 seconds on a MacBook Air (M2, 8 GB).
+
+### Why not OCR?
+
+OCR reads the page as a picture, and it is good. On the word lists it did slightly better than this tool. The difference shows on whole pages. On the 11 pages of test 4, the two agreed on 1,893 Hindi words and differed on 37 that could be lined up. Each of the 37 was judged from the picture, without knowing which reading was whose:
+
+| Right | Words |
+|---|---|
+| Zero Results | 22 |
+| OCR | 13 |
+| Both, or neither | 2 |
+
+OCR also skipped about half the Hindi on a school notice printed on coloured bands. It is still the only choice for scans, which this tool can't repair.
+
+## Try it
+
+You need Python 3.11 or newer.
+
+```sh
+sh run.sh
+```
+
+Then open http://127.0.0.1:8000 and choose **Try a real Gazette page**. Your files stay on your computer.
+
+Without the page:
+
+```sh
+.venv/bin/python -m zero_results fix old.pdf          # writes old.searchable.pdf
+.venv/bin/python -m zero_results find old.pdf भारत     # counts matches
+.venv/bin/python -m zero_results watch FOLDER         # repairs every new PDF in a folder
+```
+
+`sh test.sh` runs the tests.
+
+## How it works
+
+1. **Find the old fonts.** By name, by common words that only make sense in this typing system (`esa` is में, `gS` is है), or by the shapes of the letters.
+2. **Turn the codes into Hindi.** Old fonts store marks in the order they were typed. Unicode stores them in the order they are spoken, so ि and the र् above a letter have to move.
+3. **Ask the font when a code has two meanings.** A curly quote draws श् in some fonts and ष् in others. The tool compares the shapes inside the PDF.
+4. **Write the text back.** The old text stops being readable by search, and the correct word goes on top as invisible text.
+5. **Compare every page** before saving.
+
+Words it isn't sure about are listed for you to check. Words it can't read are left as they were, and listed too.
+
+## Limits
+
+- Only fonts that share the Kruti Dev and DevLys typing system: Kruti Dev, DevLys, Kundli and Chandini so far. Chanakya, Shree-Lipi and others use different codes and are left alone.
+- Scans have no stored text to repair. Use OCR.
+- If the old font isn't inside the file, the page itself shows English letters, and that doesn't change.
+- Decorative headings drawn as shapes aren't text, so they can't be found.
+- Repairing a digitally signed PDF breaks its signature. The tool asks first. Keep the original.
+- The word lists and the comparison with OCR were judged by an AI from the page pictures. No Hindi-speaking person has checked them, and nobody outside the project has used the tool yet.
+
+## What already exists
+
+There are many websites that convert pasted Kruti Dev text to Unicode. There is an NVDA add-on for reading Nepali legacy fonts, a paid service that turns such PDFs into Word files, and OCRmyPDF, which adds an OCR text layer. We found no tool that gives back the same PDF with its own text corrected, but we only searched the web.
+
+## Sources and AI use
+
+Test files are public PDFs from government and school websites, listed in [SOURCES.md](SOURCES.md). They aren't copied here. The one sample included is pages 1 and 2 of the Delhi Gazette of 21 September 2022; Indian copyright law (Copyright Act 1957, section 52(1)(q)) allows matter published in an official Gazette to be reproduced.
+
+AI wrote the code and this text. See [DISCLOSURES.md](DISCLOSURES.md).
+
+MIT licence.

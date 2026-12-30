@@ -35,7 +35,7 @@ _MAP.update({
     'z': '्र', 'ª': '्र', 'Ì': 'द्द', 'ð': 'द्भ',
     '¶': 'फ्', 'Q+': 'फ़', '¶+': 'फ़्', 'd+': 'क़', 'D+': 'क़्',
     '[+k': 'ख़', '[+': 'ख़्', 'x+': 'ग़', 'X+': 'ग़्', 'T+': 'ज़्',
-    't+': 'ज़', 'M+': 'ड़', '<+': 'ढ़', 'j+': 'ऱ', 'u+': 'ऩ',
+    't+': 'ज़', 'T+k': 'ज़', 'M+': 'ड़', '<+': 'ढ़', 'j+': 'ऱ', 'u+': 'ऩ',
     'Ä': 'घ', 'Ë': 'ध्', 'Ó': 'श्', 'Ò': 'भ्', 'Ük': 'श्र', 'Ü': 'श्र्',
     '„': 'दृ',
     '°': '°', 'µ': '–', '¿': 'ऽ', '¥': 'ञ',
@@ -72,6 +72,11 @@ _CLUSTER = rf'(?:{_CONSONANT}्)*{_CONSONANT}(?:्)?'
 _SIGNS = 'ािीुूृॄॅॆेैॉॊोौॢॣ'
 _FINAL_MARKS = 'ंँः'
 _MARKS = _SIGNS + _FINAL_MARKS + '़'
+_DEPENDENT_VOWELS = _SIGNS + 'ऺऻॎॏॕॖॗ'
+_INVALID_HINDI = re.compile(
+    rf'^[\W_]*?(?=[{_DEPENDENT_VOWELS}{_FINAL_MARKS}ऀ़्॑-॔])'
+    rf'|्[{_DEPENDENT_VOWELS}]|[{_DEPENDENT_VOWELS}][{_DEPENDENT_VOWELS}़]'
+)
 _SYLLABLE = rf'{_CLUSTER}[{_SIGNS}{_FINAL_MARKS}]*'
 _MARK_SEQUENCE = re.compile(rf'([अ-औक-ह])([{_MARKS}]+)')
 _COMBINED_VOWELS = {
@@ -89,6 +94,10 @@ def _order_marks(match):
     finals = ''.join(mark for mark in marks if mark in _FINAL_MARKS)
     return _VOWEL_PAIRS.sub(lambda pair: _COMBINED_VOWELS[pair[0]],
                             base + nukta + vowels) + finals
+
+
+def invalid_hindi(text):
+    return bool(_INVALID_HINDI.search(text))
 
 
 CURLY_QUOTES = '‘’“”'
@@ -148,11 +157,14 @@ def decode_legacy(text, font='', quotes=None):
     result = re.sub(rf'([{_SIGNS}{_FINAL_MARKS}]+)((?:्{_CONSONANT})+)', r'\2\1', result)
     result = _MARK_SEQUENCE.sub(_order_marks, result)
     result = re.sub(rf'({_SYLLABLE})Z', r'र्\1', result)
-    result = unicodedata.normalize('NFC', result)
+    result = _MARK_SEQUENCE.sub(_order_marks, result)
+    # Authors also use the visarga glyph as a leading or standalone colon.
+    result = re.sub(r'^([^\w]*?)(ः+)', lambda m: m[1] + ':' * len(m[2]), result)
     doubtful |= '\ue000' in result or 'Z' in result
+    result = unicodedata.normalize('NFC', result.replace('\ue000', 'ि'))
     without_valid_signs = re.sub(rf'{_CONSONANT}[{_SIGNS}]', '', result)
     doubtful |= any(sign in without_valid_signs for sign in _SIGNS)
-    return result.replace('\ue000', 'ि'), bool(doubtful or unknown), unknown
+    return result, bool(doubtful or unknown or invalid_hindi(result)), unknown
 
 
 def to_unicode(text, font='', quotes=None):

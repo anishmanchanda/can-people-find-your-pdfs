@@ -1,5 +1,6 @@
 from contextlib import closing
 from io import BytesIO
+from pathlib import Path
 import subprocess
 import sys
 
@@ -374,6 +375,33 @@ def test_holdout_regression(tmp_path, name, query, method):
         assert engine.find(output, 'ऑफ')
     else:
         assert any(item['method'] == method for item in report['quote_evidence'])
+
+
+@pytest.mark.parametrize(('name', 'page', 'checks'), [
+    ('consumer', 2, [('मांग', 117, 505, 132, 518),
+                     ('(आवर्ती)', 197, 196, 226, 209),
+                     ('अनमुानŌ म¤', 176, 251, 205, 263),
+                     ('łपए', 234, 251, 248, 263),
+                     ('वषª', 117, 102, 127, 114),
+                     ('खचª', 189, 102, 202, 114),
+                     ('िदखाने', 230, 102, 249, 114)]),
+    ('egaz26', 1, [('प्राजधकार से प्रकाजित', 258, 455, 337, 467),
+                   ('रेल', 273, 370, 288, 383)]),
+    ('csjmu', 1, [('मूल्यांकन', 483, 539, 520, 556)]),
+    ('crpf', 3, [('ज़ुल्फ़िकार', 73, 592, 119, 608)]),
+    ('karauli', 1, [('कार्यों', 117, 624, 142, 640)]),
+    ('school', 2, [('Write', 20, 0, 585, 840), ('में', 20, 0, 585, 840)]),
+])
+def test_fourth_regressions(tmp_path, name, page, checks):
+    source = Path(__file__).resolve().parents[2] / 'fourth' / f'{name}.pdf'
+    if not source.is_file():
+        pytest.skip('Local fourth fixtures are unavailable')
+    output = tmp_path / 'output.pdf'
+    assert not any(engine.repair(source, output, force=True)['pixels_differing'])
+    with (closing(engine.pdfium.PdfDocument(output)) as document,
+          closing(document[page - 1]) as pdf_page, closing(pdf_page.get_textpage()) as text):
+        for expected, *box in checks:
+            assert expected in text.get_text_bounded(*box)
 
 
 def test_bitmap_agrees_with_all_locally_verified_quotes():

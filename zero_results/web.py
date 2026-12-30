@@ -306,6 +306,7 @@ def line_data(job, number):
                         'reading': entry.get('result', ''),
                         'stored': entry['stored_text'],
                         'reason': entry.get('reason', ''),
+                        'doubtful': field == 'doubtful_words',
                     })
         return {'lines': lines, 'suggestions': suggestions, 'review': review}
 

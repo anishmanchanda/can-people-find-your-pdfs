@@ -1,5 +1,5 @@
 from collections import Counter, defaultdict
-from contextlib import closing
+from contextlib import closing, contextmanager
 from ctypes import byref, c_double, create_string_buffer
 from dataclasses import dataclass
 from io import BytesIO
@@ -22,7 +22,7 @@ import pikepdf as pdf
 import pypdfium2 as pdfium
 from pypdfium2 import raw
 
-from .legacy import (CURLY_QUOTES, VERIFIED_DEL, decode_legacy, is_legacy_font,
+from .legacy import (CURLY_QUOTES, VERIFIED_DEL, decode_legacy, invalid_hindi, is_legacy_font,
                      legacy_family, quote_defaults)
 from .shapes import quote_shape
 
@@ -36,6 +36,7 @@ class Word:
     line: int
     angle: float
     span: tuple
+    mark_swaps: tuple = ()
 
 
 def _union(a, b):
@@ -101,32 +102,45 @@ def _read_page(page, aliases, legacy_names=()):
         (line for group in lines.values() for line in group), key=lambda line: line[2]
     )):
         current = None
+        after_space = False
         runs = []
         for char in chars:
             if not runs or runs[-1][-1][1] != char[1]:
                 runs.append([])
             runs[-1].append(char)
         runs.sort(key=lambda run: min(ch[0] for ch in run))
-        for _, _, char, font, size, box, span in (ch for run in runs for ch in run):
+        for advance, _, char, font, size, box, span in (ch for run in runs for ch in run):
             if char.isspace():
-                current = None
+                after_space = True
                 continue
             legacy = is_legacy_font(font) or font in legacy_names
+            floating_mark = (legacy and char in 'aqwZsS¡¢'
+                             and span[2] - span[0] < size * .03)
             gap = span[0] - current.span[2] if current else 0
-            if current is None or font != current.font or gap > size * .25:
+            if (current is None or font != current.font or gap > size * .25
+                    or (after_space and not (floating_mark and abs(gap) < size * .025))):
                 current = Word(char, font, legacy, box, line_no, angle, span)
                 words.append(current)
             else:
+                # A late, zero-width mark can be drawn at the start of the
+                # next glyph. Keep drawing order for everything else.
+                if (floating_mark and not after_space and len(current.text) >= 2
+                        and previous_width > size * .14
+                        and abs(advance - previous_advance) < size * .025):
+                    current.mark_swaps += (len(current.text),)
                 current.text += char
                 current.box = _union(current.box, box)
                 current.span = _union(current.span, span)
+            previous_advance, previous_width = advance, span[2] - span[0]
+            after_space = False
     return words
 
 
 def read_words(path):
-    with pdf.open(path) as structure, closing(pdfium.PdfDocument(path)) as doc:
-        aliases = _font_aliases(structure)
-        pages = [_page_words(doc, i, aliases) for i in range(len(doc))]
+    with pdf.open(path) as structure, _extraction_source(structure, path) as source:
+        with closing(pdfium.PdfDocument(source)) as doc:
+            aliases = _font_aliases(structure)
+            pages = [_page_words(doc, i, aliases) for i in range(len(doc))]
         _, names, _ = _classify_fonts(structure, aliases, pages)
         for words in pages:
             for word in words:
@@ -223,32 +237,69 @@ def _font_names(font):
     ))
 
 
+def _embedded_legacy_name(font):
+    program = _descendant(font).get('/FontDescriptor', {}).get('/FontFile2')
+    if program is not None:
+        try:
+            with TTFont(BytesIO(program.read_bytes()), lazy=True) as ttf:
+                names = ttf['name'] if 'name' in ttf else None
+                candidates = (names.getDebugName(i) for i in (6, 4, 1)) if names else ()
+                return next((name for name in candidates if name and is_legacy_font(name)), None)
+        except (TTLibError, KeyError, ValueError, pdf.PdfError):
+            pass
+    return None
+
+
 def _font_aliases(doc):
     aliases = {}
     for font in doc.objects:
         if not isinstance(font, pdf.Dictionary) or font.get('/Type') != pdf.Name.Font:
             continue
         names = _font_names(font)
-        if any(map(is_legacy_font, names)):
-            alias = next(name for name in names if is_legacy_font(name))
-        else:
-            descendant = font.DescendantFonts[0] if '/DescendantFonts' in font else font
-            program = descendant.get('/FontDescriptor', {}).get('/FontFile2')
-            if program is None:
-                continue
-            try:
-                with TTFont(BytesIO(program.read_bytes()), lazy=True) as ttf:
-                    names_table = ttf['name'] if 'name' in ttf else None
-                    candidates = (names_table.getDebugName(i) for i in (6, 4, 1)) if names_table else ()
-                    alias = next((name for name in candidates if name and is_legacy_font(name)), None)
-            except (TTLibError, KeyError, ValueError, pdf.PdfError):
-                continue
+        alias = next((name for name in names if is_legacy_font(name)), None)
+        alias = alias or _embedded_legacy_name(font)
         if alias:
             for name in names:
                 if name:
                     aliases[name] = alias
                     aliases[_without_subset(name)] = alias
     return aliases
+
+
+@contextmanager
+def _extraction_source(doc, path):
+    # Some producers reuse generic Type0 names for unrelated embedded fonts
+    # on different pages. Disambiguate legacy subsets in the scratch copy.
+    groups = defaultdict(list)
+    for font in doc.objects:
+        if (isinstance(font, pdf.Dictionary) and font.get('/Type') == pdf.Name.Font
+                and font.get('/Subtype') == pdf.Name.Type0 and '/BaseFont' in font):
+            groups[str(font.BaseFont)].append(font)
+    changes = []
+    try:
+        for base, fonts in groups.items():
+            if len(fonts) < 2 or is_legacy_font(base):
+                continue
+            legacy = [font for font in fonts if _embedded_legacy_name(font)]
+            if not legacy or len(legacy) == len(fonts):
+                continue
+            for font in legacy:
+                name = pdf.Name(f'{base}-ZR{font.objgen[0]}')
+                descendant = _descendant(font)
+                descriptor = descendant.FontDescriptor
+                for obj, key in ((font, '/BaseFont'), (descendant, '/BaseFont'),
+                                 (descriptor, '/FontName')):
+                    if key in obj:
+                        changes.append((obj, key, obj[key]))
+                        obj[key] = name
+        if changes:
+            output = BytesIO()
+            doc.save(output, fix_metadata_version=False)
+            path = output.getvalue()
+        yield path
+    finally:
+        for obj, key, value in reversed(changes):
+            obj[key] = value
 
 
 def _used_fonts(container, resources, ancestors=()):
@@ -721,6 +772,8 @@ def _decode_word(word):
         original, straight = _MARKER_QUOTES.get(char, (char, char))
         stored.append('\x7f' if original == VERIFIED_DEL else original)
         normalized.append(straight if straight is not None else _UNMATCHED_QUOTE)
+    for index in word.mark_swaps:
+        normalized[index - 1], normalized[index] = normalized[index], normalized[index - 1]
     result, doubtful, unknown = decode_legacy(''.join(normalized), word.font)
     reasons = []
     original_unknown = set(unknown)
@@ -811,34 +864,37 @@ def repair(src, dst, *, force=False):
             if not force:
                 report.update(seconds=perf_counter()-start, status='Signed PDF. No output written.')
                 raise SignedPDFError(report)
-        aliases = _font_aliases(doc)
-        with closing(pdfium.PdfDocument(src)) as original:
-            pages = [_page_words(original, i, aliases) for i in range(len(original))]
-        fonts, legacy_names, report['font_evidence'] = _classify_fonts(doc, aliases, pages)
-        if not fonts:
-            report.update(seconds=perf_counter()-start, status='No legacy fonts found. No output written.',
-                          finding=_clean_finding(pages))
-            return report
+        with _extraction_source(doc, src) as source:
+            aliases = _font_aliases(doc)
+            with closing(pdfium.PdfDocument(source)) as original:
+                pages = [_page_words(original, i, aliases) for i in range(len(original))]
+            fonts, legacy_names, report['font_evidence'] = _classify_fonts(doc, aliases, pages)
+            if not fonts:
+                report.update(seconds=perf_counter()-start, status='No legacy fonts found. No output written.',
+                              finding=_clean_finding(pages))
+                return report
 
-        words = {}
-        points = {32}
-        extraction = _extraction_pdf(doc, fonts, aliases, legacy_names, report['quote_evidence'])
-        with closing(pdfium.PdfDocument(extraction if extraction is not None else src)) as original:
-            for i in range(len(pages)):
-                words[i] = []
-                for word in _page_words(original, i, aliases, legacy_names):
-                    if word.legacy:
-                        stored, result, doubtful, unknown, reason = _decode_word(word)
-                        if unknown:
-                            report['unrepaired_words'].append(dict(
-                                page=i+1, stored_text=stored, reason=reason,
-                                unknown_characters=unknown, box=word.box))
-                            continue
-                        words[i].append((word, result))
-                        points.update(map(ord, result))
-                        if doubtful:
-                            report['doubtful_words'].append(dict(
-                                page=i+1, stored_text=stored, result=result, box=word.box))
+            words = {}
+            points = {32}
+            extraction = _extraction_pdf(doc, fonts, aliases, legacy_names, report['quote_evidence'])
+            with closing(pdfium.PdfDocument(extraction if extraction is not None else source)) as original:
+                for i in range(len(pages)):
+                    words[i] = []
+                    for word in _page_words(original, i, aliases, legacy_names):
+                        if word.legacy:
+                            stored, result, doubtful, unknown, reason = _decode_word(word)
+                            if unknown:
+                                report['unrepaired_words'].append(dict(
+                                    page=i+1, stored_text=stored, reason=reason,
+                                    unknown_characters=unknown, box=word.box))
+                                continue
+                            words[i].append((word, result))
+                            points.update(map(ord, result))
+                            if doubtful:
+                                reason = 'Invalid Hindi mark order' if invalid_hindi(result) else ''
+                                report['doubtful_words'].append(dict(
+                                    page=i+1, stored_text=stored, result=result, box=word.box,
+                                    reason=reason))
         report['words_repaired'] = sum(map(len, words.values()))
         report['words_unrepaired'] = len(report['unrepaired_words'])
         report['fonts_repaired'] = len(fonts)

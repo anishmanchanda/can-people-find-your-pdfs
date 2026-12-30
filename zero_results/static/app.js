@@ -147,15 +147,19 @@ function showReview(entries) {
   list.className = 'review-list';
   for (const entry of entries) {
     const row = document.createElement('li');
+    const description = document.createElement('div');
+    const label = document.createElement('strong');
+    label.textContent = entry.doubtful ? 'Check this word' : 'Left as it was';
     const reading = document.createElement('span');
-    if (entry.reading) {
+    if (entry.doubtful) {
       reading.lang = 'hi';
       reading.textContent = entry.reading;
     } else {
-      reading.textContent = 'Unreadable · ' + entry.stored;
-      if (entry.reason) reading.title = entry.reason;
+      reading.textContent = entry.stored;
     }
-    row.append(crop(byId('original-image'), entry.box), reading);
+    if (entry.reason) description.title = entry.reason;
+    description.append(label, document.createElement('br'), reading);
+    row.append(crop(byId('original-image'), entry.box), description);
     list.append(row);
   }
   review.append(list);

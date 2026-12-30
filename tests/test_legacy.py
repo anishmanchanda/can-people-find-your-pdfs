@@ -2,7 +2,7 @@ import unicodedata
 
 import pytest
 
-from zero_results.legacy import decode_legacy, is_legacy_font, to_unicode
+from zero_results.legacy import decode_legacy, invalid_hindi, is_legacy_font, to_unicode
 
 
 @pytest.mark.parametrize(('stored', 'expected'), [
@@ -36,14 +36,21 @@ from zero_results.legacy import decode_legacy, is_legacy_font, to_unicode
     ('„f"V', 'दृष्टि'), ('\x84f"V', 'दृष्टि'),
     ('ea«kky;', 'मंत्रालय'), ('«d', 'त्र्क'), ('v©j', 'और'),
     ('M‚å', 'डॉ॰'), ('lf™kfgr', 'सन्निहित'),
+    ('dk;kZsa', 'कार्यों'), ('T+kqfYQ+dkj', 'ज़ुल्फ़िकार'),
+    ('%', ':'), ('%&', ':-'), ('%%', '::'),
 ])
 def test_conversion(stored, expected):
     assert to_unicode(stored) == (unicodedata.normalize('NFC', expected), False)
 
 
-@pytest.mark.parametrize('stored', ['☃', 'k', 'f', 'dkh', 'Z', 'vksk'])
+@pytest.mark.parametrize('stored', ['☃', 'k', 'f', 'dkh', 'Z', 'vksk', 'a', 'Dq'])
 def test_doubtful(stored):
     assert to_unicode(stored)[1]
+
+
+@pytest.mark.parametrize('text', ['िदखाने', '(ंक)', 'क्ू', 'काे', 'का़', '़क', 'अः'])
+def test_invalid_hindi_marks(text):
+    assert invalid_hindi(text) == (text != 'अः')
 
 
 @pytest.mark.parametrize('name', ['Kruti Dev 010', 'ABCDEE+KrutiDev500-Bold', '/DEV-LYS 010'])

@@ -1,6 +1,7 @@
 import asyncio
 from io import BytesIO
 import json
+import pikepdf
 from time import monotonic
 from urllib.error import HTTPError
 from urllib.parse import urlencode, urlsplit
@@ -139,8 +140,27 @@ def test_review_includes_doubtful_word_and_crop_coordinates(server, tmp_path):
     entry, = page['review']
     assert entry['stored'] == 'vksk'
     assert entry['reading'] == 'ओा'
+    assert entry['doubtful']
     x1, y1, x2, y2 = entry['box']
     assert 0 < x1 < x2 < 1 and 0 < y1 < y2 < 1
+
+
+def test_review_keeps_hundreds_of_words_and_both_outcomes(server, tmp_path):
+    path = tmp_path / 'review.pdf'
+    make_pdf(path, custom_word='a☃', composite=True)
+    with pikepdf.open(path, allow_overwriting_input=True) as doc:
+        page = doc.pages[0]
+        # The composite fixture assigns CID 3 to 'a' and CID 6 to the snowman.
+        row = '[' + '<0003> -1000 ' * 15 + '<0006>] TJ T*\n'
+        page.Contents = doc.make_stream(('BT /Hin 4 Tf 20 130 Td 5 TL\n' + row * 20 + 'ET').encode())
+        doc.save(path)
+    upload = json.loads(server.request('/api/upload', path.read_bytes()))
+    url = '/api/jobs/' + upload['id']
+    assert server.settled(url)['review_pages'] == {'1': 320}
+    entries = json.loads(server.request(url + '/pages/1'))['review']
+    assert sum(entry['doubtful'] and entry['reading'] == 'ं'
+               and entry['reason'] == 'Invalid Hindi mark order' for entry in entries) == 300
+    assert sum(not entry['doubtful'] and entry['stored'] == '☃' for entry in entries) == 20
 
 
 @pytest.mark.parametrize(('stored', 'message'), [
