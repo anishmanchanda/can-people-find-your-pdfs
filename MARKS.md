@@ -54,3 +54,4 @@ After the second test, more letters were corrected, so a new set is needed. Four
 | **All** | **0 of 100** | **72 of 100, below the 90% mark** | **99 of 100** |
 
 Why: the tool recognised old fonts by their names, and Kundli wasn't on its list. It left that file alone and wrongly called its text fine. Pixels that differ: 0 on the three files it repaired (17 pages).
+Checked afterwards: one of the three words missed in the veterinary notice was an error in our list. The page itself prints निधारित (a spelling mistake in the notice), and we had written निर्धारित. The score is left as it was. The other two hold श् drawn by a curly quote, which the tool couldn't identify, so it left those words alone and said so.
