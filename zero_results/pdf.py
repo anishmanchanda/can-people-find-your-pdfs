@@ -7,9 +7,12 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 from time import perf_counter
 import os
+import re
 import unicodedata
 
+from fontTools.cffLib import CFFFontSet
 from fontTools.fontBuilder import FontBuilder
+from fontTools.pens.recordingPen import RecordingPen
 from fontTools.ttLib import TTFont, TTLibError
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 import numpy as np
@@ -17,7 +20,7 @@ import pikepdf as pdf
 import pypdfium2 as pdfium
 from pypdfium2 import raw
 
-from .legacy import is_legacy_font, to_unicode
+from .legacy import CURLY_QUOTES, decode_legacy, is_legacy_font, legacy_family, quote_defaults
 
 
 @dataclass
@@ -155,23 +158,29 @@ _NEUTRAL = 0x20
 
 def _glyph_font(doc, points):
     builder = FontBuilder(1000, isTTF=True)
-    glyphs = ['.notdef', 'empty']
+    glyphs = ['.notdef', 'box']
     builder.setupGlyphOrder(glyphs)
-    builder.setupCharacterMap({point: 'empty' for point in points})
-    builder.setupGlyf({name: TTGlyphPen(None).glyph() for name in glyphs})
+    builder.setupCharacterMap({point: 'box' for point in points})
+    pen = TTGlyphPen(None)
+    pen.moveTo((0, 0))
+    pen.lineTo((0, 1000))
+    pen.lineTo((1000, 1000))
+    pen.lineTo((1000, 0))
+    pen.closePath()
+    builder.setupGlyf({'.notdef': TTGlyphPen(None).glyph(), 'box': pen.glyph()})
     builder.setupHorizontalMetrics({name: (1000, 0) for name in glyphs})
-    builder.setupHorizontalHeader(ascent=1000, descent=0)
+    builder.setupHorizontalHeader(ascent=1000, descent=-200)
     builder.setupNameTable({'familyName': 'Zero Results', 'styleName': 'Regular',
                             'psName': 'ZeroResults'})
-    builder.setupOS2(sTypoAscender=1000, sTypoDescender=0, usWinAscent=1000)
+    builder.setupOS2(sTypoAscender=1000, sTypoDescender=-200, usWinAscent=1000, usWinDescent=200)
     builder.setupPost()
     data = BytesIO()
     builder.save(data)
     font_data = doc.make_stream(data.getvalue(), Length1=len(data.getvalue()))
     name = pdf.Name('/ZeroResults')
     descriptor = doc.make_indirect(pdf.Dictionary(
-        Type=pdf.Name.FontDescriptor, FontName=name, Flags=4, FontBBox=[0, 0, 1000, 1000],
-        ItalicAngle=0, Ascent=1000, Descent=0, CapHeight=1000, StemV=80, FontFile2=font_data,
+        Type=pdf.Name.FontDescriptor, FontName=name, Flags=4, FontBBox=[0, -200, 1000, 1000],
+        ItalicAngle=0, Ascent=1000, Descent=-200, CapHeight=1000, StemV=80, FontFile2=font_data,
     ))
     # BMP characters keep their numeric CIDs. Non-BMP characters use spare CIDs.
     codes = {point: point for point in points if point <= 0xffff}
@@ -253,6 +262,331 @@ def _used_fonts(container, resources, aliases, ancestors=()):
                 yield from _used_fonts(form, form.get('/Resources', resources), aliases, (*ancestors, form.objgen))
 
 
+def _descendant(font):
+    return font.DescendantFonts[0] if '/DescendantFonts' in font else font
+
+
+def _unicode_entries(stream):
+    """Read the bfchar and bfrange entries of an embedded ToUnicode CMap."""
+    entries = {}
+    program = re.sub(rb'%[^\r\n]*', b'', stream.read_bytes())
+    token_pattern = rb'<([0-9a-fA-F\s]+)>|(\[|\])'
+    for kind, block in re.findall(rb'begin(bfchar|bfrange)(.*?)end\1', program, re.S):
+        tokens = iter(re.findall(token_pattern, block))
+        for first, _ in tokens:
+            first = bytes.fromhex(first.decode('ascii'))
+            value, delimiter = next(tokens, (b'', b''))
+            start = int.from_bytes(first)
+            if kind == b'bfchar':
+                entries[first] = bytes.fromhex(value.decode('ascii'))
+                continue
+            end = int.from_bytes(bytes.fromhex(value.decode('ascii')))
+            value, delimiter = next(tokens, (b'', b''))
+            if delimiter == b'[':
+                for cid, (value, delimiter) in enumerate(tokens, start):
+                    if delimiter == b']':
+                        break
+                    entries[cid.to_bytes(len(first))] = bytes.fromhex(value.decode('ascii'))
+            else:
+                value = bytes.fromhex(value.decode('ascii'))
+                initial = int.from_bytes(value)
+                stop = min(end + 1, start + 256 ** len(value) - initial)
+                for cid in range(start, stop):
+                    entries[cid.to_bytes(len(first))] = (initial + cid - start).to_bytes(len(value))
+    return entries
+
+
+def _entries_map(width, entries):
+    rows = [f'<{code.hex()}> <{value.hex()}>\n' for code, value in sorted(entries.items())]
+    return _cmap(width, ''.join(
+        f'{len(rows[start:start+100])} beginbfchar\n'
+        + ''.join(rows[start:start+100]) + 'endbfchar\n'
+        for start in range(0, len(rows), 100)
+    ))
+
+
+def _legacy_char(code):
+    if 0xf000 <= code <= 0xf0ff:
+        code -= 0xf000
+    if 0x80 <= code <= 0x9f:
+        try:
+            return bytes([code]).decode('cp1252')
+        except UnicodeDecodeError:
+            return None
+    if 0 < code < 0xd800 or 0xe000 <= code <= 0x10ffff:
+        return chr(code)
+    return None
+
+
+def _glyph_id(cid, mapping):
+    if mapping is not None:
+        offset = 2 * cid
+        return int.from_bytes(mapping[offset:offset+2]) if offset + 2 <= len(mapping) else 0
+    return cid
+
+
+@dataclass
+class _FontOutlines:
+    family: str
+    codes: dict
+    glyphs: dict
+
+
+def _cid_cff_outlines(program, family, entries):
+    embedded = CFFFontSet()
+    embedded.decompile(BytesIO(program.read_bytes()), None)
+    top = embedded[embedded.fontNames[0]]
+    xx, xy, yx, yy, dx, dy = top.FontMatrix
+    matrix = np.array([[xx, xy], [yx, yy]]) * 1000
+    offset = np.array([dx, dy]) * 1000
+    codes = {}
+    glyphs = {}
+    for name in top.charset:
+        if not name.startswith('cid'):
+            continue
+        cid = int(name[3:])
+        pen = RecordingPen()
+        top.CharStrings[name].draw(pen)
+        points = [point for _, operands in pen.value for point in operands]
+        if points:
+            signature = tuple((operator, len(operands)) for operator, operands in pen.value)
+            glyphs[cid] = (signature, np.array(points) @ matrix + offset)
+        value = entries.get(cid.to_bytes(2), b'')
+        char = _legacy_char(int.from_bytes(value)) if len(value) == 2 else None
+        if char is not None:
+            codes[cid] = {char}
+    return _FontOutlines(family, codes, glyphs)
+
+
+def _embedded_outlines(font, family, entries):
+    descendant = _descendant(font)
+    descriptor = descendant.get('/FontDescriptor', {})
+    program = descriptor.get('/FontFile2')
+    try:
+        if program is None:
+            cff = descriptor.get('/FontFile3')
+            if cff is not None and cff.get('/Subtype') == pdf.Name('/CIDFontType0C'):
+                return _cid_cff_outlines(cff, family, entries)
+            return _FontOutlines(family, {}, {})
+        with TTFont(BytesIO(program.read_bytes())) as embedded:
+            glyphs = {}
+            codes = {}
+            glyf = embedded['glyf']
+            scale = 1000 / embedded['head'].unitsPerEm
+            for gid, name in enumerate(embedded.getGlyphOrder()):
+                if gid == 0:
+                    continue
+                points, endpoints, flags = glyf[name].getCoordinates(glyf)
+                if points:
+                    glyphs[gid] = ((tuple(endpoints), tuple(flag & 1 for flag in flags)),
+                                   np.array(points) * scale)
+            tables = embedded['cmap'].tables if 'cmap' in embedded else []
+            preferred = [table for table in tables if table.isUnicode()
+                         or (table.platformID, table.platEncID) == (3, 0)]
+            tables = preferred or [table for table in tables if
+                                   (table.platformID, table.platEncID) == (1, 0)]
+            custom = (font.Subtype == pdf.Name.TrueType and entries
+                      and font.get('/Encoding') != pdf.Name.WinAnsiEncoding)
+            if custom and isinstance(font.get('/Encoding'), pdf.Dictionary):
+                differences = font.Encoding.get('/Differences', [])
+                names = {}
+                for item in differences:
+                    if isinstance(item, int):
+                        code = item
+                    else:
+                        names[code] = str(item).lstrip('/')
+                        code += 1
+            else:
+                names = {}
+            for table in tables:
+                for code, name in table.cmap.items():
+                    gid = embedded.getGlyphID(name)
+                    if custom:
+                        key = (code & 0xff).to_bytes(1)
+                        value = entries.get(key, b'')
+                        if key[0] in names and names[key[0]] in glyf:
+                            gid = embedded.getGlyphID(names[key[0]])
+                        char = _legacy_char(int.from_bytes(value)) if len(value) == 2 else None
+                    else:
+                        char = _legacy_char(code)
+                    if gid and char is not None:
+                        codes.setdefault(gid, set()).add(char)
+            if font.Subtype == pdf.Name.Type0:
+                stream = descendant.get('/CIDToGIDMap')
+                mapping = stream.read_bytes() if isinstance(stream, pdf.Stream) else None
+                for cid, value in entries.items():
+                    char = _legacy_char(int.from_bytes(value)) if len(value) == 2 else None
+                    gid = _glyph_id(int.from_bytes(cid), mapping)
+                    if gid and char and char in CURLY_QUOTES + "'\"":
+                        codes.setdefault(gid, set()).add(char)
+            return _FontOutlines(family, codes, glyphs)
+    except (TTLibError, KeyError, ValueError, IndexError, pdf.PdfError):
+        return _FontOutlines(family, {}, {})
+
+
+def _outline_error(left, right):
+    if left[0] == right[0]:
+        return float(np.max(np.abs(left[1] - right[1])))
+    return float('inf')
+
+
+_OUTLINE_TOLERANCE = 3  # Font units at 1000 units per em.
+_UNKNOWN_GLYPH = '\ufffd'
+_UNMATCHED_QUOTE = '\ue10c'
+_QUOTE_MARKERS = {
+    (char, replacement): chr(0xe100 + 3 * index + choice)
+    for index, char in enumerate(CURLY_QUOTES)
+    for choice, replacement in enumerate(("'", '"', None))
+}
+_MARKER_QUOTES = {marker: pair for pair, marker in _QUOTE_MARKERS.items()}
+
+
+def _quote_map(outlines, peers):
+    def references(font, char):
+        return [font.glyphs[gid] for gid, chars in font.codes.items()
+                if char in chars and gid in font.glyphs]
+
+    straight = {
+        char: references(outlines, char) or [shape for peer in peers
+                                            for shape in references(peer, char)]
+        for char in "'\""
+    }
+    if not any(straight.values()):
+        return {}  # The decoder may use a marked family default.
+    decisions = {}
+    for char in CURLY_QUOTES:
+        shapes = references(outlines, char)
+        matches = {}
+        for candidate, refs in straight.items():
+            error = min((_outline_error(shape, ref) for shape in shapes for ref in refs),
+                        default=float('inf'))
+            if error <= _OUTLINE_TOLERANCE:
+                matches[candidate] = error
+        decisions[char] = next(iter(matches.items())) if len(matches) == 1 else (None, None)
+    return decisions
+
+
+def _recover_codes(font, outlines, peers, decisions):
+    descendant = _descendant(font)
+    stream = descendant.get('/CIDToGIDMap')
+    mapping = stream.read_bytes() if isinstance(stream, pdf.Stream) else None
+    references = {}
+    for peer in peers:
+        peer_decisions = decisions if peer is outlines else _quote_map(peer, peers)
+        for gid, shape in peer.glyphs.items():
+            if gid in peer.codes:
+                codes = {peer_decisions.get(char, (char, None))[0] or char
+                         for char in peer.codes[gid]}
+                references.setdefault(shape[0], []).append((shape, codes))
+    recovered = {}
+    gids = range(len(mapping) // 2) if mapping is not None else outlines.codes.keys() | outlines.glyphs.keys()
+    for cid in gids:
+        gid = _glyph_id(cid, mapping)
+        candidates = outlines.codes.get(gid)
+        if not candidates and gid in outlines.glyphs:
+            shape = outlines.glyphs[gid]
+            candidates = {char for other, codes in references.get(shape[0], ())
+                          if _outline_error(shape, other) <= _OUTLINE_TOLERANCE
+                          for char in codes}
+        if candidates:
+            canonical = {decisions.get(char, (char, None))[0] or char for char in candidates}
+            if len(canonical) == 1:
+                recovered[cid] = next(iter(canonical))
+    return recovered
+
+
+def _extraction_pdf(doc, fonts, aliases, evidence):
+    """Give PDFium recoverable codes without changing the source or output fonts."""
+    records = []
+    by_family = {}
+    used_indirect = {font.objgen for font in fonts.values() if font.is_indirect}
+    other_fonts = (
+        font for font in doc.objects
+        if isinstance(font, pdf.Dictionary) and font.get('/Type') == pdf.Name.Font
+        and font.get('/Subtype') in (pdf.Name.Type0, pdf.Name.TrueType)
+        and font.objgen not in used_indirect
+    )
+    for font in (*fonts.values(), *other_fonts):
+        names = [aliases.get(name, name) for name in _font_names(font)]
+        name = next((name for name in names if is_legacy_font(name)), '')
+        if not name:
+            continue
+        width = 2 if font.Subtype == pdf.Name.Type0 else 1
+        stream = font.get('/ToUnicode')
+        entries = _unicode_entries(stream) if stream is not None else {}
+        outlines = _embedded_outlines(font, legacy_family(name), entries)
+        if not font.is_indirect or font.objgen in used_indirect:
+            records.append((font, name, width, entries, outlines))
+        by_family.setdefault(outlines.family, []).append(outlines)
+    original_maps = []
+    for font, name, width, entries, outlines in records:
+        peers = by_family[outlines.family]
+        decisions = _quote_map(outlines, peers)
+        for char, (straight, error) in decisions.items():
+            if straight is not None:
+                evidence.append(dict(font=_font_names(font)[0], curly=char, straight=straight,
+                                     outline_error=error, default=quote_defaults(name).get(char)))
+        stream = font.get('/ToUnicode')
+        recover = width == 2 and font.get('/Encoding') == pdf.Name('/Identity-H') and not entries
+        if recover:
+            codes = _recover_codes(font, outlines, peers, decisions)
+            unknown = _UNKNOWN_GLYPH.encode('utf-16-be')
+            entries = {
+                cid.to_bytes(2): codes[cid].encode('utf-16-be') if cid in codes else unknown
+                for cid in range(65536)
+            }
+        elif stream is None and width == 1 and font.get('/Encoding') == pdf.Name.WinAnsiEncoding:
+            entries = {
+                bytes([code]): char.encode('utf-16-be') for code in range(256)
+                if (char := _legacy_char(code)) is not None and char in decisions
+            }
+        else:
+            entries = dict(entries)
+        changed = recover or (stream is None and bool(entries))
+        for cid, value in entries.items():
+            char = _legacy_char(int.from_bytes(value)) if len(value) == 2 else None
+            if char in decisions:
+                entries[cid] = _QUOTE_MARKERS[char, decisions[char][0]].encode('utf-16-be')
+                changed = True
+        if changed:
+            original_maps.append((font, stream))
+            font.ToUnicode = doc.make_stream(_entries_map(width, entries))
+    if not original_maps:
+        return None
+    output = BytesIO()
+    try:
+        doc.save(output, fix_metadata_version=False)
+    finally:
+        for font, stream in original_maps:
+            if stream is None:
+                del font['/ToUnicode']
+            else:
+                font.ToUnicode = stream
+    return output.getvalue()
+
+
+def _decode_word(word):
+    stored = []
+    normalized = []
+    for char in word.text:
+        original, straight = _MARKER_QUOTES.get(char, (char, char))
+        stored.append(original)
+        normalized.append(straight if straight is not None else _UNMATCHED_QUOTE)
+    result, doubtful, unknown = decode_legacy(''.join(normalized), word.font)
+    reasons = []
+    original_unknown = set(unknown)
+    if _UNKNOWN_GLYPH in unknown:
+        reasons.append('Unidentified glyph code')
+    if _UNMATCHED_QUOTE in unknown:
+        reasons.append('Curly glyph has no unique straight-outline match')
+        unknown.remove(_UNMATCHED_QUOTE)
+        unknown.extend(sorted({pair[0] for char in word.text
+                               if (pair := _MARKER_QUOTES.get(char)) and pair[1] is None}))
+    if any(char not in (_UNKNOWN_GLYPH, _UNMATCHED_QUOTE) for char in original_unknown):
+        reasons.append('Unsupported legacy character')
+    return ''.join(stored), result, doubtful, unknown, '. '.join(reasons)
+
+
 def _overlay(page, font, codes, words):
     resources = pdf.Dictionary(page.Resources)
     fonts = pdf.Dictionary(resources.get('/Font', pdf.Dictionary()))
@@ -321,7 +655,8 @@ def repair(src, dst, *, force=False):
         signed = any(isinstance(obj, pdf.Dictionary) and '/ByteRange' in obj
                      and '/Contents' in obj for obj in doc.objects)
         report = dict(pages=len(doc.pages), fonts_repaired=0, words_repaired=0,
-                      doubtful_words=[], pixels_differing=[0] * len(doc.pages))
+                      doubtful_words=[], words_unrepaired=0, unrepaired_words=[],
+                      quote_evidence=[], pixels_differing=[0] * len(doc.pages))
         if signed:
             report['signature'] = 'Repairing breaks the digital signature'
             if not force:
@@ -344,20 +679,27 @@ def repair(src, dst, *, force=False):
 
         words = {}
         points = {32}
-        with closing(pdfium.PdfDocument(src)) as original:
+        extraction = _extraction_pdf(doc, fonts, aliases, report['quote_evidence'])
+        with closing(pdfium.PdfDocument(extraction if extraction is not None else src)) as original:
             for i, found in enumerate(page_fonts):
                 if not found:
                     continue
                 words[i] = []
                 for word in _page_words(original, i, aliases):
                     if word.legacy:
-                        result, doubtful = to_unicode(word.text)
+                        stored, result, doubtful, unknown, reason = _decode_word(word)
+                        if unknown:
+                            report['unrepaired_words'].append(dict(
+                                page=i+1, stored_text=stored, reason=reason,
+                                unknown_characters=unknown, box=word.box))
+                            continue
                         words[i].append((word, result))
                         points.update(map(ord, result))
                         if doubtful:
                             report['doubtful_words'].append(dict(
-                                page=i+1, stored_text=word.text, result=result, box=word.box))
+                                page=i+1, stored_text=stored, result=result, box=word.box))
         report['words_repaired'] = sum(map(len, words.values()))
+        report['words_unrepaired'] = len(report['unrepaired_words'])
         report['fonts_repaired'] = len(fonts)
         font, codes = _glyph_font(doc, points)
         cmaps = {}

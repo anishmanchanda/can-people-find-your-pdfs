@@ -10,12 +10,12 @@ from zero_results.legacy import is_legacy_font, to_unicode
     ('mQ', 'ऊ'), ('Å', 'ऊ'), ('_', 'ऋ'), (',', 'ए'), (',s', 'ऐ'),
     ('vks', 'ओ'), ('vkS', 'औ'), ('v‚', 'ऑ'), ('vkW', 'ऑ'),
     ('d', 'क'), ('[k', 'ख'), ('x', 'ग'), ('?k', 'घ'), ('³', 'ङ'),
-    ('p', 'च'), ('N', 'छ'), ('t', 'ज'), ('>k', 'झ'), ('¥', 'ञ'),
+    ('p', 'च'), ('N', 'छ'), ('t', 'ज'), ('>', 'झ'), ('>k', 'झा'), ('>kj[k.M', 'झारखण्ड'), ('¥', 'ञ'),
     ('V', 'ट'), ('B', 'ठ'), ('M', 'ड'), ('<', 'ढ'), ('.k', 'ण'),
     ('r', 'त'), ('Fk', 'थ'), ('n', 'द'), ('/k', 'ध'), ('u', 'न'),
     ('i', 'प'), ('Q', 'फ'), ('c', 'ब'), ('Hk', 'भ'), ('e', 'म'),
     (';', 'य'), ('j', 'र'), ('y', 'ल'), ('o', 'व'), ("'k", 'श'),
-    ('"k', 'ष'), ('l', 'स'), ('g', 'ह'), ('’k', 'श'), ('“k', 'श'),
+    ('"k', 'ष'), ('l', 'स'), ('g', 'ह'),
     ('{k', 'क्ष'), ('=', 'त्र'), ('K', 'ज्ञ'), ('J', 'श्र'), ('|', 'द्य'),
     (')', 'द्ध'), ('ê', 'ट्ट'), ('ì', 'ड्ड'), ('}', 'द्व'), ('ã', 'ह्म'),
     ('á', 'ह्य'), ('ºz', 'ह्र'), ('#', 'रु'), (':', 'रू'), ('â', 'हृ'),
@@ -31,9 +31,8 @@ from zero_results.legacy import is_legacy_font, to_unicode
     ('dks', 'को'), ('dkS', 'कौ'), ('ds', 'के'), ('dS', 'कै'),
     ('dq', 'कु'), ('dw', 'कू'), ('d`', 'कृ'), ('eas', 'में'),
     ('xksfoUn', 'गोविन्द'), ('iz/kkukpk;Z', 'प्रधानाचार्य'),
-    ('f’k{kk', 'शिक्षा'), ('vkns’k', 'आदेश'), ('if”peh', 'पश्चिमी'),
     ('vH;kl', 'अभ्यास'), ('fo|ky;', 'विद्यालय'), ('foKku', 'विज्ञान'),
-    ('L=k', 'स्त्रा'), ('ƒ„…†‡ˆ‰Š‹', '123456789'), ('ñ', '॰'), ('vkns\u0092k', 'आदेश'),
+    ('L=k', 'स्त्रा'), ('ƒ„…†‡ˆ‰Š‹', '123456789'), ('ñ', '॰'),
 ])
 def test_conversion(stored, expected):
     assert to_unicode(stored) == (unicodedata.normalize('NFC', expected), False)
@@ -51,3 +50,28 @@ def test_font_names(name):
 
 def test_ordinary_font():
     assert not is_legacy_font('Calibri')
+
+
+@pytest.mark.parametrize(('stored', 'expected'), [
+    ('xqzi', 'ग्रुप'), ('xzqi', 'ग्रुप'), ('dah', 'कीं'),
+    ('xaqzi', 'ग्रुंप'), ('xq~j~;i', 'ग्र्युप'),
+])
+def test_misplaced_signs(stored, expected):
+    assert to_unicode(stored) == (expected, False)
+
+
+@pytest.mark.parametrize(('font', 'stored', 'expected'), [
+    ('DevLys 010', 'vko’;drk', 'आवश्यकता'),
+    ('DevLys 010', 'f’k{kk', 'शिक्षा'),
+    ('DevLys 010', 'vkns\u0092k', 'आदेश'),
+    ('Kruti Dev 010', '’;d', 'ष्यक'),
+    ('Kruti Dev 010', 'if”peh', 'पश्चिमी'),
+    ('DevLys 010', '”;d', 'ष्यक'),
+])
+def test_doubtful_family_defaults(font, stored, expected):
+    assert to_unicode(stored, font) == (expected, True)
+
+
+@pytest.mark.parametrize('quote', '‘’“”')
+def test_outline_choice_overrides_default(quote):
+    assert to_unicode(quote + ';d', 'DevLys010', {quote: '"'}) == ('ष्यक', False)

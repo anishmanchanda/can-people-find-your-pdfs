@@ -17,3 +17,15 @@ If mark 2 or 3 fails, the smaller version that does work is shipped and the READ
 Six files, one page each, 150 words read from the page pictures by Claude, not by a Hindi speaker:
 Ajmer engineering college order, Himachal Pradesh bill 27 of 2026, Jharkhand staff commission brochure, Delhi Gazette of 21 Sep 2022, Uttar Pradesh nurse training notice, UP Rajarshi Tandon Open University prospectus.
 Left out, with reasons: sparsh.mp.gov.in (its fonts aren't in the file, so the page itself shows Latin letters), a second Delhi Gazette (same publisher as one already in), the G.B. Pant institute (too little Hindi), and four not needed. The left-out files are kept for a later test on unseen files.
+
+## First run, 30 Dec 2026, 18:15 to 18:16, judged by bench.py
+- **Mark 1 met:** 1 of 150 words found before.
+- **Mark 2 met:** 143 of 150 (95.3%) after, the same in Poppler and PDFium. The Delhi Gazette is digitally signed, so the tool refused it until `--force` was given; without that file it is 120 of 125.
+- **Mark 3 met:** 0 pixels differ in either reader. All pages of four files, and 24 pages each of the two long ones.
+- **Mark 4:** plain OCR finds 147 of 150. OCR does slightly better on this count.
+- **Mark 5 missed in Preview:** it found none of the 150 words.
+- Missed words: आवश्यकता, झारखण्ड, कृषि, स्थापना, विभाग (wrong letters or headings without usable codes), and सूक्त, वाक्य (decorative lettering, not text).
+The tool is being changed after seeing these, so later scores on these files are not a fair test. A new test on unseen files follows.
+
+## Second test, on unseen files, fixed 30 Dec 2026, 18:19 before the tool was run on any of them
+Five new files from other offices, 24 words each, 120 in all: Advanced Weapons & Equipment India (fonts Kruti Dev 016, 041 and 043), Rajasthan IT department order (DevLys 010 and 040), Rajasthan Gazette 21 Apr 2016, Uttarakhand Public Service Commission advertisement, Hanumangarh district education office order. Words read from the page pictures by Claude. **Same marks as above, and the tool is run on them once, as it stands when the fixes are done.** Two of them are signed and are repaired with `--force`.

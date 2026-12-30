@@ -8,7 +8,7 @@ def is_legacy_font(name):
 
 _MAP = dict(zip(
     """v b m Å , _ d [ x ? p N t > ´ V B M < . r F n / u i Q c H e ; j y o ' " l g""".split(),
-    "अ इ उ ऊ ए ऋ क ख् ग घ् च छ ज झ् ञ ट ठ ड ढ ण् त थ् द ध् न प फ ब भ् म य र ल व श् ष् स ह".split(),
+    "अ इ उ ऊ ए ऋ क ख् ग घ् च छ ज झ ञ ट ठ ड ढ ण् त थ् द ध् न प फ ब भ् म य र ल व श् ष् स ह".split(),
     strict=True,
 ))
 _MAP.update(zip(
@@ -21,7 +21,7 @@ _MAP.update({
     'ks': 'ो', 'kS': 'ौ', 'kW': 'ॉ', 'k‚': 'ॉ', 'kas': 'ों', 'kaS': 'ौं', 'as': 'ें', 'aS': 'ैं',
     'f': 'ि', 'Z': 'Z', '+': '़', 'ha': 'ीं', 'Ç': 'िं', 'É': 'र्\ue000ं', 'Æ': 'र्\ue000', '±': 'Zं', 'Ê': 'ीZ',
     'Fk': 'थ', 'Hk': 'भ', '[k': 'ख', '?k': 'घ',
-    '>k': 'झ', '.k': 'ण', '/k': 'ध',
+    '.k': 'ण', '/k': 'ध',
     "'k": 'श', '"k': 'ष', 'Lk': 'स', 'Œ': '॰', 'ñ': '॰', 'å': '0',
      '॥': '॥', 'AA': '॥', 'sas': 'ें', 'aa': 'ं', 'ZZ': 'Z',
     'K': 'ज्ञ', 'J': 'श्र', '=': 'त्र', '«': 'त्र्', 'èk': 'ध',
@@ -37,7 +37,7 @@ _MAP.update({
     '[+k': 'ख़', '[+': 'ख़्', 'x+': 'ग़', 'X+': 'ग़्', 'T+': 'ज़्',
     't+': 'ज़', 'M+': 'ड़', '<+': 'ढ़', 'j+': 'ऱ', 'u+': 'ऩ',
     'Ä': 'घ', 'Ë': 'ध्', 'Ó': 'श्', 'Ò': 'भ्', 'Ük': 'श्र', 'Ü': 'श्र्',
-    '‘': '“', '’': '”', '“': '‘', '”': '’', 'ƒ': '1', '„': '2', '…': '3', '†': '4', '‡': '5',
+    'ƒ': '1', '„': '2', '…': '3', '†': '4', '‡': '5',
     'ˆ': '6', '‰': '7', 'Š': '8', '‹': '9',
     '°': '°', 'µ': '–', '¿': 'ऽ', '¥': 'ञ',
     '¦': '।', '•': 'ऽ', '©': '©', '®': '®',
@@ -45,7 +45,7 @@ _MAP.update({
     '\\': '?', '~': '्', '(': ';', '!': '!',
     '¨': 'ो', '¢': 'े', 'è': 'ध्', 'Ã': 'ई', 'í': 'द्द',
     'î': '्य', 'Á': 'प्र', 'Ñ': 'कृ', '³': 'ङ', 'ß': '“', 'Þ': '”',
-    'G': 'ळ', '’k': 'श', '‘k': 'श', '“k': 'श', '”k': 'श',
+    'G': 'ळ',
     'Ÿ': 'त्त्', 'Uk': 'न', 'Yk': 'ल', 'Pk': 'च', 'Tk': 'ज', 'Dk': 'क',
     'Xk': 'ग', 'Ik': 'प', 'Ck': 'ब', 'Ek': 'म', 'Ok': 'व', 'Rk': 'त', '¤': 'ऽ', 'Û': '्',
 })
@@ -64,20 +64,54 @@ _SIGNS = 'ािीुूृॄॅॆेैॉॊोौॢॣ'
 _SYLLABLE = rf'{_CLUSTER}[{_SIGNS}ंँः]*'
 
 
-def to_unicode(text):
+CURLY_QUOTES = '‘’“”'
+
+
+def legacy_family(name):
+    name = re.sub(r'[^a-z0-9]', '', re.sub(r'^[A-Z]{6}\+', '', name).lower())
+    match = re.search(r'(krutidev|devlys)([0-9]*)', name)
+    return match.group() if match else ''
+
+
+def quote_defaults(font):
+    family = legacy_family(font)
+    if family.startswith('devlys'):
+        return {'’': "'", '”': '"'}
+    if family.startswith('krutidev'):
+        return {'’': '"', '”': "'"}
+    return {}
+
+
+def decode_legacy(text, font='', quotes=None):
     text = text.translate(_CP1252)
-    text = re.sub(r"(?<=[A-Za-z])[‘’“”](?=[A-Za-z])", "'", text)
-    tokens = _KEYS.findall(text)
-    doubtful = any(token not in _MAP for token in tokens)
+    defaults = quote_defaults(font)
+    quotes = quotes or {}
+    doubtful = False
+    normalized = []
+    for char in text:
+        if char in CURLY_QUOTES:
+            replacement = quotes.get(char, defaults.get(char))
+            if replacement is not None:
+                doubtful |= char not in quotes
+                char = replacement
+        normalized.append(char)
+    tokens = _KEYS.findall(''.join(normalized))
+    unknown = sorted({token for token in tokens if token not in _MAP})
     result = ''.join(
         '\ue000' if token == 'f' else _MAP.get(token, token)
         for token in tokens
     )
     result = re.sub(rf'\ue000(ं?)({_CLUSTER})', r'\2ि\1', result)
+    result = re.sub(rf'([{_SIGNS}ंँ]+)((?:्{_CONSONANT})+)', r'\2\1', result)
+    result = re.sub(rf'([ंँ]+)([{_SIGNS}]+)', r'\2\1', result)
     result = re.sub(rf'({_SYLLABLE})Z', r'र्\1', result)
-    result = re.sub(r'([ंँ])([' + _SIGNS + r'])', r'\2\1', result)
     result = unicodedata.normalize('NFC', result)
     doubtful |= '\ue000' in result or 'Z' in result
     without_valid_signs = re.sub(rf'{_CONSONANT}[{_SIGNS}]', '', result)
     doubtful |= any(sign in without_valid_signs for sign in _SIGNS)
-    return result.replace('\ue000', 'ि'), bool(doubtful)
+    return result.replace('\ue000', 'ि'), bool(doubtful or unknown), unknown
+
+
+def to_unicode(text, font='', quotes=None):
+    result, doubtful, _ = decode_legacy(text, font, quotes)
+    return result, doubtful
