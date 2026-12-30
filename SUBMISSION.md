@@ -2,15 +2,17 @@
 
 **Project name:** Zero Results
 
-**Tagline:** Makes old Hindi PDFs searchable without changing how a page looks.
+**Tagline:** The word is on the page. Search says it isn't. This fixes the file.
 
 **The problem it solves**
 
-You can see a word in a Hindi PDF, press Ctrl+F, and get zero results. Many Hindi PDFs were typed in old fonts such as Kruti Dev, which draw Hindi shapes over English letters. The page shows भारत, but the file stores "Hkkjr". Search, copy and screen readers all get the wrong text.
+On 21 September 2022 the Delhi Gazette announced a new police station for Kartavya Path. Search that Gazette for पुलिस (police) and you get zero results, with the word in front of you on the page.
+
+Many Hindi PDFs were typed in old fonts such as Kruti Dev, which draw Hindi shapes over English letters. The page shows भारत, but the file stores "Hkkjr". Search, copy and screen readers all get the wrong text.
 
 In June 2026 Dr. Nitin Kulkarni, Director of the ICFRE Rain Forest Research Institute, wrote to staff that such fonts cause "readability errors" and restrict access for visually impaired people who use screen readers. New documents are supposed to use Unicode now. The old PDFs stay broken.
 
-Zero Results repairs the text inside the PDF and compares every page before saving, so the document looks exactly the same. Anyone who has to find, quote or read old Hindi circulars, gazettes and court papers can use it on one file or on a whole folder.
+Zero Results repairs the text inside the PDF and compares every page before saving, so the document looks exactly the same. On that Gazette page the same search now finds the word 4 times. Anyone who has to find, quote or read old Hindi circulars, gazettes and court papers can use it on one file or on a whole folder.
 
 On 11 new files from two web searches, search found 0 of 110 listed words before the repair and 108 after. No pixel changed on the 119 pages compared.
 

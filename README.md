@@ -1,10 +1,10 @@
 # Zero Results
 
-You can see the word on the page. Search says it isn't there.
+On 21 September 2022 the Delhi Gazette announced a new police station for Kartavya Path. Open that Gazette and search it for पुलिस (police). You get zero results, with the word in front of you on the page.
 
 Many Hindi PDFs were typed in old fonts such as Kruti Dev. These fonts draw Hindi shapes over English letters, so the page shows **भारत** while the file stores `Hkkjr`. Search, copy and paste, and screen readers all get `Hkkjr`.
 
-Zero Results repairs the text inside the PDF. The pages look exactly the same afterwards.
+Zero Results repairs the text inside the PDF. The pages look exactly the same afterwards. On the first page of that Gazette, a search for पुलिस goes from 0 matches to 4.
 
 - **Live demo:** https://zero-results.onrender.com (free hosting, so the first visit can take a minute; please don't upload private files there)
 - **Video:** https://youtu.be/438A0sIGar4
