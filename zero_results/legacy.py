@@ -122,9 +122,15 @@ def decode_legacy(text, font='', quotes=None):
                 doubtful |= char not in quotes
                 char = replacement
         normalized.append(char)
+    normalized = ''.join(normalized)
+    if 'kundli' in font.lower():
+        # Kundli overlays ÿ on m to draw ऊ. Its free-standing upper arc is
+        # nasal, while the same arc in vkW forms the independent vowel ऑ.
+        normalized = re.sub(r'vkW|mÿ|Wa?', lambda m: {
+            'vkW': 'vkW', 'mÿ': 'Å', 'W': '¡', 'Wa': '¡',
+        }[m[0]], normalized)
     # A mark interrupting a half form can also be drawn over the preceding
     # syllable. Flag the result when there is a preceding glyph to review.
-    normalized = ''.join(normalized)
     doubtful |= any(match.start() and normalized[match.start() - 1] in _MAP
                     for match in _SPLIT_HALF_FORM.finditer(normalized))
     tokens = _KEYS.findall(_SPLIT_HALF_FORM.sub(r'\g<1>k\g<2>', normalized))

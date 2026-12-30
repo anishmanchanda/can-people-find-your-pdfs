@@ -62,13 +62,10 @@ def _read_page(page, aliases, legacy_names=()):
             raw.FPDFText_GetFontInfo(tp, i, name, length, None)
             font = name.value.decode('utf-8', 'replace')
             font = aliases.get(font, font)
-            legacy = is_legacy_font(font) or font in legacy_names
             if 0 < code <= 0x10ffff:
                 char = chr(code)
-            elif legacy:
-                char = _UNKNOWN_GLYPH
             else:
-                continue
+                char = _UNKNOWN_GLYPH
             size = abs(raw.FPDFText_GetFontSize(tp, i)) or 1
             x, y = c_double(), c_double()
             if not raw.FPDFText_GetCharOrigin(tp, i, byref(x), byref(y)):
@@ -455,18 +452,14 @@ _MARKER_QUOTES = {marker: pair for pair, marker in _QUOTE_MARKERS.items()}
 
 
 def _quote_map(outlines, peers):
-    def references(font, char):
-        return [font.glyphs[gid] for gid, chars in font.codes.items()
-                if char in chars and gid in font.glyphs]
-
     straight = {
-        char: references(outlines, char) or [shape for peer in peers
-                                            for shape in references(peer, char)]
+        char: _shapes_for(outlines, char) or [shape for peer in peers
+                                            for shape in _shapes_for(peer, char)]
         for char in "'\""
     }
     decisions = {}
     for char in CURLY_QUOTES:
-        shapes = references(outlines, char)
+        shapes = _shapes_for(outlines, char)
         matches = {}
         for candidate, refs in straight.items():
             error = min((_outline_error(shape, ref) for shape in shapes for ref in refs),
@@ -474,12 +467,14 @@ def _quote_map(outlines, peers):
             if error <= _OUTLINE_TOLERANCE:
                 matches[candidate] = error
         if len(matches) == 1:
-            decisions[char] = next(iter(matches.items()))
+            candidate, error = next(iter(matches.items()))
+            decisions[char] = candidate, error, 'outlines'
         elif not matches and not all(straight.values()):
             candidate, error = quote_shape(shapes)
-            decisions[char] = (candidate, error) if not straight.get(candidate) else (None, None)
-        elif shapes or any(straight.values()):
-            decisions[char] = (None, None)
+            decisions[char] = ((candidate, error, 'bitmap') if not straight.get(candidate)
+                               else (None, None, None))
+        else:
+            decisions[char] = (None, None, None)
     return decisions
 
 
@@ -539,8 +534,8 @@ def _verified_del(font, cid, outlines, peers):
     )
 
 
-_SHORT_EVIDENCE = set('ds dk ij ls dh'.split())
-_WORD_EVIDENCE = set('esa gS dks vkSj ugha fd;k fy, rFkk }kjk Hkh ,oa pkfg, djus gSa Fkk fd bl'.split())
+_SHORT_EVIDENCE = set('ds dk ij ls dh fd bl'.split())
+_WORD_EVIDENCE = set('esa gS dks vkSj ugha fd;k fy, rFkk }kjk Hkh ,oa pkfg, djus gSa Fkk'.split())
 _ENGLISH = set(('a an and are as at be been by can for from had has have he in is it its may '
                 'of on or shall should that the their them these they this to was were will with '
                 'you your not which who all any also but if into no such than then there upon').split())
@@ -569,9 +564,11 @@ def _word_evidence(words):
     hits = strong | (words.keys() & _SHORT_EVIDENCE if len(strong) >= 2 else set())
     letters = sum(n for word, n in words.items() if sum(map(str.isalpha, word)) >= 2)
     share = sum(words[word] for word in hits) / max(letters, 1)
-    ordinary = sum(n for word, n in words.items() if _devanagari(word)
-                   or not any(map(str.isalpha, word))
-                   or word.strip('.,:;()').lower() in _ENGLISH)
+    ordinary = sum(n for word, n in words.items() if word not in hits and (
+        _devanagari(word) or not any(map(str.isalpha, word))
+        or word.strip('.,:;()').lower() in _ENGLISH
+        or re.fullmatch(r'[a-z]*[aeiou][a-z]*', word.strip('.,:;()'))
+    ))
     return len(hits), len(strong), share, 2 * ordinary > words.total()
 
 
@@ -582,10 +579,20 @@ def _shapes_for(outlines, char):
 
 def _has_legacy_k(outlines):
     shapes = _shapes_for(outlines, 'k')
-    # The matra is narrower than it is tall, even with a short headline.
-    return None if not shapes else all(
-        width < height * .55 for width, height in (np.ptp(points, axis=0) for _, points in shapes)
-    )
+    # A short diagonal at the foot is fine. A Latin k has long diagonal arms.
+    for signature, points in shapes:
+        width, height = np.ptp(points, axis=0)
+        if isinstance(signature[0][0], str):
+            contours = np.split(points, np.cumsum([count for _, count in signature])[:-1])
+            edges = [point[0] - prev[-1] for prev, point, (operator, _) in
+                     zip(contours, contours[1:], signature[1:]) if operator == 'lineTo']
+        else:
+            endpoints, flags = signature
+            edges = [points[i] - points[i-1] for i in range(1, len(points))
+                     if i-1 not in endpoints and flags[i-1] and flags[i]]
+        if width >= height * .55 or any(min(abs(dx), abs(dy)) > height * .15 for dx, dy in edges):
+            return False
+    return True if shapes else None
 
 
 def _classify_fonts(doc, aliases, pages):
@@ -611,10 +618,11 @@ def _classify_fonts(doc, aliases, pages):
         bar = _has_legacy_k(outlines)
         if not method and distinct >= 4 and share >= .05 and not ordinary and bar is not False:
             method = 'words'
-        row = dict(font=base, words=words.total(), distinct=distinct, strong=strong,
+        row = dict(font=base, object=font.objgen[0] or None, words=words.total(),
+                   distinct=distinct, strong=strong,
                    share=round(share, 4), ordinary_majority=ordinary, k_bar=bar, method=method)
         evidence.append(row)
-        if method:
+        if method and words:
             selected[key] = font
             names.update(lookup)
             peers.append(outlines)
@@ -643,7 +651,8 @@ def _extraction_pdf(doc, fonts, aliases, legacy_names, evidence):
         and font.objgen not in used_indirect
     )
     for font in (*fonts.values(), *other_fonts):
-        names = [aliases.get(name, name) for name in _font_names(font)]
+        names = [aliases.get(name, name) for base in _font_names(font)
+                 for name in (base, _without_subset(base))]
         name = next((name for name in names if is_legacy_font(name) or name in legacy_names), '')
         if not name:
             continue
@@ -653,15 +662,16 @@ def _extraction_pdf(doc, fonts, aliases, legacy_names, evidence):
         outlines = _embedded_outlines(font, legacy_family(name), entries)
         if not font.is_indirect or font.objgen in used_indirect:
             records.append((font, name, width, entries, outlines))
-        by_family.setdefault(outlines.family, []).append(outlines)
+        by_family.setdefault(outlines.family or _without_subset(name), []).append(outlines)
     original_maps = []
     for font, name, width, entries, outlines in records:
-        peers = by_family[outlines.family]
+        peers = by_family[outlines.family or _without_subset(name)]
         decisions = _quote_map(outlines, peers)
-        for char, (straight, error) in decisions.items():
+        for char, (straight, error, method) in decisions.items():
             if straight is not None:
+                score = {'outline_error' if method == 'outlines' else 'pixels_different': error}
                 evidence.append(dict(font=_font_names(font)[0], curly=char, straight=straight,
-                                     outline_error=error, default=quote_defaults(name).get(char)))
+                                     method=method, default=quote_defaults(name).get(char), **score))
         stream = font.get('/ToUnicode')
         recover = width == 2 and font.get('/Encoding') == pdf.Name('/Identity-H') and not entries
         if recover:

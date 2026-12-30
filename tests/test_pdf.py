@@ -12,7 +12,8 @@ from zero_results import pdf as engine
 
 
 def make_pdf(path, *, composite=False, rotation=0, signed=False, legacy=True, form=False,
-             custom_word=None, missing_map=False, symbol=False, unmapped='', quote_shape=None, del_matches=False):
+             custom_word=None, missing_map=False, symbol=False, unmapped='', quote_shape=None, del_matches=False,
+             font_name=None, bar_k=False):
     with pdf.new() as doc:
         builder = FontBuilder(1000, isTTF=True)
         chars = dict.fromkeys('Hkajr' + (custom_word or '') + ("'\"" if quote_shape else '')
@@ -35,20 +36,25 @@ def make_pdf(path, *, composite=False, rotation=0, signed=False, legacy=True, fo
                 if del_matches and glyph == '\x7f':
                     shape = '‚'
                 top_corner = 400 + 10 * glyphs.index(shape)
-                pen.lineTo((top_corner, 550))
-                pen.lineTo((90, 640))
+                if glyph == 'k' and bar_k:
+                    pen.lineTo((450, 800))
+                    pen.lineTo((70, 800))
+                else:
+                    pen.lineTo((top_corner, 550))
+                    pen.lineTo((90, 640))
                 pen.closePath()
             outlines[glyph] = pen.glyph()
         builder.setupGlyf(outlines)
         builder.setupHorizontalMetrics({g: (500, 0) for g in glyphs})
         builder.setupHorizontalHeader(ascent=800, descent=-200)
-        builder.setupNameTable({'familyName': 'KrutiDev010', 'styleName': 'Regular',
-                                'psName': 'KrutiDev010'})
+        family = font_name or 'KrutiDev010'
+        builder.setupNameTable({'familyName': family, 'styleName': 'Regular',
+                                'psName': family})
         builder.setupOS2()
         builder.setupPost(keepGlyphNames=False)
         buf = BytesIO()
         builder.save(buf)
-        base = pdf.Name('/CIDFont+Demo' if composite else '/KrutiDev010')
+        base = pdf.Name('/' + (font_name or ('CIDFont+Demo' if composite else 'KrutiDev010')))
         descriptor = pdf.Dictionary(Type=pdf.Name.FontDescriptor, FontName=base,
                                     Flags=32, FontBBox=[0, -200, 500, 800],
                                     ItalicAngle=0, Ascent=800, Descent=-200,
@@ -296,3 +302,107 @@ def test_null_unicode_from_pdfium_leaves_word_unrepaired(tmp_path):
     assert report['words_repaired'] == 0
     assert report['unrepaired_words'][0]['stored_text'] == 'y�'
     assert report['unrepaired_words'][0]['unknown_characters'] == ['�']
+
+
+@pytest.mark.parametrize('bar', [True, False])
+def test_word_detection_accumulates_across_pages(tmp_path, bar):
+    src, dst = tmp_path / 'source.pdf', tmp_path / 'repaired.pdf'
+    make_pdf(src, custom_word='esa gS dks vkSj', font_name='ABCDEE+Font12', bar_k=bar)
+    with pdf.open(src, allow_overwriting_input=True) as doc:
+        resources = doc.pages[0].Resources
+        for i, words in enumerate(('esa gS', 'dks vkSj')):
+            page = doc.pages[0] if not i else doc.add_blank_page()
+            page.Resources = resources
+            page.Contents = doc.make_stream(f'BT /Hin 16 Tf 40 80 Td ({words}) Tj ET'.encode())
+        doc.save(src)
+    report = engine.repair(src, dst)
+    row = next(row for row in report['font_evidence'] if row['font'].endswith('Font12'))
+    assert row['distinct'] == 4
+    assert row['k_bar'] is bar
+    assert row['method'] == ('words' if bar else None)
+    assert dst.exists() is bar
+    if bar:
+        assert engine.find(dst, 'में है') == 1
+        assert engine.find(dst, 'को और') == 1
+
+
+def test_short_codes_and_english_majority_are_rejected():
+    from collections import Counter
+
+    assert engine._word_evidence(Counter('ds dk ij ls dh esa'.split()))[:2] == (1, 1)
+    words = Counter('esa gS dks vkSj report table document page number'.split())
+    assert engine._word_evidence(words) == (4, 4, 4/9, True)
+    assert engine._word_evidence(Counter('esa gS dks vkSj 123 456 789 0 1'.split()))[-1]
+    assert engine._word_evidence(Counter('esa gS dks vkSj यह एक हिंदी का वाक्य'.split()))[-1]
+
+
+@pytest.mark.parametrize('heading', ['Hkkjr', 'Hkkjru'])
+def test_small_font_can_match_five_used_letter_outlines(tmp_path, heading):
+    named, source, output = (tmp_path / name for name in ('named.pdf', 'in.pdf', 'out.pdf'))
+    make_pdf(named, custom_word='Hkkjru', bar_k=True)
+    make_pdf(source, custom_word=heading, font_name='F1', bar_k=True)
+    with pdf.open(named) as reference, pdf.open(source, allow_overwriting_input=True) as doc:
+        doc.pages[0].Resources.Font.Peer = doc.copy_foreign(reference.pages[0].Resources.Font.Hin)
+        doc.pages[0].contents_add(b'BT /Peer 16 Tf 40 40 Td (Hkkjr) Tj ET', prepend=False)
+        doc.save(source)
+    report = engine.repair(source, output)
+    assert {row['font']: row['method'] for row in report['font_evidence']} == {
+        'KrutiDev010': 'name', 'F1': 'shapes' if heading.endswith('u') else None,
+        'Helvetica': None,
+    }
+    assert engine.find(output, 'भारतन') == int(heading.endswith('u'))
+
+
+@pytest.mark.parametrize(('name', 'query', 'method'), [
+    ('esic', 'ऊपरी आयु', 'words'),
+    ('upvet', 'विश्वविद्यालय', 'bitmap'),
+])
+def test_holdout_regression(tmp_path, name, query, method):
+    from pathlib import Path
+
+    source = Path(__file__).resolve().parents[2] / 'holdout' / f'{name}.pdf'
+    if not source.is_file():
+        pytest.skip('Local holdout fixtures are unavailable')
+    output = tmp_path / 'output.pdf'
+    report = engine.repair(source, output)
+    assert not any(report['pixels_differing'])
+    assert engine.find(output, query)
+    if name == 'esic':
+        row = next(row for row in report['font_evidence'] if row['font'].endswith('+Kundli'))
+        assert row['method'] == method
+        assert engine.find(output, 'रिक्तियाँ')
+        assert engine.find(output, 'ऑफ')
+    else:
+        assert any(item['method'] == method for item in report['quote_evidence'])
+
+
+def test_bitmap_agrees_with_all_locally_verified_quotes():
+    from pathlib import Path
+    from zero_results.shapes import quote_shape
+
+    root = Path(__file__).resolve().parents[2]
+    paths = [path for folder in ('test-pdfs', 'holdout') for path in (root / folder).glob('*.pdf')]
+    if not paths:
+        pytest.skip('Local quote fixtures are unavailable')
+    verified = 0
+    for path in paths:
+        with pdf.open(path) as doc:
+            groups = {}
+            aliases = engine._font_aliases(doc)
+            for font in doc.objects:
+                if not isinstance(font, pdf.Dictionary) or font.get('/Type') != pdf.Name.Font:
+                    continue
+                family = next(filter(None, (engine.legacy_family(aliases.get(name, name))
+                                            for name in engine._font_names(font))), '')
+                if family:
+                    entries = engine._unicode_entries(font.ToUnicode) if '/ToUnicode' in font else {}
+                    groups.setdefault(family, []).append(engine._embedded_outlines(font, family, entries))
+            for peers in groups.values():
+                for outlines in peers:
+                    for curly, (straight, _, method) in engine._quote_map(outlines, peers).items():
+                        if method == 'outlines':
+                            shapes = engine._shapes_for(outlines, curly)
+                            for shape in shapes:
+                                assert quote_shape([shape])[0] == straight, (path, curly)
+                                verified += 1
+    assert verified >= 40
