@@ -65,7 +65,8 @@ button:disabled { opacity: .6; cursor: default; }
 .hit, .line-target { position: absolute; }
 .hit { border: 1px solid #00685c; background: #9be8d2; mix-blend-mode: multiply; }
 .line-target { appearance: none; border: 1px solid transparent; border-radius: 2px; background: transparent; padding: 0; min-height: 0; }
-.line-target:hover, .line-target[aria-pressed="true"] { border-color: var(--accent); background: #00685c18; }
+.line-target:hover { border-color: var(--accent); }
+.line-target[aria-pressed="true"] { border: 1px dashed #8a9a97; }
 .card { margin-top: 16px; }
 .card .pair { margin-top: 10px; }
 .copy { white-space: pre-wrap; overflow-wrap: anywhere; padding: 10px; background: var(--soft); border-radius: 8px; min-height: 46px; }

@@ -40,7 +40,8 @@ OCR reads the page as a picture, and it is good. On the word lists it did slight
 |---|---|
 | Zero Results | 22 |
 | OCR | 13 |
-| Both, or neither | 2 |
+| Both | 1 |
+| Neither | 1 |
 
 OCR also skipped about half the Hindi on a school notice printed on coloured bands. It is still the only choice for scans, which this tool can't repair.
 
