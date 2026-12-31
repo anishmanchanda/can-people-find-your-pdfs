@@ -29,7 +29,7 @@
     <p id="local-only">Your files never leave this computer. The checking happens in your browser.</p>
     <div id="tools" class="actions tools" hidden>
       <button id="samples">Try real government files</button>
-      <a href="./repair.html">Single-file repair</a>
+      <a href="./repair.html">Repair a PDF</a>
     </div>
     <button id="stop" hidden>Stop</button>
     <p id="preparation" role="status"></p>
@@ -44,7 +44,8 @@
       </div>
     </section>
     <footer>
-      <p>We read up to three pages of each file and Hindi words only. A word counts as missing only if two readings of the picture agree and the browser checker cannot find it in the page text.</p>
+      <p>We read up to three pages of each file and Hindi words only. A word counts as missing only if two readings of the picture agree and it isn’t in the file’s own text, as read by the PDF reader inside Firefox. Readers differ a little, so another one may find a word this one misses.</p>
+      <p>We checked 85 public Hindi PDFs from ten government sites. 82 couldn’t be searched properly. <a href="./findings.html">See what we found</a>.</p>
     </footer>
   </main>
 </body>

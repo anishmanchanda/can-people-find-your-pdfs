@@ -9,21 +9,28 @@
 </head>
 <body>
   <main>
-    <p><a href="./">Back to the PDF checker</a></p>
+    <p><a href="./">Back to the checker</a></p>
     <header>
       <h1>Repair a PDF</h1>
-      <p>The free Zero Results tool converts text stored in supported old Hindi fonts to searchable Unicode. It checks that the pages look the same before saving a searchable copy.</p>
+      <p>The repair puts the right words back into the file. The page looks exactly the same afterwards, and search finds what you can see.</p>
     </header>
-    <p>Open a terminal in your copy of this project. You need Python 3.11 or newer. Replace <code>old.pdf</code> with the path to your file.</p>
-    <pre><code>python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m zero_results fix old.pdf</code></pre>
-    <p>The tool writes <code>old.searchable.pdf</code>. Keep the original and review any words the tool flags.</p>
+    <p>It runs on your own computer, so the file stays with you. You need Python 3.11 or newer, Tesseract with Hindi, and Poppler.</p>
+    <pre><code>sh run.sh</code></pre>
+    <p>Open http://127.0.0.1:8000, drop in the PDF and press <b>Try to repair</b>. Or use the command line:</p>
+    <pre><code>.venv/bin/python -m zero_results repair file.pdf</code></pre>
+    <p>That writes <code>file.searchable.pdf</code> beside the original.</p>
+    <h2>What it can repair</h2>
+    <ul>
+      <li><b>Wrong letters.</b> It reads the page picture and replaces a stored word only when two readings agree.</li>
+      <li><b>Old fonts</b> such as Kruti Dev. It converts the letters and doesn’t need to read the picture.</li>
+      <li><b>Scans.</b> It adds the words it could read with certainty and leaves out the rest.</li>
+    </ul>
     <h2>Limits</h2>
     <ul>
-      <li>The tool supports fonts that use Kruti Dev or DevLys typing codes, including some Kundli and Chandini fonts.</li>
-      <li>Scans and Hindi drawn as pictures need OCR. The repair cannot fix every PDF with incorrect stored letters.</li>
-      <li>Repairing a signed PDF breaks its digital signature. The tool asks for explicit permission before doing this.</li>
+      <li>Reading a picture isn’t perfect. Check names and numbers before you rely on them.</li>
+      <li>It saves nothing if even one pixel on a page would change.</li>
+      <li>A repaired copy loses its digital signature. Keep the original, and link to it.</li>
+      <li>The best fix is still to export the original document again, then check it here.</li>
     </ul>
   </main>
 </body>
