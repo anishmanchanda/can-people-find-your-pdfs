@@ -64,7 +64,7 @@ def compare(paths, folder, python_check):
                 context.route('**/*', lambda route: route.abort() if external(route.request.url) else route.continue_())
                 page = context.new_page()
                 page.goto(f'http://127.0.0.1:{port}{PREFIX}/')
-                page.wait_for_function('window.checkerApi?.checkFile')
+                page.wait_for_function('!!window.checkerApi?.checkFile')
                 page.evaluate("""() => {
                     const input = document.createElement('input');
                     input.type = 'file';
