@@ -15,10 +15,11 @@ import shutil
 from tempfile import TemporaryDirectory
 from time import monotonic
 import unicodedata
+from urllib.parse import unquote
 from uuid import uuid4
 
 from fastapi import FastAPI, HTTPException, Query, Request
-from fastapi.responses import FileResponse, Response
+from fastapi.responses import FileResponse, PlainTextResponse, Response
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 import pikepdf
@@ -26,7 +27,9 @@ import pypdfium2 as pdfium
 from pypdfium2 import raw
 from PIL import ImageChops
 
+from .check import check, crop, proof_found
 from .pdf import SignedPDFError, _read_page, _union, repair
+from .respell import respell
 
 
 STATIC = Path(__file__).with_name('static')
@@ -54,6 +57,14 @@ class Job:
     def repaired(self):
         return self.folder / 'repaired.pdf'
 
+
+
+@dataclass
+class CheckJob(Job):
+    name: str = ''
+    after: dict | None = None
+    repair_message: str = ''
+    downloadable: bool = False
 
 def repair_job(job, force):
     try:
@@ -101,14 +112,17 @@ async def lifespan(app):
         app.state.folder = Path(folder)
         app.state.worker = worker
         app.state.jobs = {}
+        app.state.checks = {}
+        app.state.pdf_lock = asyncio.Lock()
 
         async def expire():
             while True:
                 await asyncio.sleep(5)
-                for key, job in list(app.state.jobs.items()):
-                    if job.expires <= monotonic() and job.state not in ('uploading', 'working'):
-                        del app.state.jobs[key]
-                        await run_pdf(app, shutil.rmtree, job.folder, True)
+                for jobs in (app.state.jobs, app.state.checks):
+                    for key, job in list(jobs.items()):
+                        if job.expires <= monotonic() and job.state not in ('uploading', 'queued', 'working'):
+                            del jobs[key]
+                            await run_pdf(app, shutil.rmtree, job.folder, True)
 
         cleanup = asyncio.create_task(expire())
         try:
@@ -117,12 +131,16 @@ async def lifespan(app):
             cleanup.cancel()
             with suppress(asyncio.CancelledError):
                 await cleanup
-            await asyncio.gather(*(job.task for job in app.state.jobs.values() if job.task))
+            await asyncio.gather(*(job.task for jobs in (app.state.jobs, app.state.checks)
+                                   for job in jobs.values() if job.task))
 
 
-async def run_pdf(app, function, *args):
+async def run_pdf(app, function, *args, on_start=None):
     # PDFium calls, including those inside the engine, must never overlap.
-    return await asyncio.get_running_loop().run_in_executor(app.state.worker, function, *args)
+    async with app.state.pdf_lock:
+        if on_start:
+            on_start()
+        return await asyncio.get_running_loop().run_in_executor(app.state.worker, function, *args)
 
 
 app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
@@ -145,6 +163,11 @@ async def local_responses(request, call_next):
 
 @app.get('/')
 def index():
+    return FileResponse(STATIC / 'check.html')
+
+
+@app.get('/repair')
+def repair_page():
     return FileResponse(STATIC / 'index.html')
 
 
@@ -153,12 +176,16 @@ def sample_available():
     return {'available': (STATIC / 'sample.pdf').is_file(), 'hosted': bool(HOSTED), 'max_pages': MAX_PAGES}
 
 
-def new_job(app):
+def new_job(app, *, name=None):
     key = uuid4().hex
     folder = app.state.folder / key
     folder.mkdir()
-    job = Job(folder, monotonic() + LIFETIME)
-    app.state.jobs[key] = job
+    if name is None:
+        job = Job(folder, monotonic() + LIFETIME)
+        app.state.jobs[key] = job
+    else:
+        job = CheckJob(folder, monotonic() + LIFETIME, name=name)
+        app.state.checks[key] = job
     return key, job
 
 
@@ -187,6 +214,12 @@ async def upload(request: Request):
     if len(request.app.state.jobs) >= MAX_JOBS:
         raise HTTPException(503, 'Too many files are open right now. Try again in a few minutes.')
     key, job = new_job(request.app)
+    await receive_pdf(request, request.app.state.jobs, key, job)
+    start(request.app, job)
+    return {'id': key}
+
+
+async def receive_pdf(request, jobs, key, job):
     try:
         size = 0
         header = bytearray()
@@ -203,12 +236,9 @@ async def upload(request: Request):
         if b'%PDF-' not in header:
             raise HTTPException(415, 'This file is not a PDF.')
     except BaseException:
-        del request.app.state.jobs[key]
+        del jobs[key]
         shutil.rmtree(job.folder)
         raise
-    start(request.app, job)
-    return {'id': key}
-
 
 def get_job(request, key, state=None):
     job = request.app.state.jobs.get(key)
@@ -357,6 +387,209 @@ async def download(request: Request, key: str, kind: str):
                         media_type='application/json',
                         headers={'Content-Disposition': 'attachment; filename="report.json"'})
     raise HTTPException(404, 'Download not found.')
+
+
+REPAIR_UNAVAILABLE = ("This tool can't repair this kind of file. Ask for the original "
+                      "document and export it again, then check it here.")
+CHECK_FIELDS = ('found', 'words', 'share', 'verdict')
+
+
+def check_capacity(app):
+    return sum(job.state in ('uploading', 'queued') for job in app.state.checks.values()) < MAX_JOBS
+
+
+def queue_full():
+    return PlainTextResponse('Too many checks are waiting. Try again shortly.', status_code=503)
+
+
+def check_original(job, sample):
+    if sample is not None:
+        with sample.open('rb') as source, job.original.open('wb') as target:
+            data = source.read(MAX_BYTES + 1)
+            if len(data) > MAX_BYTES:
+                raise ValueError('Choose a PDF no larger than 40 MB.')
+            target.write(data)
+    try:
+        with pikepdf.open(job.original, attempt_recovery=False) as document:
+            if len(document.pages) > MAX_PAGES:
+                raise ValueError(f'Choose a PDF with {MAX_PAGES} pages or fewer.')
+    except pikepdf.PasswordError as exc:
+        raise ValueError('This PDF is encrypted. Upload an unlocked copy.') from exc
+    except pikepdf.PdfError as exc:
+        raise ValueError('This file is not a readable PDF.') from exc
+    return check(job.original)
+
+
+def check_repair(job):
+    report = repair(job.original, job.repaired, force=True)
+    picture_words = 0
+    if not report['fonts_repaired']:
+        report = respell(job.original, job.repaired, force=True)
+        picture_words = report['words_replaced']
+        if not picture_words:
+            return None, REPAIR_UNAVAILABLE
+    if not job.repaired.is_file() or any(report.get('pixels_differing', ())):
+        return None, REPAIR_UNAVAILABLE
+    result = check(job.repaired)
+    after = {field: result[field] for field in CHECK_FIELDS}
+    after['same_proof_found'] = bool(job.report['proof'] and
+                                    proof_found(job.repaired, job.report['proof']))
+    if after['same_proof_found'] or after['found'] > job.report['found']:
+        after['picture_words'] = picture_words
+        return after, ''
+    message = 'The example word is still missing.'
+    return after, message
+
+
+def start_check(app, job, *, sample=None, repairing=False):
+    job.state, job.message = 'queued', 'Waiting to repair…' if repairing else 'Waiting to check…'
+
+    def started():
+        job.state = 'working'
+        job.message = 'Repairing and checking the result…' if repairing else 'Reading and searching the PDF…'
+
+    async def work():
+        try:
+            if repairing:
+                job.after, job.repair_message = await run_pdf(app, check_repair, job, on_start=started)
+                job.downloadable = job.after is not None
+            else:
+                job.report = await run_pdf(app, check_original, job, sample, on_start=started)
+        except (ValueError, RuntimeError, OSError, pdfium.PdfiumError) as exc:
+            if isinstance(exc, FileNotFoundError) and exc.filename in ('tesseract', 'pdftotext'):
+                message = f'{exc.filename} is required to check PDFs.'
+            elif isinstance(exc, ValueError) or str(exc) == "Hindi OCR data isn't installed":
+                message = str(exc)
+            else:
+                message = 'This PDF could not be checked.'
+            if repairing:
+                job.repair_message = message
+            else:
+                job.state, job.message = 'error', message
+        except Exception:
+            if repairing:
+                job.repair_message = 'The repaired PDF could not be verified.'
+            else:
+                job.state, job.message = 'error', 'This PDF could not be checked.'
+        finally:
+            job.expires = monotonic() + LIFETIME
+            if job.report:
+                job.state, job.message = 'ready', job.repair_message or 'Check complete.'
+
+    job.task = asyncio.create_task(work())
+
+
+@app.post('/api/check', status_code=202)
+async def upload_check(request: Request):
+    if not check_capacity(request.app):
+        return queue_full()
+    declared = request.headers.get('content-length')
+    if declared and declared.isdecimal() and int(declared) > MAX_BYTES:
+        raise HTTPException(413, 'Choose a PDF no larger than 40 MB.')
+    name = unquote(request.headers.get('x-filename', ''))[:120].strip() or 'Uploaded PDF'
+    key, job = new_job(request.app, name=name)
+    await receive_pdf(request, request.app.state.checks, key, job)
+    start_check(request.app, job)
+    return {'id': key}
+
+
+def get_check(request, key):
+    job = request.app.state.checks.get(key)
+    if job is None or (job.expires <= monotonic() and job.state not in ('queued', 'working')):
+        raise HTTPException(404, 'This upload expired. Upload the PDF again.')
+    return job
+
+
+@app.get('/api/check/{key}')
+async def check_status(request: Request, key: str):
+    job = get_check(request, key)
+    state = 'queued' if job.state == 'uploading' else job.state
+    data = {'state': state, 'message': job.message, 'name': job.name}
+    if job.report:
+        report = job.report
+        proof = report['proof']
+        data.update({field: report[field] for field in (*CHECK_FIELDS, 'pages', 'missing', 'kind')})
+        data['proof'] = {field: proof[field] for field in ('word', 'page')} if proof else None
+        data['can_repair'] = (report['verdict'] in ('broken', 'partly broken')
+                              and report['kind'] != 'scan'
+                              and not job.repair_message and job.after is None)
+        if job.after is not None:
+            data['after'] = job.after
+        if job.repair_message:
+            data['repair_message'] = job.repair_message
+        data['downloadable'] = job.downloadable
+    return data
+
+
+@app.get('/api/check/{key}/proof')
+async def check_proof(request: Request, key: str):
+    job = get_check(request, key)
+    if not job.report or not job.report['proof']:
+        raise HTTPException(404, 'Example word not found.')
+    return Response(await run_pdf(request.app, crop, job.original, job.report['proof']),
+                    media_type='image/png')
+
+
+@app.post('/api/check/{key}/repair', status_code=202)
+async def repair_check(request: Request, key: str):
+    job = get_check(request, key)
+    if (job.state != 'ready' or job.report['verdict'] not in ('broken', 'partly broken')
+            or job.report['kind'] == 'scan'):
+        raise HTTPException(409, 'This file is unavailable for repair.')
+    if job.after is None and not job.repair_message:
+        if not check_capacity(request.app):
+            return queue_full()
+        start_check(request.app, job, repairing=True)
+    return {'id': key}
+
+
+@app.get('/api/check/{key}/download')
+async def check_download(request: Request, key: str):
+    job = get_check(request, key)
+    if not job.downloadable:
+        raise HTTPException(404, 'Repaired file not found.')
+    return Response(await run_pdf(request.app, job.repaired.read_bytes), media_type='application/pdf',
+                    headers={'Content-Disposition': 'attachment; filename="repaired.pdf"'})
+
+
+def check_samples():
+    folder = STATIC / 'samples'
+    try:
+        metadata = json.loads((folder / 'samples.json').read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        metadata = {}
+    if isinstance(metadata, list):
+        metadata = {item.get('file', item.get('filename')): item for item in metadata if isinstance(item, dict)}
+    if not isinstance(metadata, dict):
+        metadata = {}
+    for path in sorted(folder.glob('*.pdf')):
+        if not path.is_file():
+            continue
+        item = metadata.get(path.name)
+        item = item if isinstance(item, dict) else {}
+        source = item.get('source', '')
+        if not isinstance(source, str) or not re.match(r'^https?://[^\s]+$', source):
+            source = ''
+        title = item.get('title')
+        yield path, {'title': title if isinstance(title, str) and title else path.stem, 'source': source}
+
+
+@app.get('/api/check-samples')
+def list_check_samples():
+    return [dict(id=i, **item) for i, (_, item) in enumerate(check_samples())]
+
+
+@app.post('/api/check-samples/{n}', status_code=202)
+async def start_sample_check(request: Request, n: int):
+    samples = list(check_samples())
+    if not 0 <= n < len(samples):
+        raise HTTPException(404, 'Sample not found.')
+    if not check_capacity(request.app):
+        return queue_full()
+    path, item = samples[n]
+    key, job = new_job(request.app, name=item['title'][:120])
+    start_check(request.app, job, sample=path)
+    return {'id': key}
 
 
 def serve(port):

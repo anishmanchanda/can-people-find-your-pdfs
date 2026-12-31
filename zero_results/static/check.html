@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can people find your PDFs?</title>
+  <link rel="stylesheet" href="/static/check.css">
+  <script src="/static/check.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Can people find your PDFs?</h1>
+      <p>Drop in some PDFs. This reads words on the page, then searches the file for them.</p>
+    </header>
+    <section id="drop" aria-label="Add PDFs">
+      <p>Drop PDFs here</p>
+      <div class="actions">
+        <button id="choose-files" class="primary">Choose files</button>
+        <button id="choose-folder">Choose a folder</button>
+      </div>
+      <input id="files" type="file" accept=".pdf,application/pdf" multiple hidden>
+      <input id="folder" type="file" webkitdirectory multiple hidden>
+    </section>
+    <div class="actions tools">
+      <button id="samples">Try real government files</button>
+      <a href="/repair">Single-file repair</a>
+    </div>
+    <p id="notice" role="status"></p>
+    <section id="report" aria-label="Check results" hidden>
+      <p id="summary" role="status"></p>
+      <ol id="results"></ol>
+      <div class="actions tools">
+        <button id="csv" disabled>Download the list (CSV)</button>
+        <button id="print">Print</button>
+      </div>
+    </section>
+    <footer>
+      <p>We read up to three pages of each file and Hindi words only. A word counts as missing only if two readings of the picture agree and two PDF readers both fail to find it. Files are deleted after the time limit.</p>
+      <p id="privacy" hidden>Please don't upload private files here.</p>
+    </footer>
+  </main>
+</body>
+</html>
