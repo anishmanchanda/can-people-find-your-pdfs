@@ -45,6 +45,28 @@ def check_files(inputs, csv_path):
     return int(any(row['error'] for row in rows))
 
 
+def repair_file(path, output):
+    from .check import check
+    from .respell import repair_kind
+
+    before = check(path)
+    if before['verdict'] in ('fine', 'too little Hindi read'):
+        print(f"Nothing to repair: {before['verdict']}.")
+        return 0
+    report = repair_kind(path, output, before['kind'])
+    if not report or not output.is_file() or any(report.get('pixels_differing', ())):
+        print('This file could not be repaired. Export the original document again.')
+        return 1
+    after = check(output)
+    print(f"Fault: {before['kind']}")
+    print(f"Search found {before['found']} of {before['words']} words before, "
+          f"{after['found']} of {after['words']} after.")
+    print(f'Saved {output}. The pages look the same. Check names and numbers before you rely on them.')
+    if report.get('signature'):
+        print('The copy has lost its digital signature. Keep the original.')
+    return 0
+
+
 def main():
     parser = argparse.ArgumentParser(prog='zero_results')
     commands = parser.add_subparsers(dest='command', required=True)
@@ -58,6 +80,9 @@ def main():
     spelling = commands.add_parser('respell')
     spelling.add_argument('file', type=Path)
     spelling.add_argument('--force', action='store_true')
+    mender = commands.add_parser('repair', help='check a PDF, repair it, and check the copy')
+    mender.add_argument('file', type=Path)
+    mender.add_argument('-o', type=Path)
     commands.add_parser('look').add_argument('file', type=Path)
     search = commands.add_parser('find')
     search.add_argument('file', type=Path)
@@ -79,6 +104,8 @@ def main():
             return 0
         if args.command == 'check':
             return check_files(args.inputs, args.csv)
+        if args.command == 'repair':
+            return repair_file(args.file, args.o or args.file.with_suffix('.searchable.pdf'))
         if args.command == 'respell':
             from .respell import respell
             report = respell(args.file, args.file.with_suffix('.searchable.pdf'), force=args.force)

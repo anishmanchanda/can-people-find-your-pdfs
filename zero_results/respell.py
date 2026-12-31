@@ -22,7 +22,7 @@ from PIL import Image, ImageFilter, ImageOps
 
 from . import check
 from .legacy import invalid_hindi
-from .pdf import (SignedPDFError, _NEUTRAL, _font_aliases, _font_names, _glyph_font,
+from .pdf import (SignedPDFError, _NEUTRAL, repair as pdf_repair, _font_aliases, _font_names, _glyph_font,
                   _neutral_map, _overlay, _project, _read_page, _union, _used_fonts, _without_subset,
                   render_scale, same_pixels, Word)
 
@@ -765,3 +765,13 @@ def respell(src, dst, *, progress=None, force=False, kind=None):
         finally:
             output.unlink(missing_ok=True)
     return report
+
+
+def repair_kind(src, dst, kind):
+    """Repair with the method that suits the fault check() found; None if nothing could be repaired."""
+    if kind == 'old font':
+        report = pdf_repair(src, dst, force=True)
+        if report.get('fonts_repaired'):
+            return report
+    report = respell(src, dst, force=True, kind=kind)
+    return report if report['words_replaced'] else None

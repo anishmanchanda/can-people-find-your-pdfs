@@ -121,7 +121,7 @@ def test_repair_still_missing(client, tmp_path, ocr, monkeypatch):
         shutil.copyfile(source, target)
         return {'fonts_repaired': 1}
 
-    monkeypatch.setattr(web, 'repair', ineffective_repair)
+    monkeypatch.setattr(respell, 'pdf_repair', ineffective_repair)
     key = json.loads(client.request('/api/check', path.read_bytes()))['id']
     url = '/api/check/' + key
     original = settled(client, url)
@@ -237,3 +237,12 @@ def test_scan_render_bounds():
     scale = render_scale(page, 250)
     assert scale <= 250 / 72
     assert 11_990_000 <= ceil(7000 * scale) * ceil(5800 * scale) <= 12_000_000
+
+
+def test_repair_command_leaves_a_fine_file_alone(tmp_path, monkeypatch, capsys):
+    from zero_results import __main__ as cli
+    monkeypatch.setattr(engine, 'check', lambda path: {'verdict': 'fine'})
+    output = tmp_path / 'out.pdf'
+    assert cli.repair_file(tmp_path / 'in.pdf', output) == 0
+    assert not output.exists()
+    assert 'Nothing to repair' in capsys.readouterr().out

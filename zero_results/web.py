@@ -29,7 +29,7 @@ from PIL import ImageChops
 
 from .check import SCAN_KINDS, check, crop, proof_found
 from .pdf import SignedPDFError, _read_page, _union, repair
-from .respell import respell
+from .respell import repair_kind
 
 
 STATIC = Path(__file__).with_name('static')
@@ -422,16 +422,10 @@ def check_original(job, sample):
 
 def check_repair(job):
     kind = job.report['kind']
-    picture_words = 0
-    if kind == 'old font':
-        report = repair(job.original, job.repaired, force=True)
-    else:
-        report = {}
-    if not report.get('fonts_repaired'):
-        report = respell(job.original, job.repaired, force=True, kind=kind)
-        picture_words = report['words_replaced']
-        if not picture_words:
-            return None, REPAIR_UNAVAILABLE
+    report = repair_kind(job.original, job.repaired, kind)
+    if not report:
+        return None, REPAIR_UNAVAILABLE
+    picture_words = report.get('words_replaced', 0)
     if not job.repaired.is_file() or any(report.get('pixels_differing', ())):
         return None, REPAIR_UNAVAILABLE
     result = check(job.repaired)
