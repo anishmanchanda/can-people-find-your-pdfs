@@ -20,9 +20,8 @@ def norm(s):
     s = unicodedata.normalize("NFD", s)
     return re.sub(r"[\s\u200b-\u200d\u00ad]", "", s)
 
-def ocr(image, folder):
-    p = pathlib.Path(folder) / "p.png"; image.save(p)
-    command = ["tesseract", p, "-", "-l", "hin+eng", "-c", "tessedit_create_tsv=1"]
+def _ocr_tsv(path, languages, options=()):
+    command = ["tesseract", path, "-", "-l", languages, *options, "-c", "tessedit_create_tsv=1"]
     if data := os.environ.get("TESSDATA"):
         command.extend(["--tessdata-dir", data])
     out = subprocess.run(command, capture_output=True, text=True,
@@ -32,7 +31,29 @@ def ocr(image, folder):
     out.check_returncode()
     for line in out.stdout.splitlines()[1:]:
         c = line.split("\t")
-        if len(c) == 12 and c[0] == "5": yield c[11].strip("।,.;:()[]{}'\"“”‘’-–—/|"), float(c[10]), tuple(map(int, c[6:10]))
+        if len(c) == 12 and c[0] == "5":
+            yield int(c[1]) - 1, c[11].strip("।,.;:()[]{}'\"“”‘’-–—/|"), float(c[10]), tuple(map(int, c[6:10]))
+
+
+def ocr(image, folder, *, psm=None, languages="hin+eng"):
+    path = pathlib.Path(folder) / "p.png"
+    image.save(path)
+    options = () if psm is None else ("--psm", str(psm))
+    for _, word, conf, box in _ocr_tsv(path, languages, options):
+        yield word, conf, box
+
+
+def ocr_lines(images, folder):
+    folder = pathlib.Path(folder)
+    paths = []
+    for i, image in enumerate(images):
+        path = folder / f"line-{i}.png"
+        image.save(path, dpi=(350, 350))
+        paths.append(path)
+    manifest = folder / "lines.txt"
+    manifest.write_text("".join(f"{path}\n" for path in paths))
+    return _ocr_tsv(manifest, "hin", ("--psm", "7"))
+
 
 def pages_to_read(n): return sorted({0, n // 2, n - 1})
 

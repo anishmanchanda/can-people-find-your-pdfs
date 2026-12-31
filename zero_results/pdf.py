@@ -49,7 +49,7 @@ def _project(box, c, s):
     return min(u), min(v), max(u), max(v)
 
 
-def _read_page(page, aliases, legacy_names=()):
+def _read_page(page, aliases, legacy_names=(), *, glyph_boxes=None):
     lines = {}
     with closing(page.get_textpage()) as tp:
         for i in range(raw.FPDFText_CountChars(tp)):
@@ -95,7 +95,14 @@ def _read_page(page, aliases, legacy_names=()):
             if line is None:
                 line = (baseline, angle, i, [])
                 lines.setdefault((angle, bucket), []).append(line)
-            line[3].append((advance, (matrix.e, matrix.f, font), char, font, size, box, span))
+            ink = box
+            if glyph_boxes is not None:
+                left, bottom, right, top = (c_double() for _ in range(4))
+                if (raw.FPDFText_GetCharBox(tp, i, byref(left), byref(right),
+                                            byref(bottom), byref(top))
+                        and left.value < right.value and bottom.value < top.value):
+                    ink = left.value, bottom.value, right.value, top.value
+            line[3].append((advance, (matrix.e, matrix.f, font), char, font, size, box, span, ink))
 
     words = []
     for line_no, (_, angle, _, chars) in enumerate(sorted(
@@ -109,7 +116,7 @@ def _read_page(page, aliases, legacy_names=()):
                 runs.append([])
             runs[-1].append(char)
         runs.sort(key=lambda run: min(ch[0] for ch in run))
-        for advance, _, char, font, size, box, span in (ch for run in runs for ch in run):
+        for advance, _, char, font, size, box, span, ink in (ch for run in runs for ch in run):
             if char.isspace():
                 after_space = True
                 continue
@@ -121,6 +128,8 @@ def _read_page(page, aliases, legacy_names=()):
                     or (after_space and not (floating_mark and abs(gap) < size * .025))):
                 current = Word(char, font, legacy, box, line_no, angle, span)
                 words.append(current)
+                if glyph_boxes is not None:
+                    glyph_boxes.append([])
             else:
                 # A late, zero-width mark can be drawn at the start of the
                 # next glyph. Keep drawing order for everything else.
@@ -131,6 +140,8 @@ def _read_page(page, aliases, legacy_names=()):
                 current.text += char
                 current.box = _union(current.box, box)
                 current.span = _union(current.span, span)
+            if glyph_boxes is not None:
+                glyph_boxes[-1].append((box, ink))
             previous_advance, previous_width = advance, span[2] - span[0]
             after_space = False
     return words
