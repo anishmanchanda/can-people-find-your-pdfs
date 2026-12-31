@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repair a PDF</title>
+  <link rel="icon" href="./favicon.png">
+  <link rel="stylesheet" href="./check.css">
+</head>
+<body>
+  <main>
+    <p><a href="./">Back to the PDF checker</a></p>
+    <header>
+      <h1>Repair a PDF</h1>
+      <p>The free Zero Results tool converts text stored in supported old Hindi fonts to searchable Unicode. It checks that the pages look the same before saving a searchable copy.</p>
+    </header>
+    <p>Open a terminal in your copy of this project. You need Python 3.11 or newer. Replace <code>old.pdf</code> with the path to your file.</p>
+    <pre><code>python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m zero_results fix old.pdf</code></pre>
+    <p>The tool writes <code>old.searchable.pdf</code>. Keep the original and review any words the tool flags.</p>
+    <h2>Limits</h2>
+    <ul>
+      <li>The tool supports fonts that use Kruti Dev or DevLys typing codes, including some Kundli and Chandini fonts.</li>
+      <li>Scans and Hindi drawn as pictures need OCR. The repair cannot fix every PDF with incorrect stored letters.</li>
+      <li>Repairing a signed PDF breaks its digital signature. The tool asks for explicit permission before doing this.</li>
+    </ul>
+  </main>
+</body>
+</html>
