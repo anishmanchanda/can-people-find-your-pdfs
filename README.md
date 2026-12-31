@@ -69,6 +69,9 @@ IndicPDF has a free analyser that looks for old fonts and missing text. We gave 
 
 You need Python 3.11 or newer, Tesseract with Hindi, and Poppler.
 
+- Mac: `brew install tesseract tesseract-lang poppler`
+- Ubuntu or Debian: `sudo apt install tesseract-ocr tesseract-ocr-hin poppler-utils`
+
 ```bash
 sh run.sh
 .venv/bin/python -m zero_results check folder/ --csv list.csv
