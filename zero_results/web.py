@@ -27,7 +27,7 @@ import pypdfium2 as pdfium
 from pypdfium2 import raw
 from PIL import ImageChops
 
-from .check import check, crop, proof_found
+from .check import SCAN_KINDS, check, crop, proof_found
 from .pdf import SignedPDFError, _read_page, _union, repair
 from .respell import respell
 
@@ -421,10 +421,14 @@ def check_original(job, sample):
 
 
 def check_repair(job):
-    report = repair(job.original, job.repaired, force=True)
+    kind = job.report['kind']
     picture_words = 0
-    if not report['fonts_repaired']:
-        report = respell(job.original, job.repaired, force=True)
+    if kind == 'old font':
+        report = repair(job.original, job.repaired, force=True)
+    else:
+        report = {}
+    if not report.get('fonts_repaired'):
+        report = respell(job.original, job.repaired, force=True, kind=kind)
         picture_words = report['words_replaced']
         if not picture_words:
             return None, REPAIR_UNAVAILABLE
@@ -434,6 +438,11 @@ def check_repair(job):
     after = {field: result[field] for field in CHECK_FIELDS}
     after['same_proof_found'] = bool(job.report['proof'] and
                                     proof_found(job.repaired, job.report['proof']))
+    if report.get('signature'):
+        after['signed'] = True
+    if kind in SCAN_KINDS:
+        after.update(mode=report['mode'], picture_words=picture_words)
+        return after, ''
     if after['same_proof_found'] or after['found'] > job.report['found']:
         after['picture_words'] = picture_words
         return after, ''
@@ -510,9 +519,8 @@ async def check_status(request: Request, key: str):
         proof = report['proof']
         data.update({field: report[field] for field in (*CHECK_FIELDS, 'pages', 'missing', 'kind')})
         data['proof'] = {field: proof[field] for field in ('word', 'page')} if proof else None
-        data['can_repair'] = (report['verdict'] in ('broken', 'partly broken')
-                              and report['kind'] != 'scan'
-                              and not job.repair_message and job.after is None)
+        data['can_repair'] = (bool(report['kind']) and not job.repair_message
+                              and job.after is None)
         if job.after is not None:
             data['after'] = job.after
         if job.repair_message:
@@ -533,8 +541,7 @@ async def check_proof(request: Request, key: str):
 @app.post('/api/check/{key}/repair', status_code=202)
 async def repair_check(request: Request, key: str):
     job = get_check(request, key)
-    if (job.state != 'ready' or job.report['verdict'] not in ('broken', 'partly broken')
-            or job.report['kind'] == 'scan'):
+    if job.state != 'ready' or not job.report or not job.report['kind']:
         raise HTTPException(409, 'This file is unavailable for repair.')
     if job.after is None and not job.repair_message:
         if not check_capacity(request.app):

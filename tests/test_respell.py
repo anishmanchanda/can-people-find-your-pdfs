@@ -72,12 +72,12 @@ def test_respell_repairs_mapping_and_preserves_other_text(tmp_path, wrong_map, o
         assert all(word in stored for word in (expected, 'सूचना', 'Hindi', 'English', '123!'))
 
 
-def test_respell_refuses_scan(tmp_path):
+def test_respell_rejects_blank_page(tmp_path):
     source, target = tmp_path / 'scan.pdf', tmp_path / 'repaired.pdf'
     with pikepdf.new() as doc:
         doc.add_blank_page()
         doc.save(source)
-    with pytest.raises(ValueError, match='^This file is a picture of text. It needs OCR, not a repair.$'):
+    with pytest.raises(ValueError, match='This file has no text or pictures to repair'):
         engine.respell(source, target)
     assert not target.exists()
 

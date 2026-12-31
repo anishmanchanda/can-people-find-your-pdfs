@@ -3,7 +3,7 @@ from contextlib import closing, contextmanager
 from ctypes import byref, c_double, create_string_buffer
 from dataclasses import dataclass
 from io import BytesIO
-from math import atan2, cos, hypot, sin
+from math import atan2, ceil, cos, hypot, sin
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from time import perf_counter
@@ -790,7 +790,7 @@ def _decode_word(word):
 
 
 def _overlay(page, font, codes, words):
-    resources = pdf.Dictionary(page.Resources)
+    resources = pdf.Dictionary(page.obj.get('/Resources', pdf.Dictionary()))
     fonts = pdf.Dictionary(resources.get('/Font', pdf.Dictionary()))
     label = '/ZR'
     while label in fonts:
@@ -821,7 +821,23 @@ def _overlay(page, font, codes, words):
     page.contents_add(('Q\n' + '\n'.join(commands) + '\n').encode('ascii'))
 
 
-def same_pixels(a, b, dpi=150):
+def render_scale(page, dpi, max_pixels=12_000_000):
+    width, height = page.get_size()
+    scale = dpi / 72
+    if ceil(width * scale) * ceil(height * scale) <= max_pixels:
+        return scale
+    # Round both dimensions up, as PDFium does when allocating the bitmap.
+    low, high = 0, scale
+    for _ in range(40):
+        middle = (low + high) / 2
+        if ceil(width * middle) * ceil(height * middle) <= max_pixels:
+            low = middle
+        else:
+            high = middle
+    return low
+
+
+def same_pixels(a, b, dpi=150, *, capped=False):
     with closing(pdfium.PdfDocument(a)) as left, closing(pdfium.PdfDocument(b)) as right:
         if len(left) != len(right):
             raise ValueError('Page counts differ')
@@ -830,7 +846,8 @@ def same_pixels(a, b, dpi=150):
         counts = []
         for i in range(len(left)):
             with closing(left[i]) as pa, closing(right[i]) as pb:
-                with closing(pa.render(scale=dpi/72)) as ra, closing(pb.render(scale=dpi/72)) as rb:
+                scale = render_scale(pa, dpi) if capped else dpi / 72
+                with closing(pa.render(scale=scale)) as ra, closing(pb.render(scale=scale)) as rb:
                     aa, bb = ra.to_numpy(), rb.to_numpy()
                     if aa.shape != bb.shape:
                         raise ValueError(f'Page {i + 1} render dimensions differ')

@@ -7,11 +7,27 @@ function csvCell(value) {
 }
 
 function csvReport(files) {
-  const data = [['name', 'verdict', 'words read', 'words found', 'example word', 'page']];
+  const data = [['name', 'verdict', 'words read', 'words found', 'example word', 'page', 'kind']];
   for (const file of files) {
-    data.push([file.name, file.verdict, file.words, file.found, file.proof?.word, file.proof?.page]);
+    data.push([file.name, file.verdict, file.words, file.found, file.proof?.word, file.proof?.page, file.kind]);
   }
   return '\uFEFF' + data.map(row => row.map(csvCell).join(',')).join('\r\n') + '\r\n';
+}
+
+function kindSummary(files) {
+  const forms = {
+    'wrong letters': ['stores the wrong letters', 'store the wrong letters'],
+    'old font': ['uses an old font', 'use old fonts'],
+    scan: ['is a scan', 'are scans'],
+    'scan read as English': ['is a scan read as English', 'are scans read as English'],
+    'picture of Hindi': ['has Hindi only in a picture', 'have Hindi only in pictures'],
+  };
+  const parts = [];
+  for (const [kind, [one, many]] of Object.entries(forms)) {
+    const count = files.filter(file => file.kind === kind).length;
+    if (count) parts.push(`${count} ${count === 1 ? one : many}`);
+  }
+  return parts.length >= 2 ? parts.join(', ') + '.' : '';
 }
 
 if (typeof document !== 'undefined') init();
@@ -44,18 +60,19 @@ function init() {
     const lowHindi = done.filter(file => file.verdict === 'too little Hindi read').length;
     const eligible = done.length - lowHindi;
     const broken = done.filter(isBroken).length;
-    const scans = done.filter(file => file.kind === 'scan').length;
     const waiting = entries.filter(file => ['queued', 'uploading', 'working'].includes(file.state) && !file.verdict).length;
     const errors = entries.filter(file => file.state === 'error').length;
     const parts = [];
     if (eligible) {
       parts.push(`${broken} of ${eligible} ${eligible === 1 ? 'file' : 'files'} can't be searched properly.`);
     }
-    if (scans) parts.push(scans === 1 ? '1 file needs OCR.' : `${scans} files need OCR.`);
     if (lowHindi) parts.push(`${lowHindi} with not enough Hindi to judge.`);
     if (waiting) parts.push(`${waiting} still to check.`);
     if (errors) parts.push(`${errors} could not be checked.`);
     byId('summary').textContent = parts.join(' ');
+    const breakdown = byId('kind-summary');
+    breakdown.textContent = kindSummary(done);
+    breakdown.hidden = !breakdown.textContent;
     byId('report').hidden = entries.length === 0;
     byId('csv').disabled = done.length === 0;
   }
@@ -65,16 +82,19 @@ function init() {
     const focused = row.contains(document.activeElement);
     row.replaceChildren();
     const kind = {
-      scan: 'This is a picture of text. It needs OCR.',
-      'old font': 'Typed in an old font.',
+      scan: 'This is a picture of text, with nothing to search.',
+      'scan read as English': 'A scanner read this Hindi as English and stored nonsense.',
+      'old font': 'Typed in an old font that stores English letters.',
+      'picture of Hindi': 'The Hindi on this page is a picture.',
       'wrong letters': 'The file stores the wrong letters.',
     }[file.kind];
     if (file.verdict === 'fine') {
       add(row, 'span', `${file.name}: search finds ${file.found} of ${file.words} words`);
-      if (kind) add(row, 'p', kind);
     } else {
       add(row, 'h2', file.name);
       if (kind) add(row, 'p', kind);
+      const actions = document.createElement('div');
+      actions.className = 'actions';
       if (isBroken(file) && file.proof) {
         const proof = add(row, 'div', '', 'proof');
         const image = add(proof, 'img');
@@ -86,7 +106,6 @@ function init() {
         add(caption, 'strong', '0 results');
         add(caption, 'span', `On page ${file.proof.page}`);
         add(row, 'p', `Search finds ${file.found} of the ${file.words} words we read`);
-        const actions = add(row, 'div', '', 'actions');
         const copy = add(actions, 'button', 'Copy word');
         copy.onclick = async () => {
           try {
@@ -101,22 +120,32 @@ function init() {
             notice.textContent = 'Word selected. Use your copy shortcut.';
           }
         };
-        if (file.can_repair && file.state === 'ready') {
-          const repair = add(actions, 'button', 'Try to repair');
-          repair.onclick = () => repairFile(file, repair);
-        }
-        if (file.after && !file.repair_message) {
-          add(row, 'p', `Search now finds ${file.after.found} of ${file.after.words} words. The page looks exactly the same.`);
-          add(row, 'small', `${file.after.picture_words} words were taken from the page picture. Check names and numbers before you rely on them.`);
-        } else if (file.after) {
-          add(row, 'p', `Search now finds ${file.after.found} of ${file.after.words} words.`);
-        }
-        if (file.downloadable) add(actions, 'a', 'Download').href = endpoint(file) + '/download';
-        if (file.repair_message || file.state !== 'ready') {
-          add(row, 'p', file.repair_message || file.message).setAttribute('role', 'status');
-        }
-      } else {
+      } else if (!kind && file.verdict) {
         add(row, 'p', file.verdict === 'too little Hindi read' ? 'Not enough Hindi to judge.' : file.message);
+      }
+      if (file.can_repair && file.state === 'ready') {
+        const repair = add(actions, 'button', 'Try to repair');
+        repair.onclick = () => repairFile(file, repair);
+      }
+      if (file.after && !file.repair_message) {
+        add(row, 'p', `Search now finds ${file.after.found} of ${file.after.words} words. The page looks exactly the same.`);
+        if (file.after.mode === 'scan') {
+          add(row, 'small', `${file.after.picture_words} words were read from the picture. Words we weren't sure of were left out. Check names and numbers before you rely on them.`);
+        } else if (file.after.picture_words) {
+          add(row, 'small', `${file.after.picture_words} words were taken from the page picture. Check names and numbers before you rely on them.`);
+        }
+      } else if (file.after) {
+        add(row, 'p', `Search now finds ${file.after.found} of ${file.after.words} words.`);
+      }
+      if (file.downloadable) {
+        add(actions, 'a', 'Download').href = endpoint(file) + '/download';
+        if (file.after?.signed) {
+          add(actions, 'small', "This file was digitally signed. The repaired copy isn't, so keep the original.");
+        }
+      }
+      if (actions.childElementCount) row.append(actions);
+      if (file.repair_message || file.state !== 'ready') {
+        add(row, 'p', file.repair_message || file.message).setAttribute('role', 'status');
       }
     }
     if (file.source) add(row, 'a', 'Source', 'source').href = file.source;

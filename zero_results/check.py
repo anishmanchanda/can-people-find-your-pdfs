@@ -2,6 +2,7 @@
 import os, re, subprocess, sys, tempfile, unicodedata, pathlib, json
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing, contextmanager
+from ctypes import byref, c_int
 from io import BytesIO
 from math import ceil, floor
 
@@ -11,6 +12,8 @@ import pypdfium2 as pdfium
 
 from .pdf import _classify_fonts, _extraction_source, _font_aliases, _page_words
 
+SCAN_KINDS = ('scan', 'scan read as English', 'picture of Hindi')
+DEVANAGARI = re.compile(r"[\u0900-\u097f\ua8e0-\ua8ff\U00011b00-\U00011b5f]")
 HINDI = re.compile(r"^[\u0904-\u0939\u0958-\u0961][\u0900-\u0963]{2,}$")
 
 def norm(s):
@@ -42,8 +45,45 @@ def read_page(job):
 def poppler(path, i):
     return subprocess.run(["pdftotext", "-f", str(i + 1), "-l", str(i + 1), path, "-"], capture_output=True, text=True).stdout
 
+def picture_boxes(page):
+    """Locate image objects in page coordinates, including images inside forms."""
+    transforms = [pdfium.PdfMatrix()]
+    for obj in page.get_objects(max_depth=10):
+        parent = transforms[obj.level]
+        if obj.type == pdfium.raw.FPDF_PAGEOBJ_FORM:
+            transforms[obj.level + 1:] = [obj.get_matrix().multiply(parent)]
+        elif obj.type == pdfium.raw.FPDF_PAGEOBJ_IMAGE:
+            yield parent.on_rect(*obj.get_pos())
+
+
+def mostly_picture(page, boxes):
+    left, bottom, right, top = page.get_bbox()
+    return any(max(0, min(x1, right) - max(x0, left))
+               * max(0, min(y1, top) - max(y0, bottom))
+               > .5 * (right - left) * (top - bottom)
+               for x0, y0, x1, y1 in boxes)
+
+
+def device_box(page, size, box):
+    points = []
+    for x, y in zip(box[::2], box[1::2]):
+        dx, dy = c_int(), c_int()
+        if not pdfium.raw.FPDF_PageToDevice(page, 0, 0, *size, 0, x, y, byref(dx), byref(dy)):
+            raise ValueError('Could not locate content on the page.')
+        points.append((dx.value, dy.value))
+    xs, ys = zip(*points)
+    return min(xs), min(ys), max(xs), max(ys)
+
+
+def inside_picture(box, pictures):
+    left, top, right, bottom = box
+    x, y = (left + right) / 2, (top + bottom) / 2
+    return any(a <= x <= c and b <= y <= d for a, b, c, d in pictures)
+
+
 def check(path):
     seen, stored, jobs = {}, {}, []
+    pictures, full_images, readings = {}, {}, {}
     with tempfile.TemporaryDirectory() as tmp:
         with open_document(path) as doc:
             pages = len(doc)
@@ -54,10 +94,15 @@ def check(path):
                     for dpi in (150, 250):
                         with closing(page.render(scale=dpi / 72, grayscale=True)) as bitmap:
                             images.append(bitmap.to_pil().copy())
+                    boxes = list(picture_boxes(page))
+                    full_images[i] = mostly_picture(page, boxes)
+                    pictures[i] = [device_box(page, images[-1].size, box) for box in boxes]
                     jobs.append((i, *images, tmp))
         with ThreadPoolExecutor(int(os.environ.get("CHECK_WORKERS", "3"))) as pool:
             for i, words in pool.map(read_page, jobs):
                 both = [norm(t) for t in stored[i]]
+                readings[i] = [inside_picture((x, y, x + w, y + h), pictures[i])
+                               for _, _, (x, y, w, h) in words]
                 for w, c, box in words:
                     # missing means missing for both PDF readers: PDFium (inside Chrome) and Poppler
                     seen.setdefault(w, dict(page=i + 1, box=[round(v * 72 / 250, 1) for v in box], conf=round(c), found=any(norm(w) in t for t in both)))
@@ -66,20 +111,37 @@ def check(path):
     verdict = "too little Hindi read" if total < 8 else "no text at all" if blank else "fine" if share >= .9 else "partly broken" if share >= .5 else "broken"
     proof = max(missing, key=lambda w: (missing[w]["conf"] // 2, len(w)), default=None)
     return dict(file=pathlib.Path(path).name, pages=pages, words=total, found=total - len(missing), share=share, verdict=verdict, proof=proof and dict(word=proof, **missing[proof]), missing=list(missing)[:12],
-                kind=check_kind(path, stored, verdict))
+                kind=check_kind(path, stored, verdict, full_images, readings))
 
-def check_kind(path, stored, verdict):
+
+def old_fonts(path, indices):
     with pikepdf.open(path) as structure, _extraction_source(structure, path) as source:
         aliases = _font_aliases(structure)
         with closing(pdfium.PdfDocument(source)) as document:
-            words = [_page_words(document, i, aliases) for i in stored]
+            words = [_page_words(document, i, aliases) for i in indices]
         fonts, _, _ = _classify_fonts(structure, aliases, words)
-    if fonts:
+    return bool(fonts)
+
+
+def check_kind(path, stored, verdict, full_images, readings):
+    if verdict == 'fine':
+        return None
+    if old_fonts(path, stored):
         return 'old font'
-    if not any(re.search(r"[\u0900-\u097f\ua8e0-\ua8ff\U00011b00-\U00011b5f]", text)
-               for pair in stored.values() for text in pair):
+    if any(DEVANAGARI.search(text) for pair in stored.values() for text in pair):
+        return 'wrong letters' if verdict in ('broken', 'partly broken') else None
+    if any(full_images[i] and any(len(re.findall(r'[A-Za-z]{2,}', t)) >= 3
+                                   or len(re.findall(r'[A-Za-z]', t)) >= 20 for t in pair)
+           for i, pair in stored.items()):
+        return 'scan read as English'
+    if any(full_images.values()):
         return 'scan'
-    return 'wrong letters' if verdict in ('broken', 'partly broken') else None
+    picture_words = [inside for page in readings.values() for inside in page]
+    if picture_words and all(picture_words) and any(
+            readings[i] and any(re.search(r'[A-Za-z]{2,}', t) for t in pair)
+            for i, pair in stored.items()):
+        return 'picture of Hindi'
+    return None
 
 
 @contextmanager
