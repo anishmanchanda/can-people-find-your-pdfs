@@ -477,13 +477,20 @@ def _text_locations(texts, missing):
                      if start >= 0 and left < start + len(text) and right > start]
 
 
+def _layout(raw):
+    # Poppler copies the PDF title and control characters through unescaped.
+    text = re.sub(r'<head>.*?</head>', '', raw.decode('utf-8', 'replace'), count=1, flags=re.S)
+    text = re.sub('[^\t\n\r -\ud7ff\ue000-\ufffd\U00010000-\U0010ffff]', '', text)
+    return ElementTree.fromstring(text).find('.//{*}page')
+
+
 def _poppler_words(src, page, index, missing):
     if not missing or not shutil.which('pdftotext'):
         return
     number = str(index + 1)
     result = subprocess.run(['pdftotext', '-f', number, '-l', number, '-cropbox',
                              '-bbox', src, '-'], capture_output=True, check=True)
-    layout = ElementTree.fromstring(result.stdout).find('.//{*}page')
+    layout = _layout(result.stdout)
     if layout is None:
         return
     # Poppler reports top-left coordinates in points, including page rotation.

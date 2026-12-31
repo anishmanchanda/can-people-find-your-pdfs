@@ -274,3 +274,10 @@ def test_restore_word_located_by_poppler(tmp_path):
         engine._restore_lost(source, original, doc, [[]], [{'page': 1, 'word': 'English'}])
         doc.save(target)
     assert 'English' in {word.text for word in pdf.read_words(target)[0]}
+
+
+def test_layout_survives_control_characters_and_a_broken_title():
+    from zero_results.respell import _layout
+    raw = (b'<html xmlns="http://www.w3.org/1999/xhtml"><head><title>a\x02 & <b</title></head><body><doc>'
+           b'<page width="1" height="1"><word xMin="0" yMin="0" xMax="1" yMax="1">x\x01y</word></page></doc></body></html>')
+    assert _layout(raw).find('{*}word').text == 'xy'
