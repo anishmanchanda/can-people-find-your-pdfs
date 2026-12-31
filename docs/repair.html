@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repair a PDF</title>
+  <link rel="icon" href="./favicon.png">
+  <link rel="stylesheet" href="./check.css">
+</head>
+<body>
+  <main>
+    <p><a href="./">Back to the checker</a></p>
+    <header>
+      <h1>Repair a PDF</h1>
+      <p>The repair puts the right words back into the file. The page looks exactly the same afterwards, and search finds what you can see.</p>
+    </header>
+    <p>It runs on your own computer, so the file stays with you. You need Python 3.11 or newer, Tesseract with Hindi, and Poppler.</p>
+    <pre><code>sh run.sh</code></pre>
+    <p>Open http://127.0.0.1:8000, drop in the PDF and press <b>Try to repair</b>. Or use the command line:</p>
+    <pre><code>.venv/bin/python -m zero_results repair file.pdf</code></pre>
+    <p>That writes <code>file.searchable.pdf</code> beside the original.</p>
+    <h2>What it can repair</h2>
+    <ul>
+      <li><b>Wrong letters.</b> It reads the page picture and replaces a stored word only when two readings agree.</li>
+      <li><b>Old fonts</b> such as Kruti Dev. It converts the letters and doesn’t need to read the picture.</li>
+      <li><b>Scans.</b> It adds the words it could read with certainty and leaves out the rest.</li>
+    </ul>
+    <h2>Limits</h2>
+    <ul>
+      <li>Reading a picture isn’t perfect. Check names and numbers before you rely on them.</li>
+      <li>It saves nothing if even one pixel on a page would change.</li>
+      <li>A repaired copy loses its digital signature. Keep the original, and link to it.</li>
+      <li>The best fix is still to export the original document again, then check it here.</li>
+    </ul>
+  </main>
+</body>
+</html>
