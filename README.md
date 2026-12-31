@@ -6,9 +6,8 @@ The page looks right, but the file underneath holds the wrong letters. Search us
 
 This tool finds files like that. It reads words from the picture of each page, then searches the file for them. For every file that fails, it shows one word you can see and search can't find.
 
-- **Try it:** [[DEMO]] (runs in your browser, and your files stay on your computer)
-- **Video:** [[VIDEO]]
-- **One-page business brief:** [[BRIEF]]
+- **Try it:** https://anishmanchanda.github.io/can-people-find-your-pdfs/ (runs in your browser, and your files stay on your computer)
+- **One-page business brief:** https://anishmanchanda.github.io/can-people-find-your-pdfs/business-brief.pdf
 
 ## Try it in 60 seconds
 
