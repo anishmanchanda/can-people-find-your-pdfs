@@ -41,7 +41,7 @@ def timed(check):
 
 def compare(paths, folder, python_check):
     report = {'files': [], 'external_requests': []}
-    with ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory=ROOT / 'docs')) as server:
+    with ThreadingHTTPServer(('127.0.0.1', 8166), partial(Handler, directory=ROOT / 'docs')) as server:
         thread = Thread(target=server.serve_forever, daemon=True)
         thread.start()
         try:
@@ -64,7 +64,7 @@ def compare(paths, folder, python_check):
                 context.route('**/*', lambda route: route.abort() if external(route.request.url) else route.continue_())
                 page = context.new_page()
                 page.goto(f'http://127.0.0.1:{port}{PREFIX}/')
-                page.wait_for_function('!!window.checkerApi?.checkFile')
+                page.wait_for_function('() => !!window.checkerApi?.checkFile')
                 page.evaluate("""() => {
                     const input = document.createElement('input');
                     input.type = 'file';
@@ -79,6 +79,7 @@ def compare(paths, folder, python_check):
                     return field.evaluate('input => window.checkerApi.checkFile(input.files[0])')
 
                 for path in paths:
+                    print(f'Checking {path.name}', file=sys.stderr, flush=True)
                     web = timed(lambda: browser_check(path))
                     native = timed(lambda: python_check(path))
                     differences = {field: {'browser': web[field], 'python': native[field]}
@@ -96,9 +97,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('folder', type=Path)
     parser.add_argument('-o', '--output', type=Path, default=Path('web-compare.json'))
+    parser.add_argument('--same-files-as', type=Path, help='Reuse the file list from an earlier JSON report.')
     args = parser.parse_args()
     folder = args.folder.resolve()
-    paths = sorted(path for path in folder.rglob('*') if path.is_file() and path.suffix.lower() == '.pdf')
+    if args.same_files_as:
+        previous = json.loads(args.same_files_as.read_text(encoding='utf-8'))
+        paths = [folder / row['file'] for row in previous['files']]
+        for path in paths:
+            if not path.is_file():
+                parser.error(f'PDF missing from folder: {path}')
+    else:
+        paths = sorted(path for path in folder.rglob('*') if path.is_file() and path.suffix.lower() == '.pdf')
     if not paths:
         parser.error('No PDFs found in the folder.')
     sys.path.insert(0, str(ROOT))

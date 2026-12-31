@@ -70,6 +70,11 @@ function render(file) {
     const repair = add(row, 'p', '', 'repair-link');
     add(repair, 'a', 'To repair it, run the free tool on your own computer').href = './repair.html';
   }
+  if (file.sample) {
+    const links = add(row, 'div', '', 'actions');
+    add(links, 'a', 'Open the PDF').href = './samples/' + encodeURIComponent(file.sample.file);
+    add(links, 'a', 'Source').href = file.sample.source;
+  }
   if (file.repairedUrl) showComparison(row, file);
   if (file.state !== 'ready') add(row, 'p', file.message).setAttribute('role', 'status');
   const sorted = ordered(entries);
@@ -90,7 +95,9 @@ function showProof(row, file) {
   const prompt = add(caption, 'span', 'Search this file for ');
   const word = add(prompt, 'bdi', file.proof.word);
   word.lang = 'hi';
-  add(caption, 'strong', '0 results');
+  const meaning = file.sample?.meaning?.[file.proof.word];
+  if (meaning) add(prompt, 'span', ` (“${meaning}”)`);
+  add(caption, 'strong', '0 results').className = 'none';
   add(caption, 'span', `On page ${file.proof.page}`);
   add(row, 'p', `Search finds ${file.found} of the ${file.words} words we read`);
   const copy = add(add(row, 'div', '', 'actions'), 'button', 'Copy word');
@@ -111,9 +118,7 @@ function showProof(row, file) {
 
 function showComparison(row, file) {
   const actions = add(row, 'div', '', 'actions');
-  const download = add(actions, 'a', 'Download the repaired copy');
-  download.href = file.repairedUrl;
-  download.download = file.sample.file;
+  add(actions, 'a', 'Open the repaired copy').href = file.repairedUrl;
   const check = add(actions, 'button', 'Check the repaired copy');
   check.disabled = Boolean(file.comparing);
   check.onclick = async () => {
@@ -155,10 +160,15 @@ async function sampleFile(url, name, signal) {
 }
 
 function enqueue(name, pdf, sample) {
-  const row = add(results, 'li', '', 'row');
-  row.tabIndex = -1;
-  const file = {name, row, sample, state: 'queued', message: 'Waiting to check…'};
-  entries.push(file);
+  let file = sample && entries.find(entry => entry.sample?.file === sample.file);
+  if (file && !['stopped', 'error'].includes(file.state)) return;
+  if (!file) {
+    const row = add(results, 'li', '', 'row');
+    row.tabIndex = -1;
+    file = {name, row, sample};
+    entries.push(file);
+  }
+  Object.assign(file, {state: 'queued', message: 'Waiting to check…'});
   render(file);
   void queue.submit(async (getWorker, signal) => {
     const update = message => {
@@ -249,7 +259,9 @@ drop.ondrop = async event => {
 
 byId('samples').onclick = async () => {
   const button = byId('samples');
-  button.disabled = true;
+  if (loadingSamples) return;
+  if (notice.textContent === 'Stopped.') notice.textContent = '';
+  button.setAttribute('aria-disabled', 'true');
   loadingSamples = new AbortController();
   updateSummary();
   try {
@@ -262,8 +274,19 @@ byId('samples').onclick = async () => {
     notice.textContent = error.name === 'AbortError' ? 'Stopped.' : error.message;
   } finally {
     loadingSamples = null;
-    button.disabled = false;
+    button.removeAttribute('aria-disabled');
     updateSummary();
+  }
+};
+
+byId('copy-example').onclick = async () => {
+  const word = byId('example-word');
+  try {
+    await navigator.clipboard.writeText(word.value);
+    byId('copy-example').textContent = 'Copied';
+  } catch {
+    word.focus();
+    word.select();
   }
 };
 
@@ -284,7 +307,11 @@ byId('csv').onclick = () => {
 
 // Use the same queue and checker for the comparison harness and the page.
 window.checkerApi = {
-  checkFile: file => queue.submit((getWorker, signal) => checkPdf(file, getWorker, signal, () => {}, false)),
+  checkFile: file => queue.submit(async (getWorker, signal) => {
+    const result = await checkPdf(file, getWorker, signal, () => {}, true);
+    delete result.excerpt;
+    return result;
+  }),
 };
 byId('startup').hidden = true;
 drop.hidden = byId('tools').hidden = false;

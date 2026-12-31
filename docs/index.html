@@ -13,8 +13,27 @@
   <main>
     <header>
       <h1>Can people find your PDFs?</h1>
-      <p>Drop in some PDFs. This reads words on the page, then searches the file for them.</p>
     </header>
+    <section class="example" aria-label="Example of a word search misses">
+      <div class="example-pair">
+        <figure>
+          <h2>What you see</h2>
+          <img src="./samples/hindi-cover.webp" width="924" height="132" alt="Cover excerpt with हिंदी outlined">
+          <figcaption><b lang="hi">हिंदी</b> means “Hindi”.</figcaption>
+        </figure>
+        <div>
+          <h2><label for="example-word">What search finds</label></h2>
+          <input id="example-word" type="search" value="हिंदी" lang="hi" readonly>
+          <strong class="none">0 results</strong>
+        </div>
+      </div>
+      <p>This is the Government of India's yearly plan for using Hindi in official work: 58 pages, and search can't find the word Hindi.</p>
+      <div class="actions">
+        <a href="./samples/1-annual-programme-for-hindi.pdf">Open this PDF</a>
+        <button id="copy-example">Copy the word</button>
+        <a href="samples/repaired/1-annual-programme-for-hindi.pdf">Open our repaired copy: 163 results</a>
+      </div>
+    </section>
     <p id="startup" role="status">This checker needs a web server. Open the published site or serve this folder locally.</p>
     <noscript><p>Turn on JavaScript to check PDFs.</p></noscript>
     <section id="drop" aria-label="Add PDFs" hidden>
@@ -44,8 +63,8 @@
       </div>
     </section>
     <footer>
-      <p>We read up to three pages of each file and Hindi words only. A word counts as missing only if two readings of the picture agree and it isn’t in the file’s own text, as read by the PDF reader inside Firefox. Readers differ a little, so another one may find a word this one misses.</p>
-      <p>We checked 85 public Hindi PDFs from ten government sites. 82 couldn’t be searched properly. <a href="./findings.html">See what we found</a>.</p>
+      <p>The check reads Hindi words on up to three pages of each file. A word counts as missing if two readings of the page image agree and neither PDF.js nor PDFium finds it on that page. We search the whole file in both readers before showing an example with 0 results. Other PDF readers can give different results.</p>
+      <p>We used the Python version to check 85 public Hindi PDFs from ten government sites. 82 couldn’t be searched properly. <a href="./findings.html">See what we found</a>.</p>
     </footer>
   </main>
 </body>

@@ -1,5 +1,5 @@
 import { AnnotationMode, getDocument, GlobalWorkerOptions, OPS, Util } from './vendor/pdfjs/pdf.min.mjs';
-import { agreedWords, checkResult, isBroken, oldFont, pagesToRead, tsvWords } from './rules.mjs';
+import { agreedWords, checkResult, normalize, oldFont, pagesToRead, tsvWords } from './rules.mjs';
 import { startOcr } from './ocr.mjs';
 
 const local = path => new URL(path, import.meta.url).href;
@@ -132,21 +132,56 @@ async function interruptible(promise, signal) {
   }
 }
 
+async function textItems(page) {
+  const {items} = await page.getTextContent({disableNormalization: true});
+  return items.filter(item => typeof item.str === 'string');
+}
+
+async function wholeFileProof(pdf, pdfium, pages, candidates, signal) {
+  const remaining = new Map(candidates.map(candidate => [candidate, normalize(candidate.word)]));
+  const removeFound = (...texts) => {
+    const stored = texts.map(normalize);
+    for (const [candidate, word] of remaining) {
+      if (stored.some(text => text.includes(word))) remaining.delete(candidate);
+    }
+  };
+  const sampled = new Set();
+  for (const {number, text, pdfiumText} of pages) {
+    sampled.add(number);
+    removeFound(text, pdfiumText);
+  }
+  for (let number = 1; number <= pdf.numPages && remaining.size; number++) {
+    if (sampled.has(number)) continue;
+    signal.throwIfAborted();
+    const page = await pdf.getPage(number);
+    try {
+      removeFound((await textItems(page)).map(item => item.str).join(' '), pdfium.text(number));
+    } finally {
+      page.cleanup();
+    }
+  }
+  return remaining.keys().next().value ?? null;
+}
+
 export async function checkPdf(file, getWorker, signal, progress, includeProof) {
   const data = await file.arrayBuffer();
   signal.throwIfAborted();
+  // PDF.js transfers its copy to its worker. PDFium needs the original bytes.
   const task = getDocument({
-    data, cMapUrl: local('./vendor/pdfjs/cmaps/'), cMapPacked: true,
+    data: data.slice(0), cMapUrl: local('./vendor/pdfjs/cmaps/'), cMapPacked: true,
     standardFontDataUrl: local('./vendor/pdfjs/standard_fonts/'),
     wasmUrl: local('./vendor/pdfjs/wasm/'), iccUrl: local('./vendor/pdfjs/iccs/'),
     fontExtraProperties: true, enableXfa: false,
   });
-  let destroy;
+  let destroy, pdfium;
   const close = () => { destroy ??= task.destroy().catch(() => {}); };
   signal.addEventListener('abort', close, {once: true});
   try {
     const pdf = await task.promise;
     if (!pdf.numPages) throw new Error('This PDF has no pages.');
+    const {openPdfium} = await import('./pdfium.mjs');
+    pdfium = await openPdfium(data);
+    signal.throwIfAborted();
     const worker = await getWorker();
     const pages = [];
     for (const number of pagesToRead(pdf.numPages)) {
@@ -154,9 +189,9 @@ export async function checkPdf(file, getWorker, signal, progress, includeProof) 
       progress(`Reading page ${number} of ${pdf.numPages}…`);
       const page = await pdf.getPage(number);
       try {
-        const {items} = await page.getTextContent({disableNormalization: true});
-        const textItems = items.filter(item => typeof item.str === 'string');
-        const text = textItems.map(item => item.str).join(' ');
+        const items = await textItems(page);
+        const text = items.map(item => item.str).join(' ');
+        const pdfiumText = pdfium.text(number);
         const viewport = page.getViewport({scale: 250 / 72});
         const boxes = imageBoxes(await page.getOperatorList({annotationMode: AnnotationMode.DISABLE}), viewport);
         const low = await recognize(page, 150, worker, signal);
@@ -167,20 +202,25 @@ export async function checkPdf(file, getWorker, signal, progress, includeProof) 
           return {...word, inPicture: boxes.some(([a, b, c, d]) => a <= cx && cx <= c && b <= cy && cy <= d)};
         });
         const fonts = new Map();
-        for (const item of textItems) {
+        for (const item of items) {
           if (!fonts.has(item.fontName)) fonts.set(item.fontName, []);
           fonts.get(item.fontName).push(item.str);
         }
         const legacy = [...fonts].some(([key, strings]) => oldFont(
           (page.commonObjs.has(key) && page.commonObjs.get(key)?.name) || '', strings.join(' ')));
-        pages.push({number, text, words, oldFont: legacy, fullImage: boxes.some(([a, b, c, d]) =>
+        pages.push({number, text, pdfiumText, words, oldFont: legacy, fullImage: boxes.some(([a, b, c, d]) =>
           Math.max(0, c - a) * Math.max(0, d - b) > .5 * viewport.width * viewport.height)});
       } finally {
         page.cleanup();
       }
     }
-    const result = checkResult(file.name, pdf.numPages, pages);
-    if (includeProof && isBroken(result) && result.proof) {
+    const candidates = [];
+    const result = checkResult(file.name, pdf.numPages, pages, candidates);
+    if (includeProof && candidates.length) {
+      progress('Checking the example word against the whole file…');
+      result.proof = await wholeFileProof(pdf, pdfium, pages, candidates, signal);
+    }
+    if (result.proof) {
       try {
         result.excerpt = await proofImage(await pdf.getPage(result.proof.page), result.proof, signal);
       } catch {
@@ -195,6 +235,7 @@ export async function checkPdf(file, getWorker, signal, progress, includeProof) 
     if (error.name === 'InvalidPDFException') throw new Error('This file is not a readable PDF.');
     throw error;
   } finally {
+    pdfium?.close();
     signal.removeEventListener('abort', close);
     close();
     await destroy;

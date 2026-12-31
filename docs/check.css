@@ -81,3 +81,14 @@ pre { overflow: auto; }
 @media print {
   #tools, #preparation, #local-only, .repair-link { display: none; }
 }
+.example { margin-bottom: 2rem; }
+.example-pair { display: grid; grid-template-columns: minmax(0, 29rem) minmax(0, 12rem); gap: 1rem; }
+.example h2 { font-size: 1rem; margin: 0 0 .35rem; }
+.example figure { margin: 0; }
+.example img { display: block; width: 100%; height: auto; max-width: 29rem; border: 1px solid var(--rule); }
+.example input { width: 100%; max-width: 12rem; font: inherit; padding: .3rem .45rem; border: 1px solid var(--rule); background: white; }
+.none, .example strong.none { color: #a3231c !important; }
+.example strong { display: block; color: var(--accent); font-size: 1.4rem; }
+@media (max-width: 32rem) {
+  .example-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 9rem); gap: .65rem; }
+}

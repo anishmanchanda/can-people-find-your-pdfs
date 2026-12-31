@@ -1,109 +1,93 @@
-# Zero Results
+# Can people find your PDFs?
 
-We picked 110 Hindi words that anyone can see on the pages of 11 public PDFs typed in old fonts, then searched the files for them. Search found none.
+The Government of India publishes a yearly plan for using Hindi in its official work. The 2026-27 plan has 58 pages. Search it for the word हिंदी ("Hindi"), which is printed on the cover, and you get **0 results**.
 
-One example: on 21 September 2022 the Delhi Gazette announced a new police station for Kartavya Path. Open that Gazette and search it for पुलिस (police). You get zero results, with the word in front of you on the page.
+The page looks right, but the file underneath holds the wrong letters. Search uses those letters. So do copy and paste, and screen readers.
 
-Many Hindi PDFs were typed in old fonts such as Kruti Dev. These fonts draw Hindi shapes over English letters, so the page shows **भारत** while the file stores `Hkkjr`. Search, copy and paste, and screen readers all get `Hkkjr`.
+This tool finds files like that. It reads words from the picture of each page, then searches the file for them. For every file that fails, it shows one word you can see and search can't find.
 
-Zero Results repairs the text inside the PDF. The pages look exactly the same afterwards. On the first page of that Gazette, a search for पुलिस goes from 0 matches to 4.
-
-- **Live demo:** https://zero-results.onrender.com (free hosting, so the first visit can take a minute; please don't upload private files there)
-- **Video:** https://youtu.be/rCuCWCkZ6Eg
+- **Try it:** [[DEMO]] (runs in your browser, and your files stay on your computer)
+- **Video:** [[VIDEO]]
+- **One-page business brief:** [[BRIEF]]
 
 ## Try it in 60 seconds
 
-1. Open https://zero-results.onrender.com. If it has been asleep, it takes up to a minute to wake.
-2. Press **Try a real Gazette page**. It loads two pages of that Delhi Gazette.
-3. Type `पुलिस` in the search box. Your file: 0. The repaired file: 4.
-4. Change to page 2 and search `छोड़कर` ("excluding"). Your file: 0. The repaired file: 28.
-5. Press **Download repaired PDF**, open it in your own PDF reader, and search there.
+1. Open the link and press **Try real government files**. The first time, it loads the reading software and Hindi data.
+2. Watch five public files get checked. Four fail.
+3. Pick one, press **Copy the word**, then **Open the PDF**. Search for the word yourself.
+4. Now drop in PDFs of your own.
+5. Press **Download the list (CSV)** to send it to whoever can fix them.
 
-Or drop in an old Hindi PDF of your own. If the tool doesn't know its font, it says so.
+## What we found
 
-## Who has this problem
+We checked 85 public Hindi PDFs from ten government sites. **In 82 of them, search misses words you can plainly see.** The rules for choosing files ([SAMPLE.md](evidence/SAMPLE.md)) and the pass marks ([MARKS.md](evidence/MARKS.md)) were written before any file was downloaded.
 
-In June 2026 Dr. Nitin Kulkarni, Director of the ICFRE Rain Forest Research Institute in Jorhat, sent staff [a circular](https://rfri.icfre.gov.in/circular-files/circular38.pdf). It says fonts such as Kruti Dev cause "readability errors" and restrict access for visually impaired people who use screen readers. All official writing there must now be in Unicode, following a rule for central government offices.
+- One example word from each of the 82 files was compared with its page. All 82 were printed there.
+- Three PDF readers then searched for those words: the ones inside Chrome and Apple's Preview, and Poppler. Each found 0 of 82. The list is in [proofs.csv](evidence/proofs.csv).
+- A web search chose these files, from ten sites. They don't stand for every government PDF.
+- We couldn't test how often the tool misses a bad file. That needed 20 good files, and we found 3.
 
-That helps new documents. The old PDFs stay broken, and new ones are still being made: one of our test files is the Gazette of India of 30 November 2026.
+The test used the Python version. Totals are in [RESULTS.md](evidence/RESULTS.md), and each file's result is in [results.json](evidence/results.json).
 
-## Results
+| Fault | Files | What such a file stores |
+|---|---|---|
+| Wrong letters | 34 | Hindi letters, but the wrong ones |
+| Old font | 18 | `lwpuk` where the page shows सूचना ("information") |
+| A scanner read Hindi as English | 17 | nonsense such as `ftarq qron` |
+| Only a picture | 12 | nothing for the Hindi you see |
+| Not sorted | 1 | |
 
-The pass marks were written before each test, and every result is in [MARKS.md](MARKS.md), including the one that failed. Words were read from the page pictures first. Then a separate script searched for them in the original and the repaired file.
+The program sorts the faults, and it can be wrong when a file has two of them.
 
-| Test | Files | Found before | Found after | Plain OCR |
-|---|---|---|---|---|
-| 1, used to build the tool | 6 | 1 of 150 | 143 of 150 | 147 of 150 |
-| 2, unseen files | 5 | 0 of 120 | 119 of 120 | 119 of 120 |
-| 3, unseen files | 4 | 0 of 100 | **72 of 100, failed** | 99 of 100 |
-| 4, unseen files from two web searches | 11 | 0 of 110 | 108 of 110 | 109 of 110 |
+## Repair
 
-**Why test 3 failed.** The tool knew old fonts by name, and one file used a font called Kundli. It now looks at the words and letter shapes instead. In test 4, four files had fonts with no real name at all.
+The Python version can also repair a file on your own computer. It keeps the page as it is and corrects the text underneath.
 
-**The page doesn't change.** In test 4, no pixel differed on the 119 pages compared, in two PDF readers. Before it saves a file, the tool compares every page itself with one of those readers (PDFium, the one inside Chrome), and refuses to save if a pixel is different.
-
-**Speed.** Test 4 was 311 pages and 82,610 words. It took 35 seconds on a MacBook Air (M2, 8 GB).
-
-### Why not OCR?
-
-OCR reads the page as a picture, and it is good. On the word lists it did slightly better than this tool. The difference shows on whole pages. On the 11 pages of test 4, the two agreed on 1,893 Hindi words and differed on 37 that could be lined up. Each of the 37 was judged from the picture with the two readings unlabelled:
-
-| Right | Words |
+| Test | Result |
 |---|---|
-| Zero Results | 22 |
-| OCR | 13 |
-| Both | 1 |
-| Neither | 1 |
+| The 58-page plan above, searched for हिंदी | 0 results before, 163 after, in all three readers |
+| 70 words chosen by looking at the page, in seven files | search found 4 before, 66 after |
+| 100 random corrections in three new files | 99 right |
+| All clearly read words in those ten files | search found 619 of 1,667 before, 1,619 after |
+| Pixels changed on any page | 0 |
 
-OCR is still the only choice for scans, which this tool can't repair.
+The last word count uses the same reading software as the repair, so the rows above it are the better evidence. The first version of this repair failed its test (18 of 60 words), and that is in [MARKS.md](evidence/MARKS.md) too.
 
-## Try it
+A repaired copy loses its digital signature. It isn't the official document. Check names and numbers before you rely on them, and keep the original.
 
-You need Python 3.11 or newer.
+## How it decides
 
-```sh
+- It reads up to three pages: first, middle and last.
+- It reads each page twice, at two sizes. A word counts only if both readings agree and the reader is at least 90% sure.
+- A word is "missing" only if two PDF readers both fail to find it.
+- Under 50% of words found is "broken". Under 90% is "partly broken".
+
+## How it differs from other tools
+
+IndicPDF has a free analyser that looks for old fonts and missing text. We gave it nine failing files, picked by hand. It called all nine "Unicode, text layer present" ([RIVAL.md](evidence/RIVAL.md)). A tool on Apify, Pradio's PDF Text Extractor, also compares pages with their text. Its page doesn't mention Hindi or repair. We found no other tool that shows you the exact Hindi word that search misses.
+
+## Run it
+
+You need Python 3.11 or newer, Tesseract with Hindi, and Poppler.
+
+```bash
 sh run.sh
+.venv/bin/python -m zero_results check folder/ --csv list.csv
+.venv/bin/python -m zero_results repair file.pdf
 ```
 
-Then open http://127.0.0.1:8000 and choose **Try a real Gazette page**. Your files stay on your computer.
+`sh test.sh` runs the tests. The browser version is in `docs/` and needs no server.
 
-Without the page:
+## What was made before this event
 
-```sh
-.venv/bin/python -m zero_results fix old.pdf          # writes old.searchable.pdf
-.venv/bin/python -m zero_results find old.pdf भारत     # counts matches
-.venv/bin/python -m zero_results watch FOLDER         # repairs every new PDF in a folder
-```
+The repair for old fonts was built on 30 and 31 December 2026 and entered in HackMAS 2026 as Zero Results. Its papers are in [hackmas/](hackmas/). Everything else was made for VentureForge on 31 December 2026 or later: the checker, the browser version, the sorting of faults, the test on 85 files, the repairs for wrong letters and scans, and the business brief.
 
-`sh test.sh` runs the tests.
+## AI use
 
-## How it works
+Claude (Anthropic) planned the project, ran the tests, compared the words with the page pictures and wrote the text. Codex (OpenAI) wrote most of the code. So "by eye" in our records means read by an AI from the page picture, not by a Hindi speaker. Anish Manchanda entered the project and is responsible for it. The voice in the video is synthetic (Kokoro). The tool itself calls no AI service: it uses Tesseract, a free text reader that runs on your computer.
 
-1. **Find the old fonts.** By name, by common words that only make sense in this typing system (`esa` is में, `gS` is है), or by the shapes of the letters.
-2. **Turn the codes into Hindi.** Old fonts store marks in the order they were typed. Unicode stores them in the order they are spoken, so ि and the र् above a letter have to move.
-3. **Ask the font when a code has two meanings.** A curly quote draws श् in some fonts and ष् in others. The tool compares the shapes inside the PDF.
-4. **Write the text back.** The old text stops being readable by search, and the correct word goes on top as invisible text.
-5. **Compare every page** before saving.
+Nobody outside the project has used it yet.
 
-Words it isn't sure about are listed for you to check. Words it can't read keep their old text, and are listed too.
+## Licences
 
-## Limits
-
-- Only fonts that share the Kruti Dev and DevLys typing system: Kruti Dev, DevLys, Kundli and Chandini so far. Chanakya, Shree-Lipi and others use different codes and are left alone.
-- Scans have no stored text to repair. Use OCR.
-- If the old font isn't inside the file, the page itself shows English letters, and that doesn't change.
-- Decorative headings drawn as shapes aren't text, so they can't be found.
-- Repairing a digitally signed PDF breaks its signature. The tool asks first. Keep the original.
-- The word lists and the comparison with OCR were judged by an AI from the page pictures. No Hindi-speaking person has checked them, and nobody outside the project has used the tool yet.
-
-## What already exists
-
-There are many websites that convert pasted Kruti Dev text to Unicode. There is an NVDA add-on for reading Nepali legacy fonts, a paid service that turns such PDFs into Word files, and OCRmyPDF, which adds an OCR text layer. We found no tool that gives back the same PDF with its own text corrected, but we only searched the web.
-
-## Sources and AI use
-
-Test files are public PDFs from government and school websites, listed in [SOURCES.md](SOURCES.md). They aren't copied here. The one sample included is pages 1 and 2 of the Delhi Gazette of 21 September 2022; Indian copyright law (Copyright Act 1957, section 52(1)(q)) allows matter published in an official Gazette to be reproduced.
-
-AI wrote the code and this text. See [DISCLOSURES.md](DISCLOSURES.md).
-
-MIT licence.
+The code is under the licence in [LICENSE](LICENSE). It uses Tesseract and tesseract.js (Apache 2.0), pdf.js (Apache 2.0), PDFium and pypdfium2, pikepdf (MPL 2.0), fontTools (MIT), NumPy, Pillow, FastAPI (MIT) and Poppler. The sample PDFs are public documents, and each links to its source.

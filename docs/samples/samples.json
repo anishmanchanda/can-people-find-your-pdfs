@@ -1,7 +1,7 @@
 [
- {"file": "1-annual-programme-for-hindi.pdf", "title": "Annual Programme for official work in Hindi, 2026-27", "source": "https://rajbhasha.gov.in/documents/32127/73222/Report103-ANNUAL%20PROGRAMME%202026-2027/ddbdbbfc-1768-ac1e-ac36-8a21117c4b7c"},
- {"file": "2-railway-land-notice.pdf", "title": "Railway land notice, Sonbhadra, August 2026", "source": "https://egazette.gov.in/WriteReadData/2026/275523.pdf"},
- {"file": "3-upsc-exam-calendar.pdf", "title": "UPSC exam calendar for 2027", "source": "https://upsc.gov.in/uploads/2026/06/AnnualCalendar-2027-Hindi-21052026_0.pdf"},
- {"file": "4-reserve-bank-notice.pdf", "title": "Reserve Bank of India press release", "source": "https://rbi.org.in/hindi1/Upload/PressReleases/PDFs/HPR1663241B067C746A45D2AF33AB2D52A537F1.PDF"},
- {"file": "5-staff-selection-notice.pdf", "title": "Staff Selection Commission notice", "source": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/CHT%202025%20FRTA%20notice%2007112026.pdf"}
+ {"file": "1-annual-programme-for-hindi.pdf", "title": "Annual Programme for official work in Hindi, 2026-27", "source": "https://rajbhasha.gov.in/documents/32127/73222/Report103-ANNUAL%20PROGRAMME%202026-2027/ddbdbbfc-1768-ac1e-ac36-8a21117c4b7c", "meaning": {"कार्यक्रम": "programme"}},
+ {"file": "2-railway-land-notice.pdf", "title": "Railway land notice, Sonbhadra, August 2026", "source": "https://egazette.gov.in/WriteReadData/2026/275523.pdf", "meaning": {"उत्तरप्रदेश": "Uttar Pradesh"}},
+ {"file": "3-upsc-exam-calendar.pdf", "title": "UPSC exam calendar for 2027", "source": "https://upsc.gov.in/uploads/2026/06/AnnualCalendar-2027-Hindi-21052026_0.pdf", "meaning": {"परिस्थितियों": "circumstances"}},
+ {"file": "4-reserve-bank-notice.pdf", "title": "Reserve Bank of India press release", "source": "https://rbi.org.in/hindi1/Upload/PressReleases/PDFs/HPR1663241B067C746A45D2AF33AB2D52A537F1.PDF", "meaning": {"प्रावधानों": "provisions"}},
+ {"file": "5-staff-selection-notice.pdf", "title": "Staff Selection Commission notice", "source": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/CHT%202025%20FRTA%20notice%2007112026.pdf", "meaning": {}}
 ]

@@ -37,31 +37,29 @@ export function oldFont(font, text) {
 export function checkKind(pages, verdict) {
   if (verdict === 'fine') return null;
   if (pages.some(page => page.oldFont)) return 'old font';
-  const devanagariCount = pages.reduce((count, {text}) =>
-    count + (text.match(/[\u0900-\u097f\ua8e0-\ua8ff\u{11b00}-\u{11b5f}]/gu)?.length ?? 0), 0);
-  if (devanagariCount) return ['broken', 'partly broken'].includes(verdict) ? 'wrong letters' : null;
-  if (pages.some(({fullImage, text}) => fullImage &&
-      ((text.match(/[A-Za-z]{2,}/g)?.length ?? 0) >= 3 || (text.match(/[A-Za-z]/g)?.length ?? 0) >= 20))) {
+  const storedTexts = ({text, pdfiumText = ''}) => [text, pdfiumText];
+  if (pages.some(page => storedTexts(page).some(text => /[\u0900-\u097f\ua8e0-\ua8ff\u{11b00}-\u{11b5f}]/u.test(text)))) return ['broken', 'partly broken'].includes(verdict) ? 'wrong letters' : null;
+  if (pages.some(page => page.fullImage && storedTexts(page).some(text =>
+      (text.match(/[A-Za-z]{2,}/g)?.length ?? 0) >= 3 || (text.match(/[A-Za-z]/g)?.length ?? 0) >= 20))) {
     return 'scan read as English';
   }
   if (pages.some(page => page.fullImage)) return 'scan';
   const readings = pages.flatMap(page => page.words);
   if (readings.length && readings.every(word => word.inPicture) &&
-      pages.some(({words, text}) => words.length && /[A-Za-z]{2,}/.test(text))) return 'picture of Hindi';
+      pages.some(page => page.words.length && storedTexts(page).some(text => /[A-Za-z]{2,}/.test(text)))) return 'picture of Hindi';
   return null;
 }
 
-export function checkResult(file, count, pages) {
+export function checkResult(file, count, pages, proofWords = []) {
   const seen = new Map();
-  for (const {number, text, words} of pages) {
-    // Python searches with PDFium and Poppler. Here each page uses only PDF.js getTextContent.
-    const stored = normalize(text);
+  for (const {number, text, pdfiumText = '', words} of pages) {
+    const stored = [normalize(text), normalize(pdfiumText)];
     for (const {word, conf, box} of words) {
       if (!seen.has(word)) {
         const rounded = Math.floor(conf);
         const confidence = conf === rounded + .5 ? rounded + rounded % 2 : Math.round(conf);
         seen.set(word, {word, conf: confidence, page: number, box: box.map(value => Math.round(value * 72 / 25) / 10),
-          found: stored.includes(normalize(word))});
+          found: stored.some(text => text.includes(normalize(word)))});
       }
     }
   }
@@ -69,15 +67,13 @@ export function checkResult(file, count, pages) {
   const words = seen.size;
   const found = words - missing.length;
   const share = words ? 1 - missing.length / words : null;
-  const blank = pages.every(({text}) => [...text.replace(/^[\p{White_Space}\x1c-\x1f]+|[\p{White_Space}\x1c-\x1f]+$/gu, '')].length < 20);
+  const blank = pages.every(({text, pdfiumText = ''}) => [text, pdfiumText].every(value => [...value.replace(/^[\p{White_Space}\x1c-\x1f]+|[\p{White_Space}\x1c-\x1f]+$/gu, '')].length < 20));
   const verdict = words < 8 ? 'too little Hindi read' : blank ? 'no text at all' :
     share >= .9 ? 'fine' : share >= .5 ? 'partly broken' : 'broken';
-  let proof = null;
-  for (const word of missing) {
-    const rank = Math.floor(word.conf / 2);
-    const bestRank = Math.floor(proof?.conf / 2);
-    if (!proof || rank > bestRank || (rank === bestRank && word.word.length > proof.word.length)) proof = word;
+  if (['broken', 'partly broken', 'no text at all'].includes(verdict)) {
+    proofWords.push(...[...missing].sort((a, b) => Math.floor(b.conf / 2) - Math.floor(a.conf / 2) ||
+      b.word.length - a.word.length));
   }
   return {file, pages: count, words, found, share, verdict, kind: checkKind(pages, verdict),
-    proof, missing: missing.slice(0, 12).map(word => word.word)};
+    proof: null, missing: missing.slice(0, 12).map(word => word.word)};
 }

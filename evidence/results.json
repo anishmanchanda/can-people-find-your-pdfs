@@ -1,0 +1,3906 @@
+{
+"https://cbse.gov.in/CBSENEW/admin-hindi.html": {
+"office": "cbse",
+"skip": "not a PDF"
+},
+"https://cbse.gov.in/CBSENEW/misc-hindi.html": {
+"office": "cbse",
+"skip": "not a PDF"
+},
+"https://chti.rajbhasha.gov.in/pdf/Circular-ts2026-18052026.pdf": {
+"office": "rajbhasha",
+"sha": "1a497a2d74cdf0ae6407c2eb6594fd419e39f56dc3a251bd9815517a9b52ad84",
+"file": "47f8b99fcf.pdf",
+"pages": 10,
+"words": 183,
+"found": 68,
+"share": 0.3715846994535519,
+"verdict": "broken",
+"proof": {
+"word": "प्रशासनिक",
+"page": 1,
+"box": [
+343.3,
+323.4,
+38.9,
+8.9
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"में",
+"जयते",
+"मंत्रालय",
+"विभाग",
+"हिंदी",
+"शिक्षण",
+"शब्द",
+"प्रशिक्षण",
+"संपर्क",
+"अधिकारी",
+"प्रशासनिक",
+"अधीनस्थ"
+],
+"seconds": 9.2
+},
+"https://rajbhasha.gov.in/documents/45296/786731/CPOL.doc/79ac9b10-6bff-2a70-0577-2586af203733": {
+"office": "rajbhasha",
+"skip": "not a PDF"
+},
+"https://cbse.gov.in/cbsenew/documents/Notification_Two_Board_Examinations_Class_X_14022026_HINDI.pdf": {
+"office": "cbse",
+"sha": "03ed96ad572b4ea17be975bd7f83512a7da517d01ddd2f4d733e37598fdfb303",
+"file": "5b81daa5c5.pdf",
+"pages": 1,
+"words": 112,
+"found": 60,
+"share": 0.5357142857142857,
+"verdict": "partly broken",
+"proof": {
+"word": "परीक्षाओं",
+"page": 1,
+"box": [
+306.7,
+200.4,
+38.3,
+10.9
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"माध्यमिक",
+"शिक्षा",
+"मंत्रालय",
+"भारत",
+"सरकार",
+"अधीन",
+"संगठन",
+"अधिसूचना",
+"विषय",
+"बोर्ड",
+"परीक्षाओं",
+"जिसमें"
+],
+"seconds": 8.4
+},
+"https://rajbhasha.gov.in/hi/Circular-and-order": {
+"office": "rajbhasha",
+"skip": "not a PDF"
+},
+"https://cbse.gov.in/cbsenew/documents/Notification_Class_IX_XI_Registration_26_24122026.pdf": {
+"office": "cbse",
+"sha": "91ab1f98f44cc974b688a26b92ed79f2f868d1447e9e3e48d3cc7ca5b8a32015",
+"file": "e2f6ae7219.pdf",
+"pages": 41,
+"words": 10,
+"found": 0,
+"share": 0.0,
+"verdict": "broken",
+"proof": {
+"word": "द्वारका",
+"page": 1,
+"box": [
+368.9,
+786.0,
+23.9,
+6.6
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"शिक्षा",
+"मंत्रालय",
+"भारत",
+"सरकार",
+"अधीन",
+"संगठन",
+"एकीकृत",
+"कार्यालय",
+"परिसर",
+"द्वारका"
+],
+"seconds": 6.3
+},
+"https://rajbhasha.gov.in/documents/32127/89354/Whats-New1301-%E0%A4%95%E0%A5%87%E0%A4%82%E0%A4%A6%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%AF%20%E0%A4%B8%E0%A4%9A%E0%A4%BF%E0%A4%B5%E0%A4%BE%E0%A4%B2%E0%A4%AF%20%E0%A4%B0%E0%A4%BE%E0%A4%9C%E0%A4%AD%E0%A4%BE%E0%A4%B7%E0%A4%BE%20%E0%A4%B8%E0%A5%87%E0%A4%B5%E0%A4%BE%20%E0%A4%B8%E0%A4%82%E0%A4%B5%E0%A4%B0%E0%A5%8D%E0%A4%97%20%E0%A4%95%E0%A5%87%2062%20%E0%A4%B8%E0%A4%B9%E0%A4%BE%E0%A4%AF%E0%A4%95%20%E0%A4%A8%E0%A4%BF%E0%A4%A6%E0%A5%87%E0%A4%B6%E0%A4%95%E0%A5%8B%E0%A4%82%20%E0%A4%95%E0%A5%87%20%E0%A4%AA%E0%A4%A6%E0%A5%8B%E0%A4%A8%E0%A5%8D%E0%A4%A8%E0%A4%A4%E0%A4%BF%20%E0%A4%B8%E0%A5%87%20%E0%A4%AA%E0%A5%82%E0%A4%B0%E0%A5%8D%E0%A4%B5%20%E0%A4%85%E0%A4%A8%E0%A4%BF%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%AF%20%E0%A4%B8%E0%A4%82%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%BE%E0%A4%97%E0%A4%A4%20%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%B6%E0%A4%BF%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%A3%20(%E0%A4%91%E0%A4%A8%E0%A4%B2%E0%A4%BE%E0%A4%87%E0%A4%A8%20)%20%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A6%E0%A4%BE%E0%A4%A8%20%E0%A4%95%E0%A4%B0%E0%A4%A8%E0%A5%87%20%E0%A4%95%E0%A5%87%20%E0%A4%B8%E0%A4%82%E0%A4%AC%E0%A4%82%E0%A4%A7%20%E0%A4%AE%E0%A5%87%E0%A4%82%20-/20d0fad5-3137-f9a7-f618-5e70a1a6a1d3?t=1793861992480": {
+"office": "rajbhasha",
+"sha": "e360809b8d77daa092ce08c16305770a0336008be4e03aa1e89b05d51b83a86b",
+"file": "b3bb4222b7.pdf",
+"pages": 5,
+"words": 201,
+"found": 0,
+"share": 0.0,
+"verdict": "no text at all",
+"proof": {
+"word": "महत्वपूर्ण",
+"page": 1,
+"box": [
+288.0,
+657.5,
+43.2,
+15.0
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"भारत",
+"सरकार",
+"गृह",
+"राजभाषा",
+"विभाग",
+"सेवा",
+"अनुभाग",
+"बिल्डिंग",
+"चौथा",
+"सिंह",
+"कार्यालय",
+"ज्ञापन"
+],
+"seconds": 10.1
+},
+"https://narakas.rajbhasha.gov.in/pdf/099/0990046.pdf": {
+"office": "rajbhasha",
+"sha": "d843f33e863b2c5e942d9e7e42511d523fbcb142a44e40f773786837e10bdf8e",
+"file": "8874c7292c.pdf",
+"pages": 14,
+"words": 305,
+"found": 0,
+"share": 0.0,
+"verdict": "no text at all",
+"proof": {
+"word": "कर्मचारियों",
+"page": 8,
+"box": [
+190.1,
+181.4,
+40.0,
+10.9
+],
+"conf": 97,
+"found": false
+},
+"missing": [
+"नराकास",
+"वाराणसी",
+"छमाही",
+"पत्रिका",
+"वर्ष",
+"अंक",
+"जुलाई",
+"अक्षरों",
+"मंगलों",
+"करने",
+"वाली",
+"गणेश"
+],
+"seconds": 11.1
+},
+"https://saras.cbse.gov.in/SARAS/Circulars/Circular02_2026639044402638061650.pdf": {
+"office": "cbse",
+"sha": "a9e26edb0a71c4896d697cfd8baab41e8b9363daa4d15098f198ac2495301bc9",
+"file": "aeb3467ebb.pdf",
+"pages": 3,
+"words": 7,
+"found": 0,
+"share": 0.0,
+"verdict": "too little Hindi read",
+"proof": {
+"word": "कार्यालय",
+"page": 1,
+"box": [
+213.7,
+740.7,
+27.9,
+7.8
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"भारत",
+"सरकार",
+"कार्यालय",
+"परिसर",
+"शिक्षा",
+"अधीन",
+"एकीकृत"
+],
+"seconds": 15.1
+},
+"https://chti.rajbhasha.gov.in/pdf/Circular-Bh37thPrabodhPraveenPragya2026-01062026-E.pdf": {
+"office": "rajbhasha",
+"sha": "5278bf811f3b5de25c7e1dd56ce617280699c5173b5916c8ee81d85e7b769a2b",
+"file": "2df4c95770.pdf",
+"pages": 9,
+"words": 55,
+"found": 0,
+"share": 0.0,
+"verdict": "no text at all",
+"proof": {
+"word": "प्राधिकारी",
+"page": 9,
+"box": [
+310.2,
+64.8,
+51.3,
+15.6
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"नियंत्रक",
+"नामांकन",
+"प्राधिकारी",
+"हस्ताक्षर",
+"करने",
+"पहले",
+"पात्रता",
+"शर्तों",
+"अनुपालन",
+"सुनिश्चित",
+"करें",
+"प्रशिक्षण"
+],
+"seconds": 9.4
+},
+"https://cbse.gov.in/cbsenew/documents/Strict_Compliance_attendance_10122026.pdf": {
+"office": "cbse",
+"sha": "70a5035c3fa2d2d65f6bcd7a489efe401186d162cc229ec81cdb42b92238fbab",
+"file": "8fa4615281.pdf",
+"pages": 7,
+"words": 9,
+"found": 0,
+"share": 0.0,
+"verdict": "no text at all",
+"proof": {
+"word": "कार्यालय",
+"page": 1,
+"box": [
+233.9,
+787.1,
+30.5,
+8.1
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"शिक्षा",
+"मंत्रालय",
+"भारत",
+"सरकार",
+"अधीन",
+"एकीकृत",
+"कार्यालय",
+"परिसर",
+"द्वारका"
+],
+"seconds": 8.3
+},
+"https://narakas.rajbhasha.gov.in/saral/saral2.php": {
+"office": "rajbhasha",
+"skip": "not a PDF"
+},
+"https://cbse.gov.in/cbsenew/examination_Circular_hindi.html": {
+"office": "cbse",
+"skip": "not a PDF"
+},
+"https://cbse.gov.in/CBSENEW/rti-hindi.html": {
+"office": "cbse",
+"skip": "not a PDF"
+},
+"https://chti.rajbhasha.gov.in/pdf/Pragya-Kit-7.pdf": {
+"office": "rajbhasha",
+"sha": "fc2c668f3439332fa63748498445462d791897a671343ad43799f7b526416a33",
+"file": "ed5b182ad4.pdf",
+"pages": 42,
+"words": 116,
+"found": 65,
+"share": 0.5603448275862069,
+"verdict": "partly broken",
+"proof": {
+"word": "अधिकारियों",
+"page": 22,
+"box": [
+210.5,
+603.4,
+55.0,
+11.5
+],
+"conf": 97,
+"found": false
+},
+"missing": [
+"पूरक",
+"केंद्रीय",
+"हिंदी",
+"पृथ्वीराज",
+"प्रकाशन",
+"किया",
+"दिया",
+"किस",
+"प्रति",
+"प्रबंधक",
+"जिस",
+"सचिव"
+],
+"seconds": 4.7
+},
+"https://rajbhasha.gov.in/en/orders-and-circulars_new": {
+"office": "rajbhasha",
+"skip": "not a PDF"
+},
+"https://chti.rajbhasha.gov.in/myprint.php?9500?n1??=": {
+"office": "rajbhasha",
+"skip": "not a PDF"
+},
+"https://rajbhasha.gov.in/web/chti/incentive-scheme": {
+"office": "rajbhasha",
+"skip": "not a PDF"
+},
+"https://cbse.gov.in/cbsenew/documents/MPD_08052026.pdf": {
+"office": "cbse",
+"sha": "6981ec27249bbaf66d02e44998a72bbff900d3ae3b5c7976ce23119ffc3b9fb6",
+"file": "86e45f23a5.pdf",
+"pages": 2,
+"words": 10,
+"found": 0,
+"share": 0.0,
+"verdict": "no text at all",
+"proof": {
+"word": "मंत्रालय",
+"page": 1,
+"box": [
+254.9,
+97.1,
+27.6,
+8.1
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"शिक्षा",
+"मंत्रालय",
+"भारत",
+"सरकार",
+"अधीन",
+"संगठन",
+"एकीकृत",
+"कार्यालय",
+"परिसर",
+"द्वारका"
+],
+"seconds": 6.6
+},
+"https://rajbhasha.gov.in/sites/default/files/niyampustak_hin_2021.pdf": {
+"office": "rajbhasha",
+"skip": "not a PDF"
+},
+"https://rajbhasha.gov.in/en/web/ctb/recruitment-rules": {
+"office": "rajbhasha",
+"skip": "not a PDF"
+},
+"https://rajbhasha.gov.in/hi/Circular-and-order?page=16": {
+"office": "rajbhasha",
+"skip": "not a PDF"
+},
+"https://chti.rajbhasha.gov.in/pdf/circular-bhasha20022025-E.pdf": {
+"office": "rajbhasha",
+"sha": "91a86712462cc34067b6cba1ea6a4b40b89603fb8fcfce2240c3094c81d672c8",
+"file": "156cc27cd4.pdf",
+"pages": 9,
+"words": 10,
+"found": 0,
+"share": 0.0,
+"verdict": "no text at all",
+"proof": {
+"word": "राजभाषा",
+"page": 1,
+"box": [
+286.6,
+64.2,
+44.6,
+8.9
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"भारत",
+"सरकार",
+"गृह",
+"राजभाषा",
+"विभाग",
+"केंद्रीय",
+"हिंदी",
+"प्रशिक्षण",
+"संस्थान",
+"पृथवीराज"
+],
+"seconds": 7.7
+},
+"https://cbse.gov.in/cbsenew/documents/14_Circular_2026_05082026.pdf": {
+"office": "cbse",
+"sha": "f0ce2ce5eecf9db94dab75d70b5dc8b9db4cb1ed505510b69c9d9e87baae61cd",
+"file": "410ac1afbe.pdf",
+"pages": 2,
+"words": 149,
+"found": 86,
+"share": 0.5771812080536913,
+"verdict": "partly broken",
+"proof": {
+"word": "विद्यालयों",
+"page": 1,
+"box": [
+181.4,
+225.5,
+28.8,
+9.2
+],
+"conf": 97,
+"found": false
+},
+"missing": [
+"माध्यमिक",
+"विद्यालय",
+"कम्प्यूटेशनल",
+"कृत्रिम",
+"श्रृंखला",
+"शिक्षार्थियों",
+"लिए",
+"पाठ्यचर्या",
+"किया",
+"विद्यार्थियों",
+"कौशलों",
+"विकास"
+],
+"seconds": 20.5
+},
+"https://cbse.gov.in/cbsenew/cbsehindi.html": {
+"office": "cbse",
+"skip": "not a PDF"
+},
+"https://cbse.gov.in/CBSENEW/recruitment-rules-hindi.html": {
+"office": "cbse",
+"skip": "not a PDF"
+},
+"https://chti.rajbhasha.gov.in/pdf/circular_Hindi-merged14102025.pdf": {
+"office": "rajbhasha",
+"sha": "f30d74ccdf840abe201de244fbe81e18bd988c5444fea9f8b201f23adeb55470",
+"file": "a86aa21793.pdf",
+"pages": 11,
+"words": 192,
+"found": 40,
+"share": 0.20833333333333337,
+"verdict": "broken",
+"proof": {
+"word": "परीक्षार्थी",
+"page": 11,
+"box": [
+233.0,
+118.7,
+31.7,
+9.2
+],
+"conf": 97,
+"found": false
+},
+"missing": [
+"जयते",
+"मंत्रालय",
+"विभाग",
+"हिंदी",
+"शिक्षण",
+"शब्द",
+"आशुलिपि",
+"प्रशिक्षण",
+"में",
+"संपर्क",
+"अधिकारी",
+"प्रशासनिक"
+],
+"seconds": 11.0
+},
+"https://chti.rajbhasha.gov.in/?9502?22=": {
+"office": "rajbhasha",
+"skip": "not a PDF"
+},
+"https://rajbhasha.gov.in/documents/32127/73628/%E0%A4%95%E0%A5%87%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A5%8D%E0%A4%B0%20%E0%A4%B8%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%B0%20%E0%A4%95%E0%A5%87%20%E0%A4%B2%E0%A4%BF%E0%A4%8F%20%E0%A4%AE%E0%A4%82%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%B2%E0%A4%AF%E0%A5%8B%E0%A4%82-%E0%A4%B5%E0%A4%BF%E0%A4%AD%E0%A4%BE%E0%A4%97%E0%A5%8B%E0%A4%82-%E0%A4%B8%E0%A4%82%E0%A4%97%E0%A4%A0%E0%A4%A8%E0%A5%8B%E0%A4%82%20%E0%A4%86%E0%A4%A6%E0%A4%BF%20%E0%A4%95%E0%A5%87%20%E0%A4%AA%E0%A5%81%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A4%95%E0%A4%BE%E0%A4%B2%E0%A4%AF%E0%A5%8B%E0%A4%82%20%E0%A4%95%E0%A5%87%20%E0%A4%B2%E0%A4%BF%E0%A4%8F%20%E0%A4%B0%E0%A4%BE%E0%A4%9C%E0%A4%AD%E0%A4%BE%E0%A4%B7%E0%A4%BE%20%E0%A4%B9%E0%A4%BF%E0%A4%82%E0%A4%A6%E0%A5%80%20%E0%A4%94%E0%A4%B0%20%E0%A4%AD%E0%A4%BE%E0%A4%B0%E0%A4%A4%E0%A5%80%E0%A4%AF%20%E0%A4%B8%E0%A4%82%E0%A4%B5%E0%A4%BF%E0%A4%A7%E0%A4%BE%E0%A4%A8%20%E0%A4%95%E0%A5%87%2075%20%E0%A4%97%E0%A5%8C%E0%A4%B0%E0%A4%B5%E0%A4%B6%E0%A4%BE%E0%A4%B2%E0%A5%80%20%E0%A4%B5%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A5%8B%E0%A4%82%20%E0%A4%95%E0%A5%80%20%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE%20%E0%A4%AA%E0%A4%B0%20%E0%A4%95%E0%A5%87%E0%A4%82%E0%A4%A6%E0%A5%8D%E0%A4%B0%E0%A4%BF%E0%A4%A4%20%E0%A4%94%E0%A4%B0%20%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%B6%E0%A4%BF%E0%A4%A4%20%E0%A4%B9%E0%A4%BF%E0%A4%82%E0%A4%A6%E0%A5%80%20%E0%A4%95%E0%A5%80%20%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A4%B0%E0%A5%80%E0%A4%AF%20%E0%A4%AA%E0%A5%81%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A4%95%E0%A5%8B%E0%A4%82%20%E0%A4%95%E0%A5%80%20%E0%A4%B8%E0%A5%82%E0%A4%9A%E0%A5%80/d893689e-aaa3-b53c-41b2-fbb8c57b5486?t=1785391663401": {
+"office": "rajbhasha",
+"sha": "d41c32fdbb70d74272ad38006493600bca5faf2eba5f71ce129c2e49f829cb34",
+"file": "82b383df17.pdf",
+"pages": 10,
+"words": 134,
+"found": 81,
+"share": 0.6044776119402986,
+"verdict": "partly broken",
+"proof": {
+"word": "चतुर्वेदी",
+"page": 10,
+"box": [
+228.7,
+59.3,
+33.7,
+15.6
+],
+"conf": 97,
+"found": false
+},
+"missing": [
+"आदि",
+"हिंदी",
+"संविधान",
+"गौरवशाली",
+"वर्षों",
+"केंद्रित",
+"प्रकाशित",
+"पुस्तकों",
+"आर्टिफिशियल",
+"इंटेलिजेंस",
+"शर्मा",
+"पब्लिकेशन"
+],
+"seconds": 9.3
+},
+"https://rajbhasha.gov.in/en/orders-and-circulars/orders-and-circulars-archive?field_start_date_value%5Bvalue%5D=&page=2": {
+"office": "rajbhasha",
+"skip": "not a PDF"
+},
+"https://cbse.gov.in/CBSENEW/documents/Reminer_2_LOC_19092025_HINDI.pdf": {
+"office": "cbse",
+"sha": "6b4f150ea2cbeb5989318cc3da36a10dd0043cd42989977845209e62f8e8208e",
+"file": "22fe5116d0.pdf",
+"pages": 2,
+"words": 206,
+"found": 86,
+"share": 0.41747572815533984,
+"verdict": "broken",
+"proof": {
+"word": "प्रधानाचार्य",
+"page": 1,
+"box": [
+85.8,
+175.1,
+46.1,
+10.7
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"माध्यमिक",
+"शिक्षा",
+"मंत्रालय",
+"भारत",
+"सरकार",
+"अधीन",
+"संगठन",
+"दिनांक",
+"सेवामें",
+"प्रधानाचार्य",
+"संबद्ध",
+"विद्यालय"
+],
+"seconds": 15.1
+},
+"https://cbse.gov.in/cbsenew/documents/Circular_Marks_Bifurcation_06112026%20-.pdf": {
+"office": "cbse",
+"sha": "eefd58d340e7a8add79ae5171a68e6b43324580d00f5385d7d543ad9d3dd2458",
+"file": "5e0d25ef37.pdf",
+"pages": 16,
+"words": 10,
+"found": 0,
+"share": 0.0,
+"verdict": "broken",
+"proof": {
+"word": "कार्यालय",
+"page": 1,
+"box": [
+242.5,
+788.5,
+30.8,
+8.6
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"शिक्षा",
+"मंत्रालय",
+"भारत",
+"सरकार",
+"अधीन",
+"संगठन",
+"एकीकृत",
+"कार्यालय",
+"परिसर",
+"द्वारका"
+],
+"seconds": 7.8
+},
+"https://cbse.gov.in/CBSENEW/presshindi.html": {
+"office": "cbse",
+"skip": "not a PDF"
+},
+"https://samiti.rajbhasha.gov.in/pdf/president-order.pdf": {
+"office": "rajbhasha",
+"sha": "aac1febdf347a1dbc9fca1f2b1524a8fded599a3ff3005011ab65d23c25aacbf",
+"file": "21c26f32a1.pdf",
+"pages": 194,
+"words": 169,
+"found": 82,
+"share": 0.485207100591716,
+"verdict": "broken",
+"proof": {
+"word": "कार्यालयों",
+"page": 98,
+"box": [
+369.2,
+89.0,
+33.4,
+8.6
+],
+"conf": 97,
+"found": false
+},
+"missing": [
+"किए",
+"में",
+"स्थित",
+"भारत",
+"कार्यालयों",
+"हिंदी",
+"तैयार",
+"मानक",
+"किया",
+"मोहरें",
+"पत्रशीर्ष",
+"लिखे"
+],
+"seconds": 14.3
+},
+"https://rajbhasha.gov.in/documents/32127/625938e2-9d1f-1f35-c5a4-c99d752145ca": {
+"office": "rajbhasha",
+"sha": "0e175a76a863b0ab8713f7dfc52c51c6d6d302ec84e198867c85ca4437735369",
+"file": "3d10477b6c.pdf",
+"pages": 30,
+"words": 102,
+"found": 42,
+"share": 0.4117647058823529,
+"verdict": "broken",
+"proof": {
+"word": "विश्वविद्यालय",
+"page": 16,
+"box": [
+152.1,
+616.0,
+55.3,
+10.1
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"प्राधिकार",
+"प्रकाशित",
+"शुक्रवार",
+"नवम्बर",
+"राजभाषा",
+"विभाग",
+"अधिसूचना",
+"सितम्बर",
+"संविधान",
+"अनुच्छेद",
+"प्रदत्त",
+"शक्तियों"
+],
+"seconds": 13.7
+},
+"https://cbse.gov.in/cbsenew/documents/Notification_CT_AI_2026_27_09042026.pdf": {
+"office": "cbse",
+"sha": "504d4846b6c7fbcac1bfef021fc5b0438bd083e082238ad2f51349e3efbb7aeb",
+"file": "09be0153f0.pdf",
+"pages": 5,
+"words": 166,
+"found": 71,
+"share": 0.42771084337349397,
+"verdict": "broken",
+"proof": {
+"word": "सर्वश्रेष्ठ",
+"page": 3,
+"box": [
+378.1,
+549.5,
+22.5,
+8.4
+],
+"conf": 97,
+"found": false
+},
+"missing": [
+"माध्यमिक",
+"परिसर",
+"दिनांक",
+"अधिसूचना",
+"विद्यालयों",
+"वर्ष",
+"लिए",
+"विषय",
+"संगणनात्मक",
+"चिंतन",
+"एवं",
+"कृत्रिम"
+],
+"seconds": 21.1
+},
+"https://upsc.gov.in/uploads/2026/05/list_of_subjects.pdf": {
+"office": "upsc",
+"sha": "5c25be0c6bdb1ea65865f4210b7d09683f36d28c0b531d884804f1ec8a7d465e",
+"file": "b7712f42dc.pdf",
+"pages": 43,
+"words": 0,
+"found": 0,
+"share": null,
+"verdict": "too little Hindi read",
+"proof": null,
+"missing": [],
+"seconds": 3.2
+},
+"https://cbse.gov.in/cbsenew/documents/AdvisoryQRCode_02042026_HINDI.pdf": {
+"office": "cbse",
+"sha": "62931d786de7f9ad587609b432beb32f6868f11ad215b68f6b8eb72fb8a90c40",
+"file": "a4431a19bd.pdf",
+"pages": 1,
+"words": 148,
+"found": 89,
+"share": 0.6013513513513513,
+"verdict": "partly broken",
+"proof": {
+"word": "विश्वसनीयता",
+"page": 1,
+"box": [
+416.7,
+635.9,
+58.5,
+10.7
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"माध्यमिक",
+"शिक्षा",
+"मंत्रालय",
+"भारत",
+"सरकार",
+"अधीन",
+"संगठन",
+"दिनांक",
+"परामर्श",
+"जानकारी",
+"प्रसारित",
+"रही"
+],
+"seconds": 8.1
+},
+"https://cbse.gov.in/cbsenew/cbse.html": {
+"office": "cbse",
+"skip": "not a PDF"
+},
+"https://cbse.gov.in/CBSENEW/question-paper-hindi.html": {
+"office": "cbse",
+"skip": "not a PDF"
+},
+"https://cbse.gov.in/cbsenew/help_hindi.html": {
+"office": "cbse",
+"skip": "not a PDF"
+},
+"https://upsc.gov.in/uploads/2026/07/oriya-compulsory-1-1.pdf": {
+"office": "upsc",
+"sha": "3c24299fbb549d40041f008a6b63d883ce5e400fe40ce14c7b61738e6f1fc117",
+"file": "8bd497d3c0.pdf",
+"pages": 6,
+"words": 0,
+"found": 0,
+"share": null,
+"verdict": "too little Hindi read",
+"proof": null,
+"missing": [],
+"seconds": 13.3
+},
+"https://cbse.gov.in/cbsenew/marking-scheme-hindi.html": {
+"office": "cbse",
+"skip": "not a PDF"
+},
+"https://upsc.gov.in/node/657": {
+"office": "upsc",
+"skip": "not a PDF"
+},
+"https://upsc.gov.in/uploads/2026/06/Sl-028-PCHotaComttRpt-2004.pdf": {
+"office": "upsc",
+"skip": "over 10 MB"
+},
+"https://upsc.gov.in/node/1967": {
+"office": "upsc",
+"skip": "not a PDF"
+},
+"https://cbse.gov.in/cbsenew/documents/Press_Release_Three_lang_29062026.pdf": {
+"office": "cbse",
+"sha": "520188d0a21cf05f794aac686b5deaafdd9cb48cdcd39f01a575113a86787095",
+"file": "5b518daf50.pdf",
+"pages": 4,
+"words": 9,
+"found": 0,
+"share": 0.0,
+"verdict": "broken",
+"proof": {
+"word": "कार्यालय",
+"page": 1,
+"box": [
+227.5,
+728.4,
+25.3,
+8.9
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"शिक्षा",
+"मंत्रालय",
+"सरकार",
+"संगठन",
+"एकीकृत",
+"कार्यालय",
+"परिसर",
+"द्वारका",
+"भारत"
+],
+"seconds": 7.6
+},
+"https://upsc.gov.in/uploads/2026/07/public-administration-paper-i-10.pdf": {
+"office": "upsc",
+"sha": "408b6a85712a34ba9e241f0bb2b0ec2450b146caa2ac0caa46d103b94643dfcb",
+"file": "8593456c03.pdf",
+"pages": 4,
+"words": 238,
+"found": 0,
+"share": 0.0,
+"verdict": "no text at all",
+"proof": {
+"word": "प्रतिबद्धता",
+"page": 4,
+"box": [
+124.1,
+452.4,
+41.5,
+13.5
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"लोक",
+"प्रशासन",
+"समय",
+"तीन",
+"घण्टे",
+"अधिकतम",
+"अंक",
+"सम्बन्धी",
+"विशेष",
+"उत्तर",
+"देने",
+"पूर्व"
+],
+"seconds": 11.2
+},
+"https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/sicpo2026_hindi_24092026.pdf": {
+"office": "ssc",
+"sha": "41ca6ee4729cb529c530329123665ff963727623b6e90b89f82bd897d0e5f498",
+"file": "c0eabe7bf5.pdf",
+"pages": 77,
+"words": 237,
+"found": 134,
+"share": 0.5654008438818565,
+"verdict": "partly broken",
+"proof": {
+"word": "प्रोत्साहित",
+"page": 1,
+"box": [
+304.7,
+634.5,
+42.6,
+11.8
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"दिनांक",
+"किए",
+"शिकायत",
+"पेंशन",
+"मंत्रालय",
+"एवं",
+"प्रशिक्षण",
+"विभाग",
+"कर्मचारी",
+"कार्यालय",
+"परिसर",
+"विज्ञप्ति"
+],
+"seconds": 9.7
+},
+"https://upsc.gov.in/uploads/2026/07/history-paper-i-10.pdf": {
+"office": "upsc",
+"sha": "abbea0011fe128d1601842b84bbfcf5fe7f603fc79161c8e277f55af643b9f70",
+"file": "2b0aa3764e.pdf",
+"pages": 8,
+"words": 166,
+"found": 0,
+"share": 0.0,
+"verdict": "no text at all",
+"proof": {
+"word": "परिस्थितियों",
+"page": 5,
+"box": [
+109.4,
+503.7,
+50.1,
+12.1
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"इतिहास",
+"निर्धारित",
+"समय",
+"तीन",
+"घंटे",
+"अधिकतम",
+"अंक",
+"सम्बन्धी",
+"विशेष",
+"अनुदेश",
+"उत्तर",
+"देने"
+],
+"seconds": 8.4
+},
+"https://upsc.gov.in/content/updation-adviser-details": {
+"office": "upsc",
+"skip": "not a PDF"
+},
+"https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/CHSL2026_hindi_notice_18092026.pdf": {
+"office": "ssc",
+"sha": "338029ec7d1f7e4a72c7913458248034a9b64ac79ca4765608e0f51c6b48b845",
+"file": "d3df66c9cb.pdf",
+"pages": 100,
+"words": 262,
+"found": 115,
+"share": 0.4389312977099237,
+"verdict": "broken",
+"proof": {
+"word": "निम्नानुसार",
+"page": 1,
+"box": [
+484.1,
+629.0,
+48.4,
+13.8
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"अर्थात",
+"दिनांक",
+"किया",
+"कार्मिक",
+"शिकायत",
+"पेंशन",
+"मंत्रालय",
+"प्रशिक्षण",
+"विभाग",
+"कर्मचारी",
+"ब्लॉक",
+"कार्यालय"
+],
+"seconds": 8.0
+},
+"https://upsc.gov.in/uploads/2026/12/04_MO_RO_Unani_ApplList_Eng_29122026.pdf": {
+"office": "upsc",
+"sha": "49fe3c5ff6240747573d4ed5a309b2b7eac54a5d22f39cfb694736e908b49e99",
+"file": "ec2aaa313a.pdf",
+"pages": 12,
+"words": 0,
+"found": 0,
+"share": null,
+"verdict": "too little Hindi read",
+"proof": null,
+"missing": [],
+"seconds": 7.1
+},
+"https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_Phase%20IV_2026_Hindi_04052026.pdf": {
+"office": "ssc",
+"sha": "b28f3aecc8bcdbdc7a8611a66ba22a5aae68eb408c0215da62a739963305a887",
+"file": "af31e2b557.pdf",
+"pages": 92,
+"words": 166,
+"found": 62,
+"share": 0.37349397590361444,
+"verdict": "broken",
+"proof": {
+"word": "अभ्यर्थियों",
+"page": 1,
+"box": [
+186.0,
+570.5,
+44.4,
+10.9
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"कर्मचारी",
+"दिनांक",
+"अप्रैल",
+"किया",
+"कार्मिक",
+"पेंशन",
+"मंत्रालय",
+"प्रशिक्षण",
+"विभाग",
+"विज्ञापन",
+"आवेदनों",
+"प्राप्ति"
+],
+"seconds": 5.8
+},
+"https://cms.upsc.gov.in/uploads/2026/11/Intv-CSM-2026-Engl-171126.pdf": {
+"office": "upsc",
+"sha": "525b6dd259659386325fc3325d7ed4586fe6662b33245fa6302e427239fdacbd",
+"file": "3b18abd583.pdf",
+"pages": 103,
+"words": 0,
+"found": 0,
+"share": null,
+"verdict": "too little Hindi read",
+"proof": null,
+"missing": [],
+"seconds": 6.1
+},
+"https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Accountant_CAG_Hindi.pdf": {
+"office": "ssc",
+"sha": "320256d0c84ced56a1f0c3645382e2d75d1f97d376c624e69cc8ca5441796884",
+"file": "730a893ce0.pdf",
+"pages": 1,
+"words": 66,
+"found": 0,
+"share": 0.0,
+"verdict": "broken",
+"proof": {
+"word": "अभ्यर्थियों",
+"page": 1,
+"box": [
+68.8,
+282.5,
+47.8,
+11.5
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"कर्मचारी",
+"चयन",
+"आयोग",
+"वेबसाइट",
+"प्रकाशित",
+"होने",
+"सूचना",
+"विषय",
+"भारतीय",
+"लेखापरीक्षा",
+"एवं",
+"लेखा"
+],
+"seconds": 4.8
+},
+"https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_12082026.pdf": {
+"office": "ssc",
+"sha": "67493e54841dba6fe457ef85d9b9bf0a8779bba261d495d58122ed8d980be7ad",
+"file": "e14d69add5.pdf",
+"pages": 1,
+"words": 0,
+"found": 0,
+"share": null,
+"verdict": "too little Hindi read",
+"proof": null,
+"missing": [],
+"seconds": 2.0
+},
+"https://upsc.gov.in/uploads/2026/09/RT-eAC-TT-CrgndmAddendum-12-posts-11102026-AN-Engl-011026.pdf": {
+"office": "upsc",
+"sha": "1b8812f889bb1733b52fa57ed39cda776d227cb9f72ecd2c23d649e18007b7bb",
+"file": "d6f94551ce.pdf",
+"pages": 16,
+"words": 0,
+"found": 0,
+"share": null,
+"verdict": "too little Hindi read",
+"proof": null,
+"missing": [],
+"seconds": 8.8
+},
+"https://upsc.gov.in/examination/model-question-and-answer-booklets": {
+"office": "upsc",
+"skip": "not a PDF"
+},
+"https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cht_2026.pdf": {
+"office": "ssc",
+"sha": "37bc65dc8eb3cbfb6dc6ef8b3985fa02b4df93d6f5af63528c82473c2e15aaec",
+"file": "cedfc8d5f9.pdf",
+"pages": 85,
+"words": 12,
+"found": 7,
+"share": 0.5833333333333333,
+"verdict": "partly broken",
+"proof": {
+"word": "कर्मचारी",
+"page": 1,
+"box": [
+159.6,
+226.7,
+32.8,
+10.4
+],
+"conf": 97,
+"found": false
+},
+"missing": [
+"शिकायत",
+"पेंशन",
+"प्रशिक्षण",
+"विभाग",
+"कर्मचारी"
+],
+"seconds": 5.5
+},
+"https://upsc.gov.in/single-window-system": {
+"office": "upsc",
+"skip": "not a PDF"
+},
+"https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/WriteUP_10092026.pdf": {
+"office": "ssc",
+"sha": "3aedad55147b2a275153c06982f90dc8a3a6eaf16d53ed454b3a8bc3bc9b2a08",
+"file": "98ad501516.pdf",
+"pages": 1,
+"words": 131,
+"found": 51,
+"share": 0.3893129770992366,
+"verdict": "broken",
+"proof": {
+"word": "प्रतियोगी",
+"page": 1,
+"box": [
+350.8,
+108.3,
+36.6,
+10.1
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"कर्मचारी",
+"ग्रेड",
+"सीमित",
+"प्रतियोगी",
+"परीक्षा",
+"अस्थायी",
+"उत्तर",
+"कुंजियों",
+"अभ्यर्थियों",
+"किए",
+"अधिकारी",
+"कंप्यूटर"
+],
+"seconds": 8.9
+},
+"https://upsc.gov.in/uploads/2026/06/AnnualCalendar-2027-Hindi-21052026_0.pdf": {
+"office": "upsc",
+"sha": "c6e32959062dc7df69ce252e42e14ff982d39aa29e415b3c37dac1f549215b30",
+"file": "24d899f77c.pdf",
+"pages": 1,
+"words": 56,
+"found": 20,
+"share": 0.3571428571428571,
+"verdict": "broken",
+"proof": {
+"word": "परिस्थितियों",
+"page": 1,
+"box": [
+41.5,
+782.5,
+49.5,
+10.9
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"संघ",
+"कार्यक्रम",
+"नाम",
+"अंतिम",
+"तिथि",
+"लिए",
+"आरक्षित",
+"प्रारंभिक",
+"इंजीनियरी",
+"सीमित",
+"विभागीय",
+"प्रतियोगी"
+],
+"seconds": 9.0
+},
+"https://ssc.gov.in/?login=": {
+"office": "ssc",
+"skip": "not a PDF"
+},
+"https://upsc.gov.in/exam-documents/interview-schedule": {
+"office": "upsc",
+"skip": "not a PDF"
+},
+"https://upsc.gov.in/uploads/2026/09/RT-e-AC-TT-CrgdnAdndm-06-DCIO-Engl-011026.pdf": {
+"office": "upsc",
+"sha": "9155b6c8e13b64d1779dadc54466b29e87a1d6d86c08e822f4390233abe7ac20",
+"file": "87e392c860.pdf",
+"pages": 10,
+"words": 0,
+"found": 0,
+"share": null,
+"verdict": "too little Hindi read",
+"proof": null,
+"missing": [],
+"seconds": 5.8
+},
+"https://upsc.gov.in/specimen-question-cum-answer-booklets": {
+"office": "upsc",
+"skip": "not a PDF"
+},
+"https://cms.upsc.gov.in/help": {
+"office": "upsc",
+"skip": "not a PDF"
+},
+"https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/JE_HINDI_15092026.pdf": {
+"office": "ssc",
+"sha": "81ae3c3bac74a289946a3c7f8741782d3793abeee47905a3d4ca7c3f4dc59bb3",
+"file": "b5322eb599.pdf",
+"pages": 102,
+"words": 279,
+"found": 120,
+"share": 0.4301075268817204,
+"verdict": "broken",
+"proof": {
+"word": "प्रोत्साहित",
+"page": 1,
+"box": [
+337.0,
+571.4,
+46.1,
+11.2
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"दिनांक",
+"किए",
+"कार्मिक",
+"शिकायत",
+"पेंशन",
+"मंत्रालय",
+"एवं",
+"प्रशिक्षण",
+"कार्यालय",
+"परिसर",
+"विज्ञप्ति",
+"कनिष्ठ"
+],
+"seconds": 9.2
+},
+"http://upsc.gov.in/node/1406": {
+"office": "upsc",
+"skip": "not a PDF"
+},
+"https://upsc.gov.in/news-letters/73rd-issue": {
+"office": "upsc",
+"skip": "not a PDF"
+},
+"https://upsc.gov.in/node/1383": {
+"office": "upsc",
+"skip": "not a PDF"
+},
+"http://cms.upsc.gov.in/newsletters": {
+"office": "upsc",
+"skip": "not a PDF"
+},
+"https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/addendum_23092026.pdf": {
+"office": "ssc",
+"sha": "ef14ef2645228fe1689331e9c61de0c50470c10670fb58eaaa545a0619429f5e",
+"file": "f2f8792d79.pdf",
+"pages": 1,
+"words": 18,
+"found": 8,
+"share": 0.4444444444444444,
+"verdict": "broken",
+"proof": {
+"word": "मंत्रालय",
+"page": 1,
+"box": [
+221.8,
+223.5,
+35.7,
+17.9
+],
+"conf": 97,
+"found": false
+},
+"missing": [
+"कार्मिक",
+"शिकायत",
+"पेंशन",
+"मंत्रालय",
+"प्रशिक्षण",
+"विभाग",
+"कर्मचारी",
+"ब्लॉक",
+"कार्यालय",
+"परिसर"
+],
+"seconds": 3.5
+},
+"https://cms.upsc.gov.in/results/examination-final-results/archive": {
+"office": "upsc",
+"skip": "not a PDF"
+},
+"https://upsc.gov.in/about-us/divisions/all-india-services-ais-branch/forms-downloads": {
+"office": "upsc",
+"skip": "not a PDF"
+},
+"https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/departmental_notice_05062026.pdf": {
+"office": "ssc",
+"sha": "4ccb7a221aadaf2f23f8749a8656cc03c082bfa08edd6dfaecec43b88d4aedfd",
+"file": "7e1980f448.pdf",
+"pages": 44,
+"words": 12,
+"found": 6,
+"share": 0.5,
+"verdict": "partly broken",
+"proof": {
+"word": "मंत्रालय",
+"page": 1,
+"box": [
+201.0,
+129.6,
+27.4,
+10.7
+],
+"conf": 97,
+"found": false
+},
+"missing": [
+"शिकायत",
+"पेंशन",
+"मंत्रालय",
+"ब्लॉक",
+"कार्यालय",
+"परिरसर"
+],
+"seconds": 5.3
+},
+"https://upsc.gov.in/uploads/2026/07/QP_CSM_2024_Hn_P_II_Lite_03102024.pdf": {
+"office": "upsc",
+"sha": "985ef1c8190ee5169002d2dbcd30f48cfea128d44e056961ae42f28edd7e653e",
+"file": "19800f46d7.pdf",
+"pages": 6,
+"words": 163,
+"found": 0,
+"share": 0.0,
+"verdict": "no text at all",
+"proof": {
+"word": "सम्बन्धी",
+"page": 1,
+"box": [
+240.8,
+230.1,
+34.0,
+10.4
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"साहित्य",
+"अधिकतम",
+"अंक",
+"सम्बन्धी",
+"विशेष",
+"उत्तर",
+"देने",
+"पूर्व",
+"निम्नलिखित",
+"पढ़ें",
+"इसमें",
+"हैं"
+],
+"seconds": 7.3
+},
+"https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Final%20Result_Write-Up_CHTE_2025_14122026.pdf": {
+"office": "ssc",
+"sha": "66b6d94499a7026a41dbe9cfc7d842795ca8af95a371cc6c5e4e11e0997c460e",
+"file": "0aa0619785.pdf",
+"pages": 7,
+"words": 0,
+"found": 0,
+"share": null,
+"verdict": "too little Hindi read",
+"proof": null,
+"missing": [],
+"seconds": 4.4
+},
+"http://upsc.gov.in/ais": {
+"office": "upsc",
+"skip": "not a PDF"
+},
+"https://cms.upsc.gov.in/employees-corner": {
+"office": "upsc",
+"skip": "not a PDF"
+},
+"https://upsc.gov.in/uploads/2026/07/paper-iii-noting-and-drafting-precis-writing-for-year-2021-2022-1.pdf": {
+"office": "upsc",
+"skip": "over 10 MB"
+},
+"https://upsc.gov.in/active-examinations/combined-geo-scientist-preliminary-examination-2026": {
+"office": "upsc",
+"skip": "not a PDF"
+},
+"https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/CHT%202025%20FRTA%20notice%2007112026.pdf": {
+"office": "ssc",
+"sha": "5e57ef5f1b4d977c57cb614aeee1f937d13c811aec8b456bdce6dcbe33e85cc3",
+"file": "ab6814fe0f.pdf",
+"pages": 1,
+"words": 10,
+"found": 10,
+"share": 1.0,
+"verdict": "fine",
+"proof": null,
+"missing": [],
+"seconds": 3.8
+},
+"https://m.rbi.org.in/hindi/scripts/Notifications.aspx?ID=8603": {
+"office": "rbi",
+"skip": "not a PDF"
+},
+"https://upsc.gov.in/uploads/2026/06/APPENDIX-17A.pdf": {
+"office": "upsc",
+"sha": "977bb2a5af8229ab1dd7fdcf11e7c3ee3bf6f3357e15353869c4599b2f74f596",
+"file": "f448ace3dd.pdf",
+"pages": 6,
+"words": 0,
+"found": 0,
+"share": null,
+"verdict": "too little Hindi read",
+"proof": null,
+"missing": [],
+"seconds": 11.5
+},
+"https://rbi.org.in/hindi1/Upload/content/PDFs/02InformationHandout05062026_HN.pdf": {
+"office": "rbi",
+"sha": "bf5b36c6205e70829d9bed3c00865e4a65e7e32d8c09316c367b703198b0261f",
+"file": "79ea5e173b.pdf",
+"pages": 6,
+"words": 425,
+"found": 193,
+"share": 0.4541176470588235,
+"verdict": "broken",
+"proof": {
+"word": "आवश्यकतानुसार",
+"page": 1,
+"box": [
+261.2,
+594.4,
+56.4,
+9.2
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"रिज़र्व",
+"बैंक",
+"सर्विसेज़",
+"बोर्ड",
+"में",
+"ग्रेड",
+"अधिकारियों",
+"भर्ती",
+"वर्ष",
+"परीक्षा",
+"विवरण",
+"प्रकार"
+],
+"seconds": 18.6
+},
+"https://upsc.gov.in/uploads/2026/06/Sl-022-IIndRptComsnRvwSchmCvlSvcComsn-SatishCIIndRpt-1990_0.pdf": {
+"office": "upsc",
+"sha": "b32215196da4209fad84462bbd2c8c921a5f4b8d1d4d67526bfc8752e2b70a76",
+"file": "a1c8bb463a.pdf",
+"pages": 69,
+"words": 0,
+"found": 0,
+"share": null,
+"verdict": "too little Hindi read",
+"proof": null,
+"missing": [],
+"seconds": 6.8
+},
+"https://rbi.org.in/hindi1/Upload/PressReleases/PDFs/HPR1663241B067C746A45D2AF33AB2D52A537F1.PDF": {
+"office": "rbi",
+"sha": "2941f8dba1df7af7109fd9cf19c252fb39b3def44450b80fedd1b1e7119bb965",
+"file": "156239edfd.pdf",
+"pages": 1,
+"words": 122,
+"found": 54,
+"share": 0.4426229508196722,
+"verdict": "broken",
+"proof": {
+"word": "प्रावधानों",
+"page": 1,
+"box": [
+70.8,
+328.3,
+40.3,
+10.9
+],
+"conf": 97,
+"found": false
+},
+"missing": [
+"प्रेस",
+"प्रकाशनी",
+"रिज़र्व",
+"बैंक",
+"विभाग",
+"कार्यालय",
+"सिंह",
+"मार्ग",
+"फोर्ट",
+"दिसंबर",
+"लिमिटेड",
+"उत्तर"
+],
+"seconds": 7.0
+},
+"https://upsc.gov.in/uploads/2026/05/Indian-Forest-Service-Preliminary-Examination-2025-Instructions-E.pdf": {
+"office": "upsc",
+"sha": "8cf42e16804e276491d83aac832955ea21550c4ddbe352ff535774290bffa2c8",
+"file": "362a5d0a94.pdf",
+"pages": 31,
+"words": 0,
+"found": 0,
+"share": null,
+"verdict": "too little Hindi read",
+"proof": null,
+"missing": [],
+"seconds": 7.4
+},
+"https://upsc.gov.in/examinations/Civil%20Services%20(Main)%20Examination,%202021": {
+"office": "upsc",
+"skip": "not a PDF"
+},
+"https://upsc.gov.in/hi/examinations/Civil%20Services%20(Main)%20Examination,%202022": {
+"office": "upsc",
+"skip": "not a PDF"
+},
+"https://upsc.gov.in/uploads/2026/07/indian-economic-service-and-indian-statistical-service-examination-2017-1.pdf": {
+"office": "upsc",
+"sha": "e35fe05f824f98cbdf272e64b9381a337322eb27dce9b2e4a22d9fdd2302af67",
+"file": "0776b50229.pdf",
+"pages": 1,
+"words": 0,
+"found": 0,
+"share": null,
+"verdict": "too little Hindi read",
+"proof": null,
+"missing": [],
+"seconds": 5.1
+},
+"http://upsc.gov.in/examinations/Civil%20Services%20%28Main%29%20Examination%2C%202016": {
+"office": "upsc",
+"skip": "not a PDF"
+},
+"https://rbi.org.in/hindi1/Upload/content/PDFs/03GeneralCadreHindi_15072026.pdf": {
+"office": "rbi",
+"sha": "5882ca127342f7046f58bc890357fdb08a1eb38ec7c032fc352958d24974930a",
+"file": "ebadd37027.pdf",
+"pages": 8,
+"words": 225,
+"found": 114,
+"share": 0.5066666666666666,
+"verdict": "partly broken",
+"proof": {
+"word": "उम्मीदवारों",
+"page": 1,
+"box": [
+372.7,
+299.5,
+44.1,
+11.5
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"रिज़र्व",
+"बैंक",
+"सर्विसेज़",
+"बोर्ड",
+"परीक्षा",
+"में",
+"निम्नलिखित",
+"पालियों",
+"पत्रक",
+"ग्रेड",
+"अधिकारियों",
+"भर्ती"
+],
+"seconds": 9.9
+},
+"https://upsc.gov.in/hi/examinations/Civil%20Services%20(Main)%20Examination,%202018": {
+"office": "upsc",
+"skip": "not a PDF"
+},
+"https://information.up.gov.in/hi-other-information-new.aspx": {
+"office": "up",
+"skip": "not a PDF"
+},
+"https://information.up.gov.in/admin/UploadDocument/OtherPress/compressed_656b51a5-e23f-4ea3-95db-1e972bc05f9b.pdf": {
+"office": "up",
+"sha": "50eba4691508b6be6d265e840b9d0150c1b2e00d09d2a695a3f6a9632736720c",
+"file": "eb3111f2f2.pdf",
+"pages": 2,
+"words": 187,
+"found": 0,
+"share": 0.0,
+"verdict": "broken",
+"proof": {
+"word": "कारोबारियों",
+"page": 2,
+"box": [
+481.5,
+393.1,
+58.5,
+13.0
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"पत्र",
+"सूचना",
+"शाखा",
+"एवं",
+"सम्पर्क",
+"विभाग",
+"उत्तर",
+"प्रदेश",
+"राजधानी",
+"में",
+"अमीनाबाद",
+"दवा"
+],
+"seconds": 10.3
+},
+"https://rbi.org.in/hindi1/Upload/content/PDFs/InformationHandout06062026_HN.pdf": {
+"office": "rbi",
+"sha": "b362936d2d4174da2ac2373fa19f3e06699ed2bc2b0812008c92c6213b808690",
+"file": "717fe0af23.pdf",
+"pages": 7,
+"words": 338,
+"found": 142,
+"share": 0.4201183431952663,
+"verdict": "broken",
+"proof": {
+"word": "साक्षात्कार",
+"page": 4,
+"box": [
+469.4,
+652.6,
+37.7,
+6.9
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"रिज़र्व",
+"बैंक",
+"सर्विसेज़",
+"बोर्ड",
+"आर्थिक",
+"नीति",
+"विभाग",
+"आनीअवि",
+"सांख्यिकी",
+"प्रबंध",
+"सांसूप्रवि",
+"में"
+],
+"seconds": 13.4
+},
+"https://information.up.gov.in/admin/UploadDocument/OtherPress/compressed_22052026012531%E0%A4%91%E0%A4%A1%E0%A5%80%E0%A4%B6%E0%A4%A8%20%E0%A4%AB%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%AE-2026.pdf": {
+"office": "up",
+"sha": "e4aa88ab0c0a01e3fb3666c1ddb8ca5b1838faf744c21740f09d14c7b86d34ba",
+"file": "9d57652d86.pdf",
+"pages": 3,
+"words": 119,
+"found": 0,
+"share": 0.0,
+"verdict": "broken",
+"proof": {
+"word": "जिम्मेदार",
+"page": 3,
+"box": [
+83.8,
+302.1,
+43.2,
+12.4
+],
+"conf": 97,
+"found": false
+},
+"missing": [
+"उत्तर",
+"प्रदेश",
+"सरकार",
+"सूचना",
+"एवं",
+"सम्पर्क",
+"विभाग",
+"प्रभाग",
+"लखनऊ",
+"सांस्कृतिक",
+"दलों",
+"चयन"
+],
+"seconds": 6.1
+},
+"https://rbi.org.in/hindi1/Upload/PressReleases/PDFs/HPR1551AA63559618A34BE78CA5CC58FEFBFC20.PDF": {
+"office": "rbi",
+"sha": "77d239779d866e98670ffbc1dd02145c4489f363a04e5fe6b9b313245a0a0b6e",
+"file": "9a5854d13b.pdf",
+"pages": 5,
+"words": 181,
+"found": 85,
+"share": 0.4696132596685083,
+"verdict": "broken",
+"proof": {
+"word": "परिस्थितियों",
+"page": 3,
+"box": [
+152.1,
+743.9,
+55.0,
+10.9
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"प्रेस",
+"प्रकाशनी",
+"रिज़र्व",
+"बैंक",
+"विभाग",
+"कार्यालय",
+"सिंह",
+"मार्ग",
+"फोर्ट",
+"दिनांकित",
+"विवरण",
+"राशि"
+],
+"seconds": 9.5
+},
+"https://information.up.gov.in/admin/UploadDocument/OtherPress/compressed_a3be3b9c-711c-41a1-bee6-45c89b621699.pdf": {
+"office": "up",
+"sha": "4eae8999eb451c5f503d4f36aedb8423fadeefba491e8b7aa8dd19e99091833b",
+"file": "d32118d201.pdf",
+"pages": 1,
+"words": 100,
+"found": 0,
+"share": 0.0,
+"verdict": "broken",
+"proof": {
+"word": "निर्माणाधीन",
+"page": 1,
+"box": [
+319.7,
+87.6,
+68.5,
+15.6
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"पत्र",
+"सूचना",
+"शाखा",
+"एवं",
+"सम्पर्क",
+"विभाग",
+"उत्तर",
+"प्रदेश",
+"श्री",
+"केशव",
+"प्रसाद",
+"मौर्य"
+],
+"seconds": 6.5
+},
+"https://information.up.gov.in/admin/UploadDocument/OtherPress/compressed_bb9e1539-90d3-40ff-9a7e-1c9fec3342fe.pdf": {
+"office": "up",
+"sha": "4a40e102681ac572adcd5251f1dd9699ffae9ad3ce7eed7291f870a981f407e2",
+"file": "50c67e4e64.pdf",
+"pages": 2,
+"words": 215,
+"found": 0,
+"share": 0.0,
+"verdict": "broken",
+"proof": {
+"word": "अधिकारियों",
+"page": 1,
+"box": [
+439.2,
+377.0,
+55.3,
+12.1
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"पत्र",
+"सूचना",
+"शाखा",
+"एवं",
+"सम्पर्क",
+"विभाग",
+"उत्तर",
+"प्रदेश",
+"डॉलर",
+"लक्ष्य",
+"गति",
+"देने"
+],
+"seconds": 10.1
+},
+"https://rbi.org.in/hindi1/Upload/content/PDFs/01DEPRCadreHindi_15072026.pdf": {
+"office": "rbi",
+"sha": "9943bbc91ba4796acfdfc06aba2d4dd69efb2d2228910d4baade159c37f9862a",
+"file": "1d845de3a3.pdf",
+"pages": 5,
+"words": 370,
+"found": 171,
+"share": 0.4621621621621622,
+"verdict": "broken",
+"proof": {
+"word": "उम्मीदवारों",
+"page": 1,
+"box": [
+128.2,
+403.5,
+40.9,
+9.5
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"रिज़र्व",
+"बैंक",
+"बोर्ड",
+"ग्रेड",
+"में",
+"आर्थिक",
+"नीति",
+"विभाग",
+"आनीअवि",
+"संवर्ग",
+"अधिकारियों",
+"भर्ती"
+],
+"seconds": 16.9
+},
+"https://upidadv.up.gov.in/upload/PublicationRequest/188527/DMLKK130726Notice639195464020968819.pdf": {
+"office": "up",
+"sha": "d876cf3aac7d04e8c5519895659ee026b90052ac20b41557d312340d58ec535e",
+"file": "f086441533.pdf",
+"pages": 2,
+"words": 135,
+"found": 0,
+"share": 0.0,
+"verdict": "broken",
+"proof": {
+"word": "कार्यक्रम",
+"page": 1,
+"box": [
+129.6,
+263.5,
+37.4,
+11.5
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"आकार",
+"पत्र",
+"कार्यालय",
+"में",
+"अंश",
+"निर्धारण",
+"जुलाई",
+"आदेश",
+"राजस्व",
+"संहिता",
+"धारा",
+"उपधारा"
+],
+"seconds": 9.0
+},
+"https://rbi.org.in/hindi1/Upload/content/PDFs/NITSDMDK06022026HINDI_AN.pdf": {
+"office": "rbi",
+"sha": "6f99d7da49a59270f07b7f46c296c90ea44b2bb5ab9cb3f6258978bb7c5fcbf4",
+"file": "8f9e823f0e.pdf",
+"pages": 41,
+"words": 304,
+"found": 189,
+"share": 0.6217105263157895,
+"verdict": "partly broken",
+"proof": {
+"word": "आपूर्तिकर्ताओं",
+"page": 21,
+"box": [
+250.8,
+220.9,
+63.9,
+14.7
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"रिज़र्व",
+"विभाग",
+"क्रेडिट",
+"स्लिप",
+"आश्रितों",
+"औषधियों",
+"आपूर्ति",
+"विवरण",
+"पृष्ठ",
+"संख्या",
+"निविदा",
+"आमंत्रित"
+],
+"seconds": 11.7
+},
+"https://information.up.gov.in/admin/UploadDocument/OtherPress/compressed_d21930e8-857e-4853-821e-0ef71a2ed4c6.pdf": {
+"office": "up",
+"sha": "dd9dfbd38a9d3a56b106515a5d3e2f6c4ba5fd3e3b8efe6496c8934f1d713fd8",
+"file": "b3b095d7ae.pdf",
+"pages": 1,
+"words": 113,
+"found": 0,
+"share": 0.0,
+"verdict": "broken",
+"proof": {
+"word": "जनप्रतिनिधियों",
+"page": 1,
+"box": [
+354.2,
+354.0,
+71.1,
+12.4
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"पत्र",
+"सूचना",
+"एवं",
+"विभाग",
+"उत्तर",
+"प्रदेश",
+"किसानों",
+"हित",
+"में",
+"सरकार",
+"सराहनीय",
+"फैसला"
+],
+"seconds": 10.1
+},
+"https://information.up.gov.in/admin/UploadDocument/OtherPress/compressed_287a67b1-dada-4d6a-af2c-e983edf2df08.pdf": {
+"office": "up",
+"sha": "0584f1a1258d09c00a3aca5f0f33191f699a027dc7edbad694f1e582d65a673c",
+"file": "5cd4656591.pdf",
+"pages": 1,
+"words": 147,
+"found": 0,
+"share": 0.0,
+"verdict": "broken",
+"proof": {
+"word": "अंतरराष्ट्रीय",
+"page": 1,
+"box": [
+76.0,
+125.9,
+63.1,
+15.8
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"पत्र",
+"सूचना",
+"शाखा",
+"एवं",
+"जनसंपर्क",
+"विभाग",
+"उत्तर",
+"प्रदेश",
+"कहानियों",
+"साक्षरता",
+"मजबूत",
+"नींव"
+],
+"seconds": 10.5
+},
+"https://invest.up.gov.in/hi/gos": {
+"office": "up",
+"skip": "not a PDF"
+},
+"https://information.up.gov.in/en/hi-directorate-adminstration.aspx": {
+"office": "up",
+"skip": "not a PDF"
+},
+"https://rbi.org.in/hindi1/Upload/content/PDFs/02InfomationHandoutHindi23022026.pdf": {
+"office": "rbi",
+"sha": "975ba248f3f8576ddc3839af2a3335bee8e34e2f6f2d5462087b42d7618fd78b",
+"file": "b0840ecd4d.pdf",
+"pages": 7,
+"words": 203,
+"found": 100,
+"share": 0.4926108374384236,
+"verdict": "broken",
+"proof": {
+"word": "निम्नलिखित",
+"page": 1,
+"box": [
+235.6,
+390.2,
+48.4,
+9.2
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"रिजर्व",
+"बैंक",
+"कार्यालय",
+"भर्ती",
+"वर्ष",
+"परीक्षा",
+"पुस्तिका",
+"में",
+"द्वारा",
+"विविध",
+"ब्योरे",
+"संबंधित"
+],
+"seconds": 12.6
+},
+"https://rbi.org.in/hindi/Scripts/rti.aspx": {
+"office": "rbi",
+"skip": "not a PDF"
+},
+"https://rbi.org.in/commonman/Upload/Hindi/PressRelease/PDFs/HPR2051HN05022026.pdf": {
+"office": "rbi",
+"sha": "f8dedf2b1bbd660676467166bc590f478359dc5112fa08393caeb89a743dfd7a",
+"file": "74c31950e0.pdf",
+"pages": 1,
+"words": 124,
+"found": 60,
+"share": 0.4838709677419355,
+"verdict": "broken",
+"proof": {
+"word": "प्रावधानों",
+"page": 1,
+"box": [
+70.8,
+350.8,
+40.3,
+10.9
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"प्रेस",
+"रिज़र्व",
+"बैंक",
+"विभाग",
+"कार्यालय",
+"सिंह",
+"मार्ग",
+"फोर्ट",
+"लिमिटेड",
+"द्वारा",
+"महाराष्ट्र",
+"कतिपय"
+],
+"seconds": 11.1
+},
+"https://information.up.gov.in/admin/UploadDocument/CmPress/compressed_25022026123402PN-CM-Vidhan%20Sabha%20Sambodhan-20%20February,%202026.pdf": {
+"office": "up",
+"sha": "055be9b52b4447d44d1c5e366c7258b9062dfe80469f1ca12183df2fe29015e8",
+"file": "a088803ea4.pdf",
+"pages": 17,
+"words": 347,
+"found": 0,
+"share": 0.0,
+"verdict": "broken",
+"proof": {
+"word": "विश्वविद्यालयों",
+"page": 9,
+"box": [
+70.8,
+468.6,
+68.5,
+12.1
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"पत्र",
+"सूचना",
+"शाखा",
+"मुख्यमंत्री",
+"परिसर",
+"एवं",
+"सम्पर्क",
+"विभाग",
+"विधान",
+"सभा",
+"में",
+"वित्तीय"
+],
+"seconds": 17.7
+},
+"https://rbi.org.in/hindi1/Upload/PressReleases/PDFs/HPR1578F039C5FCB4A34E348B83DFE921EDBA7A.PDF": {
+"office": "rbi",
+"sha": "e241feb9f49d849d13a1c8a98fc058b8560c3055a73b2c592fada136111f06cc",
+"file": "e19665155e.pdf",
+"pages": 2,
+"words": 47,
+"found": 19,
+"share": 0.4042553191489362,
+"verdict": "broken",
+"proof": {
+"word": "व्यापारियों",
+"page": 2,
+"box": [
+103.1,
+80.6,
+46.7,
+11.2
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"प्रेस",
+"प्रकाशनी",
+"रिज़र्व",
+"बैंक",
+"विभाग",
+"केंद्रीय",
+"कार्यालय",
+"सिंह",
+"मार्ग",
+"फोर्ट",
+"पूर्ण",
+"परिणाम"
+],
+"seconds": 6.5
+},
+"https://vidhanparishad.up.gov.in/storage/home-important-docs/LpLLzwgvb9vsyozO7kjd79KO445IXFZx48j0KUYt.pdf": {
+"office": "up",
+"sha": "7249d7c5cae3713729307310d00f7629636fd27e548a25601afda47ec4e9b7db",
+"file": "2d04a48289.pdf",
+"pages": 2,
+"words": 100,
+"found": 0,
+"share": 0.0,
+"verdict": "broken",
+"proof": {
+"word": "निम्नलिखित",
+"page": 1,
+"box": [
+138.8,
+419.9,
+43.5,
+10.1
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"विधान",
+"सचिवालय",
+"उत्तर",
+"प्रदेश",
+"संसदीय",
+"अनुभाग",
+"लखनऊ",
+"दिनांक",
+"सितम्बर",
+"अधिसूचना",
+"विविध",
+"सूचनार्थ"
+],
+"seconds": 6.8
+},
+"https://information.up.gov.in": {
+"office": "up",
+"skip": "not a PDF"
+},
+"https://betastate.bihar.gov.in/file_2/FileUpload/2026/Jan/19-Jan-2026/29/DyPage/cc6a95a1-250b-44fd-b430-3e3d41af3e7b.pdf": {
+"office": "bihar",
+"sha": "18f09f05e65c502be586b65bcc383a695203462acf3753228cbf28e4eb27569f",
+"file": "8a296364f6.pdf",
+"pages": 4,
+"words": 90,
+"found": 0,
+"share": 0.0,
+"verdict": "broken",
+"proof": {
+"word": "क्षेत्रीय",
+"page": 3,
+"box": [
+305.9,
+133.3,
+29.1,
+12.4
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"बिहार",
+"सरकार",
+"परिवहन",
+"विभाग",
+"अधिसूचना",
+"पटना",
+"मोटरयान",
+"अधिनियम",
+"संख्या",
+"धारा",
+"द्वारा",
+"प्रदत्त"
+],
+"seconds": 7.6
+},
+"https://information.up.gov.in/admin/UploadDocument/OtherPress/compressed_12022026010905Final%20Hindi%20Budget%202026-27.pdf": {
+"office": "up",
+"sha": "9132a1128d96b2ff4fdefe3852dba19343965b0a1db099f769c2d8cdec713270",
+"file": "f55ec83535.pdf",
+"pages": 25,
+"words": 157,
+"found": 0,
+"share": 0.0,
+"verdict": "broken",
+"proof": {
+"word": "मुख्यमंत्री",
+"page": 13,
+"box": [
+106.6,
+453.6,
+40.6,
+14.4
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"उत्तर",
+"प्रदेश",
+"बजट",
+"प्रमुख",
+"पत्र",
+"सूचना",
+"शाखा",
+"एवं",
+"सम्पर्क",
+"विभाग",
+"काशी",
+"में"
+],
+"seconds": 9.4
+},
+"http://betastate.bihar.gov.in/file_2/FileUpload/2026/Feb/05-Feb-2026/11/DyPage/2ddcb582-cd3f-48aa-ba84-f098d0d4ea19.pdf": {
+"office": "bihar",
+"sha": "2d200fb2f11413f1edbf945d396c34d7e2f5420854a4dc57f137d01652e1fc02",
+"file": "da605748ed.pdf",
+"pages": 2,
+"words": 98,
+"found": 0,
+"share": 0.0,
+"verdict": "broken",
+"proof": {
+"word": "निम्नलिखित",
+"page": 1,
+"box": [
+487.3,
+189.8,
+62.8,
+13.2
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"बिहार",
+"सरकार",
+"प्रशासन",
+"विभाग",
+"अनुच्छेद",
+"द्वारा",
+"प्रदत्त",
+"शक्तियों",
+"प्रयोग",
+"करते",
+"हुए",
+"राज्यपाल"
+],
+"seconds": 8.7
+},
+"https://mptax.mp.gov.in/mpvatweb/download/home/CTI%20(Administration).pdf": {
+"office": "mp",
+"sha": "f76d8a23c97fc0abf059e9aab53b587bdb664370702abb0f77b8b74a38cd052f",
+"file": "4c2bf7eaa2.pdf",
+"pages": 4,
+"words": 131,
+"found": 65,
+"share": 0.4961832061068703,
+"verdict": "broken",
+"proof": {
+"word": "वाणिज्यिक",
+"page": 1,
+"box": [
+262.1,
+57.3,
+48.1,
+10.1
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"मध्यप्रदेश",
+"वाणिज्यिक",
+"विभाग",
+"दिनांक",
+"राज्य",
+"निम्नलिखित",
+"निरीक्षकों",
+"प्रशासकीय",
+"शर्तों",
+"अस्थायी",
+"रूप",
+"सम्मुख"
+],
+"seconds": 6.8
+},
+"https://cpct.mp.gov.in/per/g01/pub/1172/ASM/WebPortal/1/Hindi/PDF/17th_Jan_2026_QP_Shift2.pdf": {
+"office": "mp",
+"sha": "73cfe4bfc288ee7472709276d85a232237c94cec5e94509e6d1be71556769be4",
+"file": "47935f8f42.pdf",
+"pages": 42,
+"words": 143,
+"found": 143,
+"share": 1.0,
+"verdict": "fine",
+"proof": null,
+"missing": [],
+"seconds": 7.4
+},
+"https://betastate.bihar.gov.in/file_2/FileUpload/2026/Jan/29-Jan-2026/11/DyPage/498a9eca-3b9d-4580-bf8c-b7bb71f1b0da.pdf": {
+"office": "bihar",
+"sha": "1c49511a6fab1c2d0d7e55bec0f6c6ec3b1adf4488139bc75696c93dd8af6557",
+"file": "ec5d047c3f.pdf",
+"pages": 23,
+"words": 174,
+"found": 0,
+"share": 0.0,
+"verdict": "broken",
+"proof": {
+"word": "पदाधिकारियों",
+"page": 1,
+"box": [
+445.5,
+303.8,
+69.4,
+10.7
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"दूत",
+"पत्र",
+"संख्या",
+"बिहार",
+"सरकार",
+"प्रशासन",
+"विभाग",
+"प्रेषक",
+"संजय",
+"कुमार",
+"विशेष",
+"सचिव"
+],
+"seconds": 9.2
+},
+"https://rajbhasha.bihar.gov.in/documents/2026/110301102026.pdf": {
+"office": "bihar",
+"sha": "d1b6847a818e762aed1f515698a8e537e31c17c9cf09f7f91614b008b70b44c6",
+"file": "5b755838dc.pdf",
+"pages": 4,
+"words": 221,
+"found": 0,
+"share": 0.0,
+"verdict": "broken",
+"proof": {
+"word": "प्रतियोगिता",
+"page": 1,
+"box": [
+329.5,
+228.1,
+48.1,
+11.2
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"पत्र",
+"खण्ड",
+"बिहार",
+"सरकार",
+"मंत्रिमंडल",
+"सचिवालय",
+"विभाग",
+"राजभाषा",
+"परवेज",
+"आलम",
+"अपर",
+"सेवा"
+],
+"seconds": 14.8
+},
+"https://rajbhasha.bihar.gov.in/documents/2026/23062026-1.pdf": {
+"office": "bihar",
+"sha": "60bbee97b2e8c86b1553945ffc4ad3dd12db2ebad05e3aa10aa550695c0ab9f2",
+"file": "0ae2061a53.pdf",
+"pages": 1,
+"words": 104,
+"found": 0,
+"share": 0.0,
+"verdict": "broken",
+"proof": {
+"word": "सर्वाधिकार",
+"page": 1,
+"box": [
+471.2,
+1062.1,
+91.0,
+23.0
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"बिहार",
+"सरकार",
+"मंत्रिमंडल",
+"सचिवालय",
+"विभाग",
+"सूचना",
+"पत्रिका",
+"लिए",
+"रचनाओं",
+"आमंत्रण",
+"में",
+"हेतु"
+],
+"seconds": 8.5
+},
+"http://betastate.bihar.gov.in/file_2/FileUpload/2026/Feb/23-Feb-2026/11/DyPage/9d5ee563-3f1e-45ce-8923-b4bf99702472.pdf": {
+"office": "bihar",
+"sha": "63b4d0aed21f75495e565ee61c6bdb6d72ea7885c564eb1b4a1057f2b0283a54",
+"file": "ddf2263d92.pdf",
+"pages": 1,
+"words": 54,
+"found": 0,
+"share": 0.0,
+"verdict": "broken",
+"proof": {
+"word": "अंग्रेजी",
+"page": 1,
+"box": [
+306.4,
+260.6,
+33.1,
+13.2
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"बिहार",
+"सरकार",
+"प्रशासन",
+"विभाग",
+"शुद्धि",
+"पत्र",
+"उच्च",
+"पटना",
+"दिनांक",
+"द्वारा",
+"संसूचित",
+"अनुशंसा"
+],
+"seconds": 5.7
+},
+"http://mp.gov.in/rti": {
+"office": "mp",
+"skip": "no download (28)"
+},
+"https://rajbhasha.bihar.gov.in/documents/2026/patrika40ank4.pdf": {
+"office": "bihar",
+"sha": "23b50897d7eba3f7c621eb66cb7bcc5e242b3afc0690b615a812332243a6a976",
+"file": "86674f7308.pdf",
+"pages": 1,
+"words": 100,
+"found": 0,
+"share": 0.0,
+"verdict": "broken",
+"proof": {
+"word": "सर्वाधिकार",
+"page": 1,
+"box": [
+251.7,
+553.5,
+48.1,
+12.1
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"बिहार",
+"सरकार",
+"सचिवालय",
+"विभाग",
+"राजभाषा",
+"सूचना",
+"पत्रिका",
+"लिए",
+"रचनाओं",
+"त्रैमासिकी",
+"सत्यनारायण",
+"विशेषांक"
+],
+"seconds": 6.1
+},
+"https://mptax.mp.gov.in/mpvatweb/download/home/AC%20to%20DC%20Order-1%206-11-2026.pdf": {
+"office": "mp",
+"sha": "e031a6453fa590f87a1769cf0f3958eb53281c2c4d9bbe923f519b518cc376a8",
+"file": "8562d0c504.pdf",
+"pages": 3,
+"words": 158,
+"found": 59,
+"share": 0.37341772151898733,
+"verdict": "broken",
+"proof": {
+"word": "मुख्यमंत्री",
+"page": 2,
+"box": [
+325.7,
+337.0,
+42.9,
+15.6
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"मध्यप्रदेश",
+"वाणिज्यिक",
+"विभाग",
+"क्रमांक",
+"राज्य",
+"द्वारा",
+"वर्ष",
+"संदर्भ",
+"में",
+"दिनांक",
+"सम्पन्न",
+"विभागीय"
+],
+"seconds": 7.2
+},
+"http://betastate.bihar.gov.in/file_2/FileUpload/2026/Feb/23-Feb-2026/11/DyPage/cbfed3ef-77bc-41f1-b6a6-d3fdd9abb881.pdf": {
+"office": "bihar",
+"sha": "03dab968b0749ca0ae3dc9472111aaf7e3d3959afbe504c8487528cdd7cb7209",
+"file": "00e4ac2fb8.pdf",
+"pages": 1,
+"words": 53,
+"found": 0,
+"share": 0.0,
+"verdict": "broken",
+"proof": {
+"word": "मंत्रिमंडल",
+"page": 1,
+"box": [
+499.4,
+467.4,
+44.9,
+12.1
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"बिहार",
+"सरकार",
+"प्रशासन",
+"विभाग",
+"उच्च",
+"पटना",
+"दिनांक",
+"संसूचित",
+"अनुशंसा",
+"आलोक",
+"में",
+"अधिसूचना"
+],
+"seconds": 5.9
+},
+"https://rajbhasha.bihar.gov.in/documents/2026/70815072026_Application_Form.pdf": {
+"office": "bihar",
+"sha": "7218bf62fd0614d8a6e3ce936a76a3635ed959e1a7ec4eb6d193d9914f889b24",
+"file": "74dbb61109.pdf",
+"pages": 3,
+"words": 150,
+"found": 0,
+"share": 0.0,
+"verdict": "broken",
+"proof": {
+"word": "परीक्षाओं",
+"page": 1,
+"box": [
+144.6,
+470.6,
+45.5,
+11.8
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"सरकार",
+"सचिवालय",
+"विभाग",
+"विज्ञापन",
+"एवं",
+"परीक्षा",
+"तथा",
+"निम्नलिखित",
+"प्रकाशित",
+"जाती",
+"हैं",
+"बिहार"
+],
+"seconds": 19.9
+},
+"https://home.bihar.gov.in/CMS/transfer.aspx": {
+"office": "bihar",
+"skip": "not a PDF"
+},
+"http://onlinedbtagriservice.bihar.gov.in/QRCODE/departmentletter.aspx?lettertpye=6": {
+"office": "bihar",
+"skip": "not a PDF"
+},
+"https://egazette.bihar.gov.in": {
+"office": "bihar",
+"skip": "not a PDF"
+},
+"https://bpsc.bihar.gov.in/hi": {
+"office": "bihar",
+"skip": "not a PDF"
+},
+"https://vidhansabha.bihar.gov.in/tender.html": {
+"office": "bihar",
+"skip": "not a PDF"
+},
+"http://food.mp.gov.in/en/acts-rules-and-orders-related-to-the-department": {
+"office": "mp",
+"skip": "no download (28)"
+},
+"https://dlrs.bihar.gov.in/Notice_v2.aspx": {
+"office": "bihar",
+"skip": "not a PDF"
+},
+"https://bssc.bihar.gov.in/Lettters.htm": {
+"office": "bihar",
+"skip": "no download (52)"
+},
+"https://sec.bihar.gov.in/InstructionLetterReportNP.aspx": {
+"office": "bihar",
+"skip": "not a PDF"
+},
+"https://betastate.bihar.gov.in/file_2/FileUpload/2026/Jan/06-Jan-2026/11/DyPage/7ddcda10-f476-4d9b-a2c4-df6be2838d4c.pdf": {
+"office": "bihar",
+"sha": "68ae2cd3a6b50a11b5ee9ba623f348a8facfee218d896defd3c5b8f1cf7a4c1a",
+"file": "a0d9714058.pdf",
+"pages": 12,
+"words": 125,
+"found": 0,
+"share": 0.0,
+"verdict": "broken",
+"proof": {
+"word": "प्रावधानों",
+"page": 7,
+"box": [
+403.8,
+485.0,
+41.2,
+11.5
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"सरकार",
+"शक्ति",
+"मंत्रालय",
+"संसाधन",
+"नदी",
+"गंगा",
+"संरक्षण",
+"विभाग",
+"किसी",
+"प्राप्त",
+"विश्वविद्यालय",
+"साथ"
+],
+"seconds": 15.6
+},
+"http://health.mp.gov.in/en/regarding-the-creation-of-state-public-information-officer-and-first-appellate-officer-vide-no-186-dt-8-2-16": {
+"office": "mp",
+"skip": "no download (28)"
+},
+"https://udh.rajasthan.gov.in/content/dam/raj/udh/udh%20department/pdf/Orders%20and%20Circulars/17%20Apr%202026.pdf": {
+"office": "rajasthan",
+"sha": "0639941718b452983659595e860a2bc31ce69f75cde8dc6fdc00a391db61f34a",
+"file": "1750f90c65.pdf",
+"pages": 1,
+"words": 87,
+"found": 0,
+"share": 0.0,
+"verdict": "broken",
+"proof": {
+"word": "निम्नलिखित",
+"page": 1,
+"box": [
+79.8,
+428.8,
+50.7,
+11.2
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"राजस्थान",
+"सरकार",
+"नगरीय",
+"विकास",
+"आवासन",
+"एवं",
+"शासन",
+"विभाग",
+"क्रमांक",
+"जयपुर",
+"दिनांक",
+"आदेश"
+],
+"seconds": 13.1
+},
+"https://mptesde.mp.gov.in/index.php/orders-notices/other-department": {
+"office": "mp",
+"skip": "not a PDF"
+},
+"https://education.rajasthan.gov.in/order/detail/951/0/242744": {
+"office": "rajasthan",
+"skip": "not a PDF"
+},
+"https://ard.rajasthan.gov.in/content/raj/ard/en/orders-circulars.html": {
+"office": "rajasthan",
+"skip": "not a PDF"
+},
+"https://udh.rajasthan.gov.in/content/dam/raj/udh/udh%20department/pdf/Orders%20and%20Circulars/Adobe%20Scan%201%20Jan%202026.pdf": {
+"office": "rajasthan",
+"sha": "2b503327a6ecdaef86d3118cd2a27c365bc361bdd955ccc7b63012590d5ab61c",
+"file": "8ec674a2f6.pdf",
+"pages": 1,
+"words": 112,
+"found": 0,
+"share": 0.0,
+"verdict": "broken",
+"proof": {
+"word": "कार्यवाही",
+"page": 1,
+"box": [
+144.6,
+179.4,
+32.3,
+10.7
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"राजस्थान",
+"सरकार",
+"विभाग",
+"क्रमांक",
+"जयपुर",
+"दिनांक",
+"जिला",
+"ग्रामीण",
+"क्षेत्र",
+"राजस्व",
+"ग्रामों",
+"नगरीय"
+],
+"seconds": 12.8
+},
+"https://hte.rajasthan.gov.in/oldhte/hteCircular/SENIOR%20ORDER%20HINDI.pdf": {
+"office": "rajasthan",
+"skip": "not a PDF"
+},
+"https://sec.rajasthan.gov.in/AllNotificationsNew.aspx": {
+"office": "rajasthan",
+"skip": "not a PDF"
+},
+"https://udh.rajasthan.gov.in/content/raj/udh/udh-department/en/new-orders-and-circulars.html?:~:text=S.No._%E0%A4%95%E0%A4%B0%E0%A4%A8%E0%A5%87%20%E0%A4%B9%E0%A5%87%E0%A4%A4%E0%A5%81%20%E0%A4%B8%E0%A4%AE%E0%A4%BF%E0%A4%A4%E0%A4%BF%20%E0%A4%95%E0%A4%BE%20%E0%A4%97%E0%A4%A0%E0%A4%A8%E0%A5%A4": {
+"office": "rajasthan",
+"skip": "not a PDF"
+},
+"http://sje.rajasthan.gov.in/Default.aspx?PageID=129": {
+"office": "rajasthan",
+"skip": "not a PDF"
+},
+"https://dipr.rajasthan.gov.in": {
+"office": "rajasthan",
+"skip": "not a PDF"
+},
+"http://gad.mp.gov.in/rtiguidelines.htm": {
+"office": "mp",
+"skip": "no download (28)"
+},
+"https://mptax.mp.gov.in/mpvatweb/download/home/CTO%20to%20AC%20Order-1%2013-11-2026.pdf": {
+"office": "mp",
+"sha": "899c81054d649201ee157077f62e40402a73948d79577ba19215b398ea3cb703",
+"file": "06d784268c.pdf",
+"pages": 6,
+"words": 167,
+"found": 57,
+"share": 0.3413173652694611,
+"verdict": "broken",
+"proof": {
+"word": "अधिकारियों",
+"page": 1,
+"box": [
+174.8,
+207.4,
+54.7,
+12.4
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"मध्यप्रदेश",
+"वाणिज्यिक",
+"विभाग",
+"नवम्बर",
+"राज्य",
+"द्वारा",
+"अधिकारी",
+"वर्ष",
+"संदर्भ",
+"में",
+"दिनांक",
+"सम्पन्न"
+],
+"seconds": 9.8
+},
+"https://rajeduboard.rajasthan.gov.in/offorders/SENIORITY2026_134.PDF": {
+"office": "rajasthan",
+"sha": "0a72b81fd97039b693fe9fbec9b9891949b19dd2010977e6c9c02c63e21f5876",
+"file": "dc622dff46.pdf",
+"pages": 2,
+"words": 170,
+"found": 0,
+"share": 0.0,
+"verdict": "no text at all",
+"proof": {
+"word": "निम्नानुसार",
+"page": 1,
+"box": [
+400.0,
+177.1,
+40.9,
+11.2
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"शिक्षा",
+"बोर्ड",
+"राजस्थान",
+"अजमेर",
+"कार्यालय",
+"आदेश",
+"क्रमांक",
+"दिनांक",
+"माननीय",
+"उच्च",
+"जयपुर",
+"में"
+],
+"seconds": 19.8
+},
+"https://mp.gov.in": {
+"office": "mp",
+"skip": "not a PDF"
+},
+"https://education.rajasthan.gov.in": {
+"office": "rajasthan",
+"skip": "not a PDF"
+},
+"https://education.rajasthan.gov.in/order/detail/951/0/240271": {
+"office": "rajasthan",
+"skip": "not a PDF"
+},
+"https://mptax.mp.gov.in/mpvatweb/download/home/AC%20to%20DC%20Order-2%206-11-2026.pdf": {
+"office": "mp",
+"sha": "dda4bcf0e7b348a7a88e7de43737cc3bcdfc020fb547465de4d06ab88248be90",
+"file": "5e4c32c2c3.pdf",
+"pages": 3,
+"words": 168,
+"found": 61,
+"share": 0.36309523809523814,
+"verdict": "broken",
+"proof": {
+"word": "मुख्यमंत्री",
+"page": 2,
+"box": [
+325.7,
+478.7,
+42.9,
+15.6
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"मध्यप्रदेश",
+"वाणिज्यिक",
+"विभाग",
+"क्रमांक",
+"राज्य",
+"द्वारा",
+"वर्ष",
+"संदर्भ",
+"में",
+"दिनांक",
+"सम्पन्न",
+"विभागीय"
+],
+"seconds": 9.0
+},
+"https://hte.rajasthan.gov.in/Website/DepartmentOfCollegeEducation/CONTENTFILES/Schemes%20publicity%20order%20year%20of%202025-26_1760616850605.pdf": {
+"office": "rajasthan",
+"sha": "7a556ae0a9598a73489ce87c29ca3baac935056fa5b837346da26f8088b83e55",
+"file": "2754f7fb09.pdf",
+"pages": 3,
+"words": 179,
+"found": 0,
+"share": 0.0,
+"verdict": "broken",
+"proof": {
+"word": "विद्यार्थियों",
+"page": 3,
+"box": [
+163.6,
+138.5,
+37.4,
+9.5
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"सरकार",
+"राजस्थान",
+"जयपुर",
+"कॉलेज",
+"शिक्षा",
+"लेखा",
+"विविध",
+"प्राचार्य",
+"वित्त",
+"निजी",
+"विश्वविद्यालय",
+"राजकीय"
+],
+"seconds": 12.0
+},
+"http://des.mp.gov.in/hi-in/legislative-fund-scheme": {
+"office": "mp",
+"skip": "no download (28)"
+},
+"https://sws.invest.mp.gov.in/for-investor/Intention-to-Invest": {
+"office": "mp",
+"skip": "not a PDF"
+},
+"https://labour.rajasthan.gov.in/Notification.aspx": {
+"office": "rajasthan",
+"skip": "no download (28)"
+},
+"https://hte.rajasthan.gov.in/Website/DepartmentOfCollegeEducation/CONTENTFILES/b67601fa-9526-48ed-8d3b-5877d8505391.pdf": {
+"office": "rajasthan",
+"sha": "b93541b36ff359ae3c2ca1678e93d600faa04febd8af00951ccbe6deee8dff56",
+"file": "00238104de.pdf",
+"pages": 1,
+"words": 99,
+"found": 0,
+"share": 0.0,
+"verdict": "broken",
+"proof": {
+"word": "निम्नानुसार",
+"page": 1,
+"box": [
+293.8,
+398.0,
+47.2,
+13.5
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"कॉलेज",
+"शिक्षा",
+"राजस्थान",
+"जयपुर",
+"संकुल",
+"फोन",
+"क्रमांक",
+"दिनांक",
+"प्राचार्य",
+"राजकीय",
+"महाविद्यालय",
+"सहायक"
+],
+"seconds": 20.3
+},
+"https://esb.mp.gov.in/rulebooks/RB_2026/MSPSTET_2026_RuleBookforTeachers_17082026.pdf": {
+"office": "mp",
+"sha": "92bce397a9c1720b4b70974c91003cc87c34392b6a012fcc11b449840b4d31f1",
+"file": "4e8627de6f.pdf",
+"pages": 45,
+"words": 176,
+"found": 64,
+"share": 0.36363636363636365,
+"verdict": "broken",
+"proof": {
+"word": "परीक्षार्थी",
+"page": 1,
+"box": [
+434.9,
+622.1,
+29.7,
+8.4
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"मध्यप्रदेश",
+"कर्मचारी",
+"मण्डल",
+"चिनार",
+"पार्क",
+"ईस्ट",
+"सिविल",
+"पारित",
+"दिनांक",
+"सितंबर",
+"प्राथमिक",
+"कक्षाओं"
+],
+"seconds": 21.8
+},
+"https://pam.mp.gov.in/gadget-notification": {
+"office": "mp",
+"skip": "not a PDF"
+},
+"https://mpctab.mp.gov.in/holidays": {
+"office": "mp",
+"skip": "not a PDF"
+},
+"https://hte.rajasthan.gov.in/Website/DepartmentOfCollegeEducation/CONTENTFILES/Hindi_16602718.pdf": {
+"office": "rajasthan",
+"sha": "17a2d90d0d42693304e438ba8224dc58b1772d9c898a33b89d8a32274a077a42",
+"file": "cef8c450fc.pdf",
+"pages": 4,
+"words": 213,
+"found": 0,
+"share": 0.0,
+"verdict": "broken",
+"proof": {
+"word": "अभ्यर्थियों",
+"page": 1,
+"box": [
+379.3,
+151.8,
+37.7,
+10.1
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"राजस्थान",
+"सरकार",
+"शिक्षा",
+"विभाग",
+"कॉलेज",
+"जयपुर",
+"लोक",
+"सेवा",
+"आयोग",
+"निम्नलिखित",
+"अभ्यर्थियों",
+"सहायक"
+],
+"seconds": 25.5
+},
+"http://jdaservice.rajasthan.gov.in/PDF/Vigyapati/b82f6a2b-9f6a-4fd7-9274-b036f1eb5fae_eSigned.pdf": {
+"office": "rajasthan",
+"sha": "8443e2481df3593eec2a6232a52b261977957126f49b074f3f4fe37a50191d4a",
+"file": "23141e652d.pdf",
+"pages": 2,
+"words": 96,
+"found": 1,
+"share": 0.01041666666666663,
+"verdict": "broken",
+"proof": {
+"word": "नियमानुसार",
+"page": 1,
+"box": [
+241.9,
+694.9,
+48.7,
+12.4
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"जयपुर",
+"विकास",
+"प्राधिकरण",
+"रामकिशोर",
+"व्यास",
+"भवन",
+"सर्किल",
+"जवाहर",
+"लाल",
+"नेहरू",
+"मार्ग",
+"क्रमांक"
+],
+"seconds": 10.4
+},
+"https://sipf.rajasthan.gov.in/Orders/sop_AFS%20MPBY.pdf": {
+"office": "rajasthan",
+"skip": "not a PDF"
+},
+"http://tad.rajasthan.gov.in/content/raj/tad/hi/order-circuler.html": {
+"office": "rajasthan",
+"skip": "not a PDF"
+},
+"https://rajkaj.rajasthan.gov.in": {
+"office": "rajasthan",
+"skip": "not a PDF"
+},
+"https://ric.rajasthan.gov.in/writereaddata/PressRelease/PDFs/08122025163647PMNEWS2.pdf": {
+"office": "rajasthan",
+"sha": "96f41f02320800412fdaa075e035d7402d66ab170496551923e023cb85ab53fb",
+"file": "4cecd7c40c.pdf",
+"pages": 1,
+"words": 68,
+"found": 68,
+"share": 1.0,
+"verdict": "fine",
+"proof": null,
+"missing": [],
+"seconds": 7.2
+},
+"http://food.mp.gov.in/en/target-public-distribution-system-control-order-2015": {
+"office": "mp",
+"skip": "no download (28)"
+},
+"https://shajapur.mp.gov.in": {
+"office": "mp",
+"skip": "not a PDF"
+},
+"https://rpsc.rajasthan.gov.in/Static/Syllabus/09D85E5F-EEE1-4246-A215-A45CCCB0B5E0.pdf": {
+"office": "rajasthan",
+"sha": "510406dd5ffc5cb5ec7eb4801c34b966ec22b3abdc02dce188ebf4d32c772217",
+"file": "cbc880bd88.pdf",
+"pages": 6,
+"words": 38,
+"found": 0,
+"share": 0.0,
+"verdict": "broken",
+"proof": {
+"word": "सम्बन्धित",
+"page": 4,
+"box": [
+173.7,
+374.4,
+39.5,
+10.4
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"विच्छेद",
+"सामासिक",
+"पदों",
+"रचना",
+"उपसर्ग",
+"प्रत्यय",
+"पर्यायवाची",
+"विपरीतार्थ",
+"विलोम",
+"शब्द",
+"युग्म",
+"संज्ञा"
+],
+"seconds": 7.0
+},
+"https://doitc.rajasthan.gov.in/Files/DOITCWEB/WriteReadData/TendersOrders/202612171714582782996CorrigendumUrban1797507380723.pdf": {
+"office": "rajasthan",
+"sha": "09c0df58b139035b6472c8c92ba53e0fa25037cd242ecba2d3272172073fe87e",
+"file": "aab44ff8f8.pdf",
+"pages": 1,
+"words": 0,
+"found": 0,
+"share": null,
+"verdict": "too little Hindi read",
+"proof": null,
+"missing": [],
+"seconds": 7.0
+},
+"https://rajeduboard.rajasthan.gov.in/anudeshika-etc/U11_2026.pdf": {
+"office": "rajasthan",
+"sha": "19cd01c3ac2aa1d33db736f217928513210f72518cc8b0fe5e299d76e8dcd4ed",
+"file": "e730fad81e.pdf",
+"pages": 118,
+"words": 61,
+"found": 0,
+"share": 0.0,
+"verdict": "broken",
+"proof": {
+"word": "व्यावहारिक",
+"page": 1,
+"box": [
+265.5,
+224.9,
+49.5,
+11.5
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"माध्यमिक",
+"शिक्षा",
+"बोर्ड",
+"राजस्थान",
+"अजमेर",
+"अनिवार्य",
+"विषय",
+"कोड",
+"कक्षा",
+"समय",
+"घंटे",
+"पूर्णाक"
+],
+"seconds": 8.0
+},
+"https://ubse.uk.gov.in/document/hindi-2026": {
+"office": "uk",
+"skip": "not a PDF"
+},
+"https://rojgar.uk.gov.in/hi/%E0%A4%A6%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%B5%E0%A5%87%E0%A4%9C%E0%A4%BC": {
+"office": "uk",
+"skip": "not a PDF"
+},
+"https://rojgar.uk.gov.in/hi/document/%E0%A4%85%E0%A4%A7%E0%A4%BF%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80-%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%BE%E0%A4%A8%E0%A4%BE%E0%A4%82%E0%A4%A4%E0%A4%B0%E0%A4%A3-%E0%A4%86%E0%A4%A6%E0%A5%87%E0%A4%B6": {
+"office": "uk",
+"skip": "not a PDF"
+},
+"https://ekosh.uk.gov.in/hi/document-category/%E0%A4%B8%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80-%E0%A4%86%E0%A4%A6%E0%A5%87%E0%A4%B6": {
+"office": "uk",
+"skip": "not a PDF"
+},
+"https://ctt.uk.gov.in/hi/e0-a4-95-e0-a4-be-e0-a4-b0-e0-a5-8d-e0-a4-af-e0-a4-be-e0-a4-b2-e0-a4-af-e0-a4-9c-e0-a5-8d-e0-a4-9e-e0-a4-be-e0-a4-aa-e0-a4-a8-e0-a4-86-e0-a4-a6-e0-a5-87-e0-a4-b6": {
+"office": "uk",
+"skip": "not a PDF"
+},
+"https://rojgar.uk.gov.in/hi/%E0%A4%86%E0%A4%B0%E0%A4%9F%E0%A5%80%E0%A4%86%E0%A4%88-%E0%A4%A6%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%B5%E0%A5%87%E0%A4%9C%E0%A4%BC": {
+"office": "uk",
+"skip": "not a PDF"
+},
+"https://bor.uk.gov.in/hi/%E0%A4%A6%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%B5%E0%A5%87%E0%A4%9C%E0%A4%BC": {
+"office": "uk",
+"skip": "not a PDF"
+},
+"https://sssc.uk.gov.in/document/%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A4%B0%E0%A4%BE%E0%A4%96%E0%A4%A3%E0%A5%8D%E0%A4%A1-%E0%A4%95%E0%A5%87-%E0%A4%B5%E0%A4%BF%E0%A4%AD%E0%A4%BF%E0%A4%A8%E0%A5%8D%E0%A4%A8-%E0%A4%B5%E0%A4%BF-2": {
+"office": "uk",
+"skip": "not a PDF"
+},
+"http://ayush.mp.gov.in/hi": {
+"office": "mp",
+"skip": "no download (28)"
+},
+"https://fcs.uk.gov.in/hi/document-category/%E0%A4%B8%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80-%E0%A4%86%E0%A4%A6%E0%A5%87%E0%A4%B6/page/3": {
+"office": "uk",
+"skip": "not a PDF"
+},
+"https://ekosh.uk.gov.in/hi/%E0%A4%A6%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%B5%E0%A5%87%E0%A4%9C%E0%A4%BC/page/1": {
+"office": "uk",
+"skip": "not a PDF"
+},
+"https://rojgar.uk.gov.in/hi/document/%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A7%E0%A4%BE%E0%A4%A8-%E0%A4%B8%E0%A4%B9%E0%A4%BE%E0%A4%AF%E0%A4%95-%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%BE%E0%A4%A8%E0%A4%BE%E0%A4%82%E0%A4%A4%E0%A4%B0%E0%A4%A3-3": {
+"office": "uk",
+"skip": "not a PDF"
+},
+"https://ahd.uk.gov.in/hi/document-category/%E0%A4%B8%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80-%E0%A4%86%E0%A4%A6%E0%A5%87%E0%A4%B6": {
+"office": "uk",
+"skip": "not a PDF"
+},
+"https://rojgar.uk.gov.in/hi/document/%E0%A4%85%E0%A4%A8%E0%A5%8D%E0%A4%B5%E0%A5%87%E0%A4%B7%E0%A4%95-%E0%A4%B8%E0%A4%B9-%E0%A4%B8%E0%A4%82%E0%A4%97%E0%A4%A3%E0%A4%95-%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%BE%E0%A4%A8%E0%A4%BE%E0%A4%82": {
+"office": "uk",
+"skip": "not a PDF"
+},
+"https://rojgar.uk.gov.in/hi/document/%E0%A4%95%E0%A4%A8%E0%A4%BF%E0%A4%B7%E0%A5%8D%E0%A4%A0-%E0%A4%B8%E0%A4%B9%E0%A4%BE%E0%A4%AF%E0%A4%95-%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%BE%E0%A4%A8%E0%A4%BE%E0%A4%82%E0%A4%A4%E0%A4%B0%E0%A4%A3-2": {
+"office": "uk",
+"skip": "not a PDF"
+},
+"https://rojgar.uk.gov.in/hi/document/%E0%A4%B5%E0%A4%B0%E0%A4%BF%E0%A4%B7%E0%A5%8D%E0%A4%A0-%E0%A4%B8%E0%A4%B9%E0%A4%BE%E0%A4%AF%E0%A4%95-%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%BE%E0%A4%A8%E0%A4%BE%E0%A4%82%E0%A4%A4%E0%A4%B0%E0%A4%A3-2": {
+"office": "uk",
+"skip": "not a PDF"
+},
+"https://rojgar.uk.gov.in/hi/document/%E0%A4%B5%E0%A4%B0%E0%A4%BF%E0%A4%B7%E0%A5%8D%E0%A4%A0-%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%B6%E0%A4%BE%E0%A4%B8%E0%A4%A8%E0%A4%BF%E0%A4%95-%E0%A4%85%E0%A4%A7%E0%A4%BF%E0%A4%95%E0%A4%BE%E0%A4%B0-5": {
+"office": "uk",
+"skip": "not a PDF"
+},
+"https://he.uk.gov.in/hi/document-category/%E0%A4%B8%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80-%E0%A4%86%E0%A4%A6%E0%A5%87%E0%A4%B6": {
+"office": "uk",
+"skip": "not a PDF"
+},
+"https://silk.uk.gov.in/hi/%E0%A4%A6%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%B5%E0%A5%87%E0%A4%9C%E0%A4%BC": {
+"office": "uk",
+"skip": "not a PDF"
+},
+"https://ukrd.uk.gov.in/hi/document-category/%E0%A4%B8%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80-%E0%A4%86%E0%A4%A6%E0%A5%87%E0%A4%B6": {
+"office": "uk",
+"skip": "not a PDF"
+},
+"https://ubs.uk.gov.in/documents": {
+"office": "uk",
+"skip": "not a PDF"
+},
+"https://des.uk.gov.in/hi/document-category/%E0%A4%B8%E0%A4%82%E0%A4%B0%E0%A4%9A%E0%A4%A8%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%AE%E0%A4%95-%E0%A4%85%E0%A4%A8%E0%A5%81%E0%A4%AA%E0%A4%BE%E0%A4%A4-%E0%A4%94%E0%A4%B0-%E0%A4%A4%E0%A4%95%E0%A4%A8": {
+"office": "uk",
+"skip": "not a PDF"
+},
+"https://he.uk.gov.in/azim-premji-scholarship-for-girls": {
+"office": "uk",
+"skip": "not a PDF"
+},
+"https://ucc.uk.gov.in/government-orders": {
+"office": "uk",
+"skip": "not a PDF"
+},
+"https://bor.uk.gov.in/hi/document-category/%E0%A4%9C%E0%A4%BE%E0%A4%93-%E0%A4%94%E0%A4%B0-%E0%A4%85%E0%A4%A7%E0%A4%BF%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%AE/page/9": {
+"office": "uk",
+"skip": "not a PDF"
+},
+"https://sssc.uk.gov.in/document/%E0%A4%AA%E0%A4%A6%E0%A4%A8%E0%A4%BE%E0%A4%AE-%E0%A4%AA%E0%A4%B6%E0%A5%81%E0%A4%A7%E0%A4%A8-%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%B8%E0%A4%BE%E0%A4%B0-%E0%A4%85%E0%A4%A7%E0%A4%BF%E0%A4%95%E0%A4%BE": {
+"office": "uk",
+"skip": "not a PDF"
+},
+"https://fcs.uk.gov.in/hi/%E0%A4%A6%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%B5%E0%A5%87%E0%A4%9C%E0%A4%BC/page/6": {
+"office": "uk",
+"skip": "not a PDF"
+},
+"http://mppcb.mp.gov.in/proc/Estt.aspx": {
+"office": "mp",
+"skip": "no download (28)"
+},
+"https://esb.mp.gov.in/results/RESULT_18/MST_RES18/Key_comm_reports/Hindi.pdf": {
+"office": "mp",
+"skip": "not a PDF"
+},
+"https://uerc.uk.gov.in/document-category/miscellaneous-orders-2026": {
+"office": "uk",
+"skip": "not a PDF"
+},
+"https://ubs.uk.gov.in/%E0%A4%B5%E0%A4%BF%E0%A4%AD%E0%A4%BE%E0%A4%97-%E0%A4%95%E0%A5%87-%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87-%E0%A4%AE%E0%A5%87%E0%A4%82": {
+"office": "uk",
+"skip": "not a PDF"
+},
+"https://ekosh.uk.gov.in/hi/document-category/7%E0%A4%B5%E0%A4%BE%E0%A4%82-%E0%A4%B5%E0%A5%87%E0%A4%A4%E0%A4%A8-%E0%A4%B8%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80-%E0%A4%86%E0%A4%A6%E0%A5%87%E0%A4%B6": {
+"office": "uk",
+"skip": "not a PDF"
+},
+"https://sssc.uk.gov.in": {
+"office": "uk",
+"skip": "not a PDF"
+},
+"https://ahd.uk.gov.in/documents/page/3": {
+"office": "uk",
+"skip": "not a PDF"
+},
+"https://swajal.uk.gov.in/hi/document-category/%E0%A4%B8%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80-%E0%A4%86%E0%A4%A6%E0%A5%87%E0%A4%B6": {
+"office": "uk",
+"skip": "not a PDF"
+},
+"https://sws.invest.mp.gov.in/strapi/uploads/bfb6f242_8681_4287_bffc_b10d371a77f1_compressed_c9a1898a10.pdf": {
+"office": "mp",
+"sha": "6439837d65bf1e09ef076ff13bb8e266810761c6781d977e9db2f066ef535978",
+"file": "926b4a9ac3.pdf",
+"pages": 19,
+"words": 0,
+"found": 0,
+"share": null,
+"verdict": "too little Hindi read",
+"proof": null,
+"missing": [],
+"seconds": 9.2
+},
+"https://ukpst.uk.gov.in/document-category/daily-cause-list/page/34": {
+"office": "uk",
+"skip": "not a PDF"
+},
+"https://pwd.uk.gov.in/documents/page/111": {
+"office": "uk",
+"skip": "not a PDF"
+},
+"https://budget.uk.gov.in/documents/page/4": {
+"office": "uk",
+"skip": "not a PDF"
+},
+"https://startup.mp.gov.in/uploads/media/Startup_Policy_2022_Amended_Booklet_Hindi.pdf": {
+"office": "mp",
+"sha": "dc746d2845ded3905df895adf7f7f77892e19fe0f41cfce271ab1cfe6a788d6c",
+"file": "6556a0d785.pdf",
+"pages": 33,
+"words": 74,
+"found": 29,
+"share": 0.3918918918918919,
+"verdict": "broken",
+"proof": {
+"word": "प्रावधान",
+"page": 17,
+"box": [
+447.3,
+177.1,
+37.2,
+8.6
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"एवं",
+"योजना",
+"सूक्ष्म",
+"रूपए",
+"अधिक",
+"शासकीय",
+"निविदा",
+"संबंधित",
+"विभाग",
+"यदि",
+"उचित",
+"उपार्जन"
+],
+"seconds": 7.2
+},
+"https://ucc.uk.gov.in/server/file/uploads/shared-files/ucc-rules-2025-hin.pdf": {
+"office": "uk",
+"sha": "6715c7cb77b6c02953ac7051c82f5f2e6f234a3b7f04090f91bc3ec3dd886163",
+"file": "de294c49b4.pdf",
+"pages": 173,
+"words": 104,
+"found": 0,
+"share": 0.0,
+"verdict": "broken",
+"proof": {
+"word": "उत्तराखण्ड",
+"page": 1,
+"box": [
+278.5,
+111.7,
+49.0,
+8.6
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"उत्तराखण्ड",
+"शासन",
+"दिनांक",
+"अधिसूचना",
+"राज्यपाल",
+"समान",
+"नागरिक",
+"संहिता",
+"नियमावली",
+"नियम",
+"उपनियम",
+"द्वारा"
+],
+"seconds": 7.9
+},
+"https://uerc.uk.gov.in/document-category/2023-en": {
+"office": "uk",
+"skip": "not a PDF"
+},
+"https://invest.mp.gov.in/wp-content/uploads/2025/02/Logistic-Policy_digital.pdf": {
+"office": "mp",
+"sha": "53729b4b22e0e142392a6a3ca740e6baaa8291a42185311b6cc5b492376981d6",
+"file": "4342e6d07c.pdf",
+"pages": 40,
+"words": 0,
+"found": 0,
+"share": null,
+"verdict": "too little Hindi read",
+"proof": null,
+"missing": [],
+"seconds": 3.8
+},
+"https://ekosh.uk.gov.in/government-orders/page/3": {
+"office": "uk",
+"skip": "not a PDF"
+},
+"https://invest.mp.gov.in/SWS/download_file/vuaiySjX_7UTcOfk1Jf0y_UfEnZay0ECSVF9brsAeaWZI6FnAbCQbRlbgQiyludiuxCeIHeBiz_t1TY2Y37-ZmIBFmQiNi640Q7SMmcWIbUoP9GvXVNucQsgsYgrcYn6": {
+"office": "mp",
+"sha": "256ddc5fe7b9310930f8c21eed6c895c23a6fe3c00286f3464666c8b63287b48",
+"file": "8539ed51ef.pdf",
+"pages": 1,
+"words": 0,
+"found": 0,
+"share": null,
+"verdict": "too little Hindi read",
+"proof": null,
+"missing": [],
+"seconds": 2.9
+},
+"http://highereducation.mp.gov.in/en/node/3885": {
+"office": "mp",
+"skip": "no download (28)"
+},
+"https://invest.mp.gov.in/EoDB_doc/act-and-rules-doc/Acts/the_madhya_pradesh_shops__establishments_act_1958.pdf": {
+"office": "mp",
+"sha": "d369b77e7525ef7a6ea100055f4f0442b031598e5ab48cd8a2d5dac065abce91",
+"file": "7a92e619bf.pdf",
+"pages": 40,
+"words": 0,
+"found": 0,
+"share": null,
+"verdict": "too little Hindi read",
+"proof": null,
+"missing": [],
+"seconds": 5.1
+},
+"https://mppsc.mp.gov.in/uploads/syllabus/hindi.pdf": {
+"office": "mp",
+"sha": "765c573a4c31ca58d239f13d4d97a98b0a4c2ccaac8224634985833432820e15",
+"file": "0e2ea0983c.pdf",
+"pages": 12,
+"words": 166,
+"found": 0,
+"share": 0.0,
+"verdict": "broken",
+"proof": {
+"word": "राष्ट्रीय",
+"page": 1,
+"box": [
+242.8,
+210.5,
+33.4,
+14.4
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"मध्यप्रदेश",
+"लोक",
+"सेवा",
+"आयोग",
+"परीक्षा",
+"प्रथम",
+"प्रश्न",
+"पत्र",
+"राष्ट्रीय",
+"एवं",
+"स्तर",
+"ज्ञान"
+],
+"seconds": 7.5
+},
+"https://invest.mp.gov.in/previous-portal/wp-content/uploads/2025/02/MSME-Development-Policy-2025.pdf": {
+"office": "mp",
+"skip": "over 10 MB"
+},
+"http://highereducation.mp.gov.in/en/node/3776": {
+"office": "mp",
+"skip": "no download (28)"
+},
+"http://highereducation.mp.gov.in/en/node/3856": {
+"office": "mp",
+"skip": "no download (28)"
+},
+"http://highereducation.mp.gov.in/en/node/4380": {
+"office": "mp",
+"skip": "no download (28)"
+},
+"https://invest.mp.gov.in/old_portal/wp-content/uploads/2023/08/VUL-Final-Revised-Layout-17.08.2023-1.pdf": {
+"office": "mp",
+"sha": "13a856dfcfabae830ecaf903623f1351d112fc2bf4e56dd33fe1788c5a41411a",
+"file": "07006749bd.pdf",
+"pages": 1,
+"words": 0,
+"found": 0,
+"share": null,
+"verdict": "too little Hindi read",
+"proof": null,
+"missing": [],
+"seconds": 33.8
+},
+"https://bor.mp.gov.in/Old_Order/manoj%20goyal%20-%20PBR/OCT-2018/1170-18.pdf": {
+"office": "mp",
+"sha": "acd13bfd1492e693d7702a38e71d6fab432066c7a763f424e08c6b2acc7070c5",
+"file": "99e3f273b1.pdf",
+"pages": 11,
+"words": 132,
+"found": 0,
+"share": 0.0,
+"verdict": "broken",
+"proof": {
+"word": "ग्वालियर",
+"page": 1,
+"box": [
+412.7,
+128.7,
+49.2,
+19.6
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"न्यायालय",
+"राजस्व",
+"मण्डल",
+"मध्यप्रदेश",
+"ग्वालियर",
+"समक्ष",
+"मनोज",
+"अध्यक्ष",
+"निगरानी",
+"प्रकरण",
+"क्रमांक",
+"विरूद्ध"
+],
+"seconds": 10.5
+},
+"https://invest.mp.gov.in/old_portal/wp-content/uploads/2023/10/RFP150.pdf": {
+"office": "mp",
+"sha": "df918cd05d4392fd062f8fb2dfb7b671b0800f65fa50949b59ba12b3823a9a1f",
+"file": "3cd284153d.pdf",
+"pages": 71,
+"words": 0,
+"found": 0,
+"share": null,
+"verdict": "too little Hindi read",
+"proof": null,
+"missing": [],
+"seconds": 3.2
+},
+"https://upsc.gov.in/?csrf_token=8AEEA793A8D98799299134865FF93425304DB1E649E59F72C63B8891E397E93D": {
+"office": "upsc",
+"skip": "not a PDF"
+},
+"https://upsc.gov.in/forms-downloads": {
+"office": "upsc",
+"skip": "not a PDF"
+},
+"https://upsc.gov.in/uploads/2026/06/73rd-Annual-Report-1-Eng.pdf": {
+"office": "upsc",
+"sha": "048270ecc9d18ab0433d52cabbd7efa642549fcfaeb2ae5408711bdbd2c228e1",
+"file": "355c841645.pdf",
+"pages": 1,
+"words": 0,
+"found": 0,
+"share": null,
+"verdict": "too little Hindi read",
+"proof": null,
+"missing": [],
+"seconds": 6.5
+},
+"https://upsc.gov.in/examinations/previous-question-papers?field_exam_name_value=civil%20services&page=1": {
+"office": "upsc",
+"skip": "not a PDF"
+},
+"http://upsc.gov.in/sites/default/files/ANTHROPOLOGY2.pdf": {
+"office": "upsc",
+"skip": "not a PDF"
+},
+"https://upsc.gov.in/hi/examinations/Civil%20Services%20%28Main%29%20Examination%2C%202022": {
+"office": "upsc",
+"skip": "not a PDF"
+},
+"https://upsc.gov.in/examinations/Civil%20Services%20%28Main%29%20Examination%2C%202016": {
+"office": "upsc",
+"skip": "not a PDF"
+},
+"https://upsc.gov.in/examinations/Civil%20Services%20(Main)%20Examination,%202019": {
+"office": "upsc",
+"skip": "not a PDF"
+},
+"https://upsc.gov.in/examinations/Civil%20Services%20%28Main%29%20Examination%2C%202018": {
+"office": "upsc",
+"skip": "not a PDF"
+},
+"https://upsc.gov.in/examinations/Civil%20Services%20%28Main%29%20Examination%2C%202020": {
+"office": "upsc",
+"skip": "not a PDF"
+},
+"http://upsc.gov.in/examinations/Civil%20Services%20%28Main%29%20Examination%2C%202017": {
+"office": "upsc",
+"skip": "not a PDF"
+},
+"http://gad.mp.gov.in/RTICirculars.htm": {
+"office": "mp",
+"skip": "no download (28)"
+},
+"https://mp.gov.in/download": {
+"office": "mp",
+"skip": "not a PDF"
+},
+"https://ralvv.mp.gov.in/download/file/notification/Kulsachiv.pdf": {
+"office": "mp",
+"sha": "111d8871875cbf5056db4607d459eb9abd733a57bd80cf94ca2d983aaf711f9f",
+"file": "118b7ca932.pdf",
+"pages": 1,
+"words": 71,
+"found": 0,
+"share": 0.0,
+"verdict": "broken",
+"proof": {
+"word": "विश्वविद्यालय",
+"page": 1,
+"box": [
+183.5,
+290.9,
+77.2,
+16.7
+],
+"conf": 96,
+"found": false
+},
+"missing": [
+"कार्यालय",
+"सागर",
+"कबीर",
+"आश्रम",
+"सामने",
+"विद्यालय",
+"पास",
+"राजघाट",
+"रोड",
+"क्रमांक",
+"दिनांक",
+"अधिसूचना"
+],
+"seconds": 6.8
+}
+}

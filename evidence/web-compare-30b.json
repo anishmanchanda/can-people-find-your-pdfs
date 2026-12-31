@@ -1,0 +1,733 @@
+{
+  "files": [
+    {
+      "file": "00e4ac2fb8.pdf",
+      "browser": {
+        "found": 0,
+        "words": 53,
+        "verdict": "broken",
+        "kind": "scan read as English",
+        "seconds": 11.166
+      },
+      "python": {
+        "found": 0,
+        "words": 53,
+        "verdict": "broken",
+        "kind": "scan read as English",
+        "seconds": 7.213
+      },
+      "differences": {}
+    },
+    {
+      "file": "156cc27cd4.pdf",
+      "browser": {
+        "found": 0,
+        "words": 11,
+        "verdict": "no text at all",
+        "kind": "scan",
+        "seconds": 25.81
+      },
+      "python": {
+        "found": 0,
+        "words": 10,
+        "verdict": "no text at all",
+        "kind": "scan",
+        "seconds": 21.82
+      },
+      "differences": {
+        "words": {
+          "browser": 11,
+          "python": 10
+        }
+      }
+    },
+    {
+      "file": "1750f90c65.pdf",
+      "browser": {
+        "found": 0,
+        "words": 91,
+        "verdict": "broken",
+        "kind": "scan read as English",
+        "seconds": 12.994
+      },
+      "python": {
+        "found": 0,
+        "words": 87,
+        "verdict": "broken",
+        "kind": "scan read as English",
+        "seconds": 9.098
+      },
+      "differences": {
+        "words": {
+          "browser": 91,
+          "python": 87
+        }
+      }
+    },
+    {
+      "file": "19800f46d7.pdf",
+      "browser": {
+        "found": 0,
+        "words": 162,
+        "verdict": "no text at all",
+        "kind": "scan",
+        "seconds": 26.145
+      },
+      "python": {
+        "found": 0,
+        "words": 163,
+        "verdict": "no text at all",
+        "kind": "scan",
+        "seconds": 13.388
+      },
+      "differences": {
+        "words": {
+          "browser": 162,
+          "python": 163
+        }
+      }
+    },
+    {
+      "file": "22fe5116d0.pdf",
+      "browser": {
+        "found": 84,
+        "words": 213,
+        "verdict": "broken",
+        "kind": "wrong letters",
+        "seconds": 34.693
+      },
+      "python": {
+        "found": 86,
+        "words": 206,
+        "verdict": "broken",
+        "kind": "wrong letters",
+        "seconds": 25.57
+      },
+      "differences": {
+        "found": {
+          "browser": 84,
+          "python": 86
+        },
+        "words": {
+          "browser": 213,
+          "python": 206
+        }
+      }
+    },
+    {
+      "file": "23141e652d.pdf",
+      "browser": {
+        "found": 1,
+        "words": 98,
+        "verdict": "broken",
+        "kind": "wrong letters",
+        "seconds": 12.404
+      },
+      "python": {
+        "found": 1,
+        "words": 96,
+        "verdict": "broken",
+        "kind": "wrong letters",
+        "seconds": 10.041
+      },
+      "differences": {
+        "words": {
+          "browser": 98,
+          "python": 96
+        }
+      }
+    },
+    {
+      "file": "410ac1afbe.pdf",
+      "browser": {
+        "found": 83,
+        "words": 144,
+        "verdict": "partly broken",
+        "kind": "wrong letters",
+        "seconds": 41.839
+      },
+      "python": {
+        "found": 86,
+        "words": 149,
+        "verdict": "partly broken",
+        "kind": "wrong letters",
+        "seconds": 27.717
+      },
+      "differences": {
+        "found": {
+          "browser": 83,
+          "python": 86
+        },
+        "words": {
+          "browser": 144,
+          "python": 149
+        }
+      }
+    },
+    {
+      "file": "47935f8f42.pdf",
+      "browser": {
+        "found": 142,
+        "words": 142,
+        "verdict": "fine",
+        "kind": null,
+        "seconds": 17.436
+      },
+      "python": {
+        "found": 143,
+        "words": 143,
+        "verdict": "fine",
+        "kind": null,
+        "seconds": 12.881
+      },
+      "differences": {
+        "found": {
+          "browser": 142,
+          "python": 143
+        },
+        "words": {
+          "browser": 142,
+          "python": 143
+        }
+      }
+    },
+    {
+      "file": "47f8b99fcf.pdf",
+      "browser": {
+        "found": 70,
+        "words": 177,
+        "verdict": "broken",
+        "kind": "wrong letters",
+        "seconds": 31.13
+      },
+      "python": {
+        "found": 68,
+        "words": 183,
+        "verdict": "broken",
+        "kind": "wrong letters",
+        "seconds": 20.744
+      },
+      "differences": {
+        "found": {
+          "browser": 70,
+          "python": 68
+        },
+        "words": {
+          "browser": 177,
+          "python": 183
+        }
+      }
+    },
+    {
+      "file": "4cecd7c40c.pdf",
+      "browser": {
+        "found": 64,
+        "words": 65,
+        "verdict": "fine",
+        "kind": null,
+        "seconds": 7.787
+      },
+      "python": {
+        "found": 68,
+        "words": 68,
+        "verdict": "fine",
+        "kind": null,
+        "seconds": 5.288
+      },
+      "differences": {
+        "found": {
+          "browser": 64,
+          "python": 68
+        },
+        "words": {
+          "browser": 65,
+          "python": 68
+        }
+      }
+    },
+    {
+      "file": "5b755838dc.pdf",
+      "browser": {
+        "found": 0,
+        "words": 227,
+        "verdict": "broken",
+        "kind": "scan read as English",
+        "seconds": 37.201
+      },
+      "python": {
+        "found": 0,
+        "words": 221,
+        "verdict": "broken",
+        "kind": "scan read as English",
+        "seconds": 29.949
+      },
+      "differences": {
+        "words": {
+          "browser": 227,
+          "python": 221
+        }
+      }
+    },
+    {
+      "file": "5e0d25ef37.pdf",
+      "browser": {
+        "found": 0,
+        "words": 9,
+        "verdict": "broken",
+        "kind": "scan",
+        "seconds": 30.436
+      },
+      "python": {
+        "found": 0,
+        "words": 10,
+        "verdict": "broken",
+        "kind": "scan",
+        "seconds": 15.279
+      },
+      "differences": {
+        "words": {
+          "browser": 9,
+          "python": 10
+        }
+      }
+    },
+    {
+      "file": "717fe0af23.pdf",
+      "browser": {
+        "found": 147,
+        "words": 344,
+        "verdict": "broken",
+        "kind": "wrong letters",
+        "seconds": 43.73
+      },
+      "python": {
+        "found": 142,
+        "words": 338,
+        "verdict": "broken",
+        "kind": "wrong letters",
+        "seconds": 28.76
+      },
+      "differences": {
+        "found": {
+          "browser": 147,
+          "python": 142
+        },
+        "words": {
+          "browser": 344,
+          "python": 338
+        }
+      }
+    },
+    {
+      "file": "730a893ce0.pdf",
+      "browser": {
+        "found": 0,
+        "words": 67,
+        "verdict": "broken",
+        "kind": "scan read as English",
+        "seconds": 7.693
+      },
+      "python": {
+        "found": 0,
+        "words": 66,
+        "verdict": "broken",
+        "kind": "scan read as English",
+        "seconds": 4.874
+      },
+      "differences": {
+        "words": {
+          "browser": 67,
+          "python": 66
+        }
+      }
+    },
+    {
+      "file": "74dbb61109.pdf",
+      "browser": {
+        "found": 0,
+        "words": 140,
+        "verdict": "broken",
+        "kind": "scan read as English",
+        "seconds": 42.758
+      },
+      "python": {
+        "found": 0,
+        "words": 150,
+        "verdict": "broken",
+        "kind": "scan read as English",
+        "seconds": 27.124
+      },
+      "differences": {
+        "words": {
+          "browser": 140,
+          "python": 150
+        }
+      }
+    },
+    {
+      "file": "82b383df17.pdf",
+      "browser": {
+        "found": 78,
+        "words": 126,
+        "verdict": "partly broken",
+        "kind": "wrong letters",
+        "seconds": 18.068
+      },
+      "python": {
+        "found": 81,
+        "words": 134,
+        "verdict": "partly broken",
+        "kind": "wrong letters",
+        "seconds": 12.754
+      },
+      "differences": {
+        "found": {
+          "browser": 78,
+          "python": 81
+        },
+        "words": {
+          "browser": 126,
+          "python": 134
+        }
+      }
+    },
+    {
+      "file": "8593456c03.pdf",
+      "browser": {
+        "found": 0,
+        "words": 240,
+        "verdict": "no text at all",
+        "kind": "scan",
+        "seconds": 33.367
+      },
+      "python": {
+        "found": 0,
+        "words": 238,
+        "verdict": "no text at all",
+        "kind": "scan",
+        "seconds": 22.954
+      },
+      "differences": {
+        "words": {
+          "browser": 240,
+          "python": 238
+        }
+      }
+    },
+    {
+      "file": "86674f7308.pdf",
+      "browser": {
+        "found": 0,
+        "words": 100,
+        "verdict": "broken",
+        "kind": "scan read as English",
+        "seconds": 8.839
+      },
+      "python": {
+        "found": 0,
+        "words": 100,
+        "verdict": "broken",
+        "kind": "scan read as English",
+        "seconds": 5.962
+      },
+      "differences": {}
+    },
+    {
+      "file": "8874c7292c.pdf",
+      "browser": {
+        "found": 0,
+        "words": 313,
+        "verdict": "no text at all",
+        "kind": null,
+        "seconds": 24.81
+      },
+      "python": {
+        "found": 0,
+        "words": 305,
+        "verdict": "no text at all",
+        "kind": null,
+        "seconds": 17.216
+      },
+      "differences": {
+        "words": {
+          "browser": 313,
+          "python": 305
+        }
+      }
+    },
+    {
+      "file": "98ad501516.pdf",
+      "browser": {
+        "found": 55,
+        "words": 133,
+        "verdict": "broken",
+        "kind": "wrong letters",
+        "seconds": 12.741
+      },
+      "python": {
+        "found": 51,
+        "words": 131,
+        "verdict": "broken",
+        "kind": "wrong letters",
+        "seconds": 8.768
+      },
+      "differences": {
+        "found": {
+          "browser": 55,
+          "python": 51
+        },
+        "words": {
+          "browser": 133,
+          "python": 131
+        }
+      }
+    },
+    {
+      "file": "9a5854d13b.pdf",
+      "browser": {
+        "found": 90,
+        "words": 187,
+        "verdict": "broken",
+        "kind": "wrong letters",
+        "seconds": 25.463
+      },
+      "python": {
+        "found": 85,
+        "words": 181,
+        "verdict": "broken",
+        "kind": "wrong letters",
+        "seconds": 18.199
+      },
+      "differences": {
+        "found": {
+          "browser": 90,
+          "python": 85
+        },
+        "words": {
+          "browser": 187,
+          "python": 181
+        }
+      }
+    },
+    {
+      "file": "9d57652d86.pdf",
+      "browser": {
+        "found": 0,
+        "words": 118,
+        "verdict": "broken",
+        "kind": "old font",
+        "seconds": 16.598
+      },
+      "python": {
+        "found": 0,
+        "words": 119,
+        "verdict": "broken",
+        "kind": "old font",
+        "seconds": 12.341
+      },
+      "differences": {
+        "words": {
+          "browser": 118,
+          "python": 119
+        }
+      }
+    },
+    {
+      "file": "a0d9714058.pdf",
+      "browser": {
+        "found": 0,
+        "words": 115,
+        "verdict": "broken",
+        "kind": "scan read as English",
+        "seconds": 25.646
+      },
+      "python": {
+        "found": 0,
+        "words": 125,
+        "verdict": "broken",
+        "kind": "scan read as English",
+        "seconds": 18.85
+      },
+      "differences": {
+        "words": {
+          "browser": 115,
+          "python": 125
+        }
+      }
+    },
+    {
+      "file": "ab6814fe0f.pdf",
+      "browser": {
+        "found": 11,
+        "words": 11,
+        "verdict": "fine",
+        "kind": null,
+        "seconds": 5.584
+      },
+      "python": {
+        "found": 10,
+        "words": 10,
+        "verdict": "fine",
+        "kind": null,
+        "seconds": 3.71
+      },
+      "differences": {
+        "found": {
+          "browser": 11,
+          "python": 10
+        },
+        "words": {
+          "browser": 11,
+          "python": 10
+        }
+      }
+    },
+    {
+      "file": "b5322eb599.pdf",
+      "browser": {
+        "found": 123,
+        "words": 276,
+        "verdict": "broken",
+        "kind": "wrong letters",
+        "seconds": 25.258
+      },
+      "python": {
+        "found": 120,
+        "words": 279,
+        "verdict": "broken",
+        "kind": "wrong letters",
+        "seconds": 17.514
+      },
+      "differences": {
+        "found": {
+          "browser": 123,
+          "python": 120
+        },
+        "words": {
+          "browser": 276,
+          "python": 279
+        }
+      }
+    },
+    {
+      "file": "cedfc8d5f9.pdf",
+      "browser": {
+        "found": 7,
+        "words": 13,
+        "verdict": "partly broken",
+        "kind": "wrong letters",
+        "seconds": 18.35
+      },
+      "python": {
+        "found": 7,
+        "words": 12,
+        "verdict": "partly broken",
+        "kind": "wrong letters",
+        "seconds": 13.076
+      },
+      "differences": {
+        "words": {
+          "browser": 13,
+          "python": 12
+        }
+      }
+    },
+    {
+      "file": "de294c49b4.pdf",
+      "browser": {
+        "found": 0,
+        "words": 101,
+        "verdict": "broken",
+        "kind": "old font",
+        "seconds": 13.602
+      },
+      "python": {
+        "found": 0,
+        "words": 104,
+        "verdict": "broken",
+        "kind": "old font",
+        "seconds": 10.026
+      },
+      "differences": {
+        "words": {
+          "browser": 101,
+          "python": 104
+        }
+      }
+    },
+    {
+      "file": "eb3111f2f2.pdf",
+      "browser": {
+        "found": 0,
+        "words": 198,
+        "verdict": "broken",
+        "kind": "old font",
+        "seconds": 18.867
+      },
+      "python": {
+        "found": 0,
+        "words": 187,
+        "verdict": "broken",
+        "kind": "old font",
+        "seconds": 13.958
+      },
+      "differences": {
+        "words": {
+          "browser": 198,
+          "python": 187
+        }
+      }
+    },
+    {
+      "file": "ebadd37027.pdf",
+      "browser": {
+        "found": 116,
+        "words": 228,
+        "verdict": "partly broken",
+        "kind": "wrong letters",
+        "seconds": 24.843
+      },
+      "python": {
+        "found": 114,
+        "words": 225,
+        "verdict": "partly broken",
+        "kind": "wrong letters",
+        "seconds": 17.347
+      },
+      "differences": {
+        "found": {
+          "browser": 116,
+          "python": 114
+        },
+        "words": {
+          "browser": 228,
+          "python": 225
+        }
+      }
+    },
+    {
+      "file": "f086441533.pdf",
+      "browser": {
+        "found": 0,
+        "words": 141,
+        "verdict": "broken",
+        "kind": "old font",
+        "seconds": 22.779
+      },
+      "python": {
+        "found": 0,
+        "words": 135,
+        "verdict": "broken",
+        "kind": "old font",
+        "seconds": 14.064
+      },
+      "differences": {
+        "words": {
+          "browser": 141,
+          "python": 135
+        }
+      }
+    }
+  ],
+  "external_requests": []
+}

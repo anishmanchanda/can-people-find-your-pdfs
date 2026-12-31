@@ -15,6 +15,9 @@
       <p>The repair puts the right words back into the file. The page looks exactly the same afterwards, and search finds what you can see.</p>
     </header>
     <p>It runs on your own computer, so the file stays with you. You need Python 3.11 or newer, Tesseract with Hindi, and Poppler.</p>
+    <p>Get the <a href="https://github.com/anishmanchanda/can-people-find-your-pdfs">repair tool’s source code</a>.</p>
+    <pre><code>git clone https://github.com/anishmanchanda/can-people-find-your-pdfs.git
+cd can-people-find-your-pdfs</code></pre>
     <pre><code>sh run.sh</code></pre>
     <p>Open http://127.0.0.1:8000, drop in the PDF and press <b>Try to repair</b>. Or use the command line:</p>
     <pre><code>.venv/bin/python -m zero_results repair file.pdf</code></pre>
